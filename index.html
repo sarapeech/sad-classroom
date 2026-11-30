@@ -826,6 +826,23 @@ details.think[open] summary::after{content:"ซ่อน ▴"}
 .deck-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}.deck-nav #slCnt{color:#C9D7F5;min-width:70px;text-align:center}
 .deck-nav .btn.ghost{color:#C9D7F5}
 .slide .md-t table{font-size:clamp(11px,2.1cqw,22px)}.slide .md-t th,.slide .md-t td{padding:.9cqw 1.4cqw}
+/* ===== Hero v5 — balanced 3-column banner ===== */
+.hero4{display:grid;grid-template-columns:clamp(150px,18%,210px) minmax(0,1fr) clamp(230px,34%,400px);height:clamp(200px,17vw,250px);border-radius:24px;overflow:hidden;
+  background:radial-gradient(420px 180px at 45% 110%,rgba(255,255,255,.95),transparent 70%),linear-gradient(115deg,#D6E6FF 0%,#EDF4FF 50%,#DCEBFF 100%);box-shadow:0 6px 20px rgba(30,80,160,.14)}
+.h4-teach{position:relative;height:100%;display:flex;justify-content:center;align-items:flex-end}
+.h4-teach img{height:92%;width:auto;max-width:100%;object-fit:cover;object-position:50% 0;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+.h4-teach .tr{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;border-radius:12px;padding:3px 12px 5px;box-shadow:0 3px 10px rgba(20,60,140,.22);text-align:center;white-space:nowrap;line-height:1.2}
+.h4-teach .tr small{display:block;color:#2F6FE0;font-weight:700;font-size:11.5px}.h4-teach .tr b{color:#12306B;font-family:var(--display);font-size:14.5px}
+.h4-txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px;min-width:0}
+.h4-title{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4vw,50px);line-height:1;color:#0F2C6E;white-space:nowrap;letter-spacing:-.01em}.h4-title span{color:#2F6FE0}
+.h4-sw{width:min(78%,320px);height:12px;margin:8px 0 10px}
+.h4-tag{font-family:"Mali",var(--display);font-style:italic;font-weight:700;font-size:clamp(15px,1.6vw,22px);color:#173A8A;white-space:nowrap}
+.h4-sub{margin-top:12px;background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600;color:#1F4FB8;box-shadow:0 2px 8px rgba(20,60,140,.1);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h4-char{height:100%;overflow:hidden}
+.h4-char img{width:100%;height:100%;object-fit:cover;object-position:55% 30%;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%);mask-image:linear-gradient(90deg,transparent 0,#000 16%)}
+@media (max-width:900px){.hero4{grid-template-columns:150px minmax(0,1fr);height:200px}.h4-char{display:none}}
+@media (max-width:560px){.hero4{grid-template-columns:110px minmax(0,1fr);height:170px}.h4-teach .tr b{font-size:11.5px}.h4-teach .tr{padding:2px 8px 4px}.h4-tag{font-size:14px;white-space:normal}.h4-sub{display:none}.h4-title{font-size:26px}}
+.h4-char img{object-position:55% 70%}
 
 </style>
 </head>
@@ -3800,12 +3817,12 @@ function workStatus(a,sub){
   return{c:"",l:"ยังไม่ส่ง"}}
 
 function sadBanner(){
-  return`<div class="hero3"><div class="h3-teach"><img src="${TEACHER_IMG}" alt="${esc(TNAME())}"><div class="tr"><small>ผู้สอน</small><b>${esc(TNAME())}</b></div></div>
-  <div class="h3-txt"><div class="h3-title">SAD <span>Classroom</span><svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 120 4, 260 2, 396 10" fill="none" stroke="#FFC83D" stroke-width="7" stroke-linecap="round"/></svg></div>
-    <div class="h3-tag">วิเคราะห์สนุก… ออกแบบระบบให้ใช้ได้จริง</div><svg class="swoosh2" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 90 2, 200 2, 296 8" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
-    <div class="h3-sub">รายวิชา ${esc(D.settings?.course_code||"4612351")} การวิเคราะห์และออกแบบระบบ</div></div>
-  <div class="h3-char"><img src="${CHAR_IMG}" alt="นักศึกษาและหุ่นยนต์ผู้ช่วย: เรียนรู้ได้ทุกที่ สร้างอนาคตไปด้วยกันค่ะ"></div>
-  <i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i></div>`}
+  return`<div class="hero4"><div class="h4-teach"><img src="${TEACHER_IMG}" alt="${esc(TNAME())}"><div class="tr"><small>ผู้สอน</small><b>${esc(TNAME())}</b></div></div>
+  <div class="h4-txt"><div class="h4-title">SAD <span>Classroom</span></div>
+    <svg class="h4-sw" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 C 80 2, 210 1, 297 7" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
+    <div class="h4-tag">วิเคราะห์สนุก… ออกแบบได้จริง</div>
+    <div class="h4-sub">รายวิชา ${esc(D.settings?.course_code||"4612351")} การวิเคราะห์และออกแบบระบบ</div></div>
+  <div class="h4-char"><img src="${CHAR_IMG}" alt="นักศึกษาและหุ่นยนต์ผู้ช่วย: เรียนรู้ได้ทุกที่ สร้างอนาคตไปด้วยกันค่ะ"></div></div>`}
 function donut(p){const r=42,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));
   return`<svg viewBox="0 0 100 100" class="donut" role="img" aria-label="ความก้าวหน้า ${Math.round(v*100)}%"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#E6EEF9" stroke-width="10"/>${v>0?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#1FA463" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>`:""}<text x="50" y="52" text-anchor="middle" dominant-baseline="middle" class="dn-v">${Math.round(v*100)}<tspan class="dn-p">%</tspan></text></svg>`}
 S_PAGES.home=()=>{
