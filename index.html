@@ -540,6 +540,18 @@ input[type=password]{border:1.5px solid var(--line);border-radius:10px;padding:8
 .proj .pqr{width:min(30vw,46vh)}
 .proj .code{font-size:min(13vw,24vh)}
 @media (max-width:760px){.proj .pwrap{flex-wrap:wrap}.proj .pqr{width:min(70vw,40vh)}.proj .code{font-size:min(18vw,14vh)}}
+/* settings: groups + roster (GEN style) */
+.sec-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sec-pill{border:0;background:#E4EEFF;color:#1F4FB8;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.sec-pill span{font-weight:500;opacity:.8}.sec-pill:hover{background:#D3E3FF}.sec-pill.on{background:var(--accent,#2F6FE0);color:#fff}
+.sec-add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px}
+.sec-add input,.imp-box input[type=file],.card textarea#rosterIn{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+.sec-cur{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.sec-cur .r{margin-left:auto}
+.imp-box{background:#EAF2FF;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:14px;line-height:1.55;color:#24407A}
+.imp-box b{color:#12306B}.imp-box input[type=file]{margin-top:8px;background:#fff}
+tr.dim td{opacity:.55}
+td.acts{white-space:nowrap;text-align:right}td.acts .btn{margin-left:6px}
+@media (max-width:700px){.sec-add{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -4048,20 +4060,25 @@ T_PAGES.settings=()=>{
   const ros=D.roster.filter(r=>r.section_id===sec);
   const n=(id,v,l,attrs="")=>`<label class="f">${l}<input type="number" id="${id}" value="${v??""}" step="0.5" ${attrs}></label>`;
   return`<div class="page-h"><div><h1>⚙️ ตั้งค่ารายวิชา</h1><p>กลุ่มเรียน รายชื่อนักศึกษา และเกณฑ์การให้คะแนน</p></div></div>
-  <div class="grid2"><section class="card"><div class="hd">กลุ่มเรียน<span class="r"><button class="btn sm pri" data-act="secEdit">+ เพิ่มกลุ่ม</button></span></div><div class="bd">
-    ${D.sections.map(s=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><b style="font-family:var(--display)">${esc(s.code)}</b><span class="muted small">${esc(s.name)} · ${rosterOf(s.id).length} คน</span><span style="margin-left:auto"><button class="btn sm" data-act="secEdit" data-id="${s.id}">แก้ไข</button> <button class="btn sm danger" data-act="secDel" data-id="${s.id}">ลบ</button></span></div>`).join("")||`<p class="muted">ยังไม่มีกลุ่มเรียน</p>`}</div></section>
-   <section class="card"><div class="hd">ข้อมูลรายวิชา</div><div class="bd"><form id="courseF"><div class="two"><label class="f">รหัสวิชา<input type="text" id="cfCode" value="${esc(st.course_code)}"></label><label class="f">ภาคเรียน<input type="text" id="cfTerm" value="${esc(st.term)}"></label></div>
-    <label class="f">วันจันทร์แรกของภาคเรียน<small>ใช้คำนวณ "สัปดาห์ที่" และบทที่ตรงกับสัปดาห์นี้</small><input type="date" id="cfStart" value="${esc(st.term_start||"2026-11-23")}"></label>
-    <label class="f">ชื่อวิชา<input type="text" id="cfName" value="${esc(st.course_name)}"></label><label class="f">อาจารย์ผู้สอน (แสดงบนหน้าเว็บ)<input type="text" id="cfT" value="${esc(st.teacher_name)}"></label><button class="btn pri">บันทึก</button></form></div></section></div>
-  <section class="card"><div class="hd">รายชื่อนักศึกษา<span class="r">${D.sections.length?"":"เพิ่มกลุ่มเรียนก่อน"}</span></div><div class="bd">
-    ${secChips()}
-    ${sec?`<details style="margin:14px 0"><summary class="btn sm pri" style="display:inline-flex">นำเข้ารายชื่อเข้ากลุ่ม ${esc(D.secById[sec]?.code)}</summary>
-      <p class="small muted">คัดลอกจาก Excel หรือไฟล์ทะเบียน วางบรรทัดละ 1 คน ต้องมีรหัสนักศึกษาและชื่อ เช่น <code>684234001	นางสาวกานดา ใจดี</code> รหัสที่มีอยู่แล้วจะถูกอัปเดตชื่อและย้ายมากลุ่มนี้</p>
-      <textarea id="rosterIn" rows="8" placeholder="684234001	นางสาวกานดา ใจดี"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" data-act="rosterImport">นำเข้า</button><span class="small muted" id="rosterN"></span></div></details>
-    <div class="tbl-wrap"><table class="t"><thead><tr><th>รหัส</th><th>ชื่อ</th><th>บัญชี</th><th>สถานะ</th><th></th></tr></thead><tbody>
-    ${ros.map(r=>`<tr><td>${esc(r.student_id)}</td><td>${esc(r.full_name)}</td><td class="small">${pf[r.student_id]?(pf[r.student_id].must_change?`<span class="pill warn">รอตั้งรหัสใหม่</span>`:`<span class="pill ok">ใช้งานแล้ว</span>`):`<span class="muted">ยังไม่เคยเข้า</span>`}</td>
-      <td>${r.active===false?`<span class="pill">เลิกเรียน</span>`:`<span class="pill ok">กำลังเรียน</span>`}</td><td style="white-space:nowrap"><button class="btn sm" data-act="rosterToggle" data-id="${esc(r.student_id)}">${r.active===false?"กลับมาเรียน":"เลิกเรียน"}</button>
-      ${pf[r.student_id]?` <button class="btn sm" data-act="rosterReset" data-id="${esc(r.student_id)}">รีเซ็ตรหัสผ่าน</button> <button class="btn sm ghost" data-act="rosterUnlink" data-id="${esc(r.student_id)}">ลบบัญชี</button>`:""} <button class="btn sm danger" data-act="rosterDel" data-id="${esc(r.student_id)}" aria-label="ลบ">✕</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">ยังไม่มีรายชื่อ</td></tr>`}</tbody></table></div>`:""}</div></section>
+  <section class="card"><div class="hd">👥 กลุ่มเรียน</div><div class="bd">
+    <div class="sec-pills">${D.sections.map(s=>`<button type="button" class="sec-pill ${s.id===sec?"on":""}" data-act="pickSec" data-id="${s.id}">กลุ่ม ${esc(s.code)} <span>(${rosterOf(s.id).length})</span></button>`).join("")||`<span class="muted">ยังไม่มีกลุ่มเรียน เพิ่มกลุ่มแรกด้านล่าง</span>`}</div>
+    <form id="secAddF" class="sec-add"><input type="text" id="saCode" placeholder="รหัสกลุ่ม เช่น 684234" required><input type="text" id="saName" placeholder="ชื่อกลุ่ม/สาขา (ไม่บังคับ)"><button class="btn pri">+ เพิ่มกลุ่ม</button></form>
+    ${sec?`<div class="sec-cur">กลุ่มที่เลือก: <b>${esc(D.secById[sec]?.code)}</b>${D.secById[sec]?.name?` <span class="muted">· ${esc(D.secById[sec].name)}</span>`:""}<span class="r"><button class="btn sm" data-act="secEdit" data-id="${sec}">แก้ไขชื่อ</button> <button class="btn sm danger" data-act="secDel" data-id="${sec}">ลบกลุ่ม</button></span></div>`:""}
+  </div></section>
+  ${sec?`<section class="card"><div class="hd">📥 นำเข้ารายชื่อนักศึกษา<span class="r">${secChips()}</span></div><div class="bd">
+    <p class="small muted" style="margin-top:0">วางข้อมูลแบบ <b>รหัสนักศึกษา, ชื่อ-สกุล</b> บรรทัดละ 1 คน (คั่นด้วยจุลภาค แท็บ หรือเว้น 2 ช่อง) · รหัสผ่านเริ่มต้น = รหัสนักศึกษา ระบบบังคับให้เปลี่ยนเมื่อเข้าครั้งแรก · รหัสที่มีอยู่แล้วจะอัปเดตชื่อและย้ายมากลุ่มนี้</p>
+    <div class="imp-box"><b>นำเข้าจากไฟล์ทะเบียน:</b> เลือกไฟล์ .xls รายชื่อนักศึกษาลงทะเบียน (StuEnrollList) หรือ .csv/.txt ระบบอ่านรหัสและชื่อ ตัดข้อความในวงเล็บท้ายชื่อ เช่น “(มีหนี้ค้างชำระ)” ออก แล้วใส่ในช่องด้านล่างให้ตรวจก่อนกดนำเข้า
+      <input type="file" id="rosterFile" accept=".xls,.xlsx,.html,.htm,.csv,.txt"></div>
+    <textarea id="rosterIn" rows="6" placeholder="684234001, นางสาวกานดา ใจดี&#10;684234002, นายสมชาย รักเรียน"></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn pri big" data-act="rosterImport">นำเข้าเข้ากลุ่ม ${esc(D.secById[sec]?.code)}</button><span class="small muted" id="rosterN"></span></div>
+  </div></section>
+  <section class="card"><div class="hd">🎓 นักศึกษาในกลุ่ม ${esc(D.secById[sec]?.code)} (${ros.length})<span class="r small muted">ยังไม่เคยเข้า ${ros.filter(r=>!pf[r.student_id]).length} · ยังไม่เปลี่ยนรหัส ${ros.filter(r=>pf[r.student_id]?.must_change).length} · ใช้งานแล้ว ${ros.filter(r=>pf[r.student_id]&&!pf[r.student_id].must_change).length}</span></div><div class="bd tbl-wrap">
+    <table class="t"><thead><tr><th>รหัส</th><th>ชื่อ</th><th>รหัสผ่าน</th><th></th></tr></thead><tbody>
+    ${ros.map(r=>{const p=pf[r.student_id];return`<tr class="${r.active===false?"dim":""}"><td>${esc(r.student_id)}</td><td>${esc(r.full_name)}${r.active===false?` <span class="pill">เลิกเรียน</span>`:""}</td>
+      <td>${p?(p.must_change?`<span class="pill warn">ยังไม่เปลี่ยน</span>`:`<span class="pill ok">เปลี่ยนแล้ว</span>`):`<span class="pill">ยังไม่เคยเข้า</span>`}</td>
+      <td class="acts">${p?`<button class="btn sm" data-act="rosterReset" data-id="${esc(r.student_id)}">รีเซ็ตรหัสผ่าน</button>`:""}<button class="btn sm ghost" data-act="rosterToggle" data-id="${esc(r.student_id)}">${r.active===false?"กลับมาเรียน":"เลิกเรียน"}</button><button class="btn sm danger" data-act="rosterDel" data-id="${esc(r.student_id)}">ลบ</button></td></tr>`}).join("")||`<tr><td colspan="4"><div class="empty">ยังไม่มีรายชื่อในกลุ่มนี้ นำเข้าจากการ์ดด้านบน</div></td></tr>`}</tbody></table></div></section>`:""}
+  <section class="card"><div class="hd">📘 ข้อมูลรายวิชา</div><div class="bd"><form id="courseF"><div class="grid3"><label class="f">รหัสวิชา<input type="text" id="cfCode" value="${esc(st.course_code)}"></label><label class="f">ภาคเรียน<input type="text" id="cfTerm" value="${esc(st.term)}"></label><label class="f">วันจันทร์แรกของภาคเรียน<input type="date" id="cfStart" value="${esc(st.term_start||"2026-11-23")}"></label></div>
+    <div class="two"><label class="f">ชื่อวิชา<input type="text" id="cfName" value="${esc(st.course_name)}"></label><label class="f">อาจารย์ผู้สอน (แสดงบนหน้าเว็บ)<input type="text" id="cfT" value="${esc(st.teacher_name)}"></label></div><button class="btn pri">บันทึก</button></form></div></section>
   <section class="card"><div class="hd">เกณฑ์การให้คะแนน (SK-OBE3)</div><div class="bd"><form id="scoreF">
     <h4 style="margin-bottom:8px">สัดส่วนคะแนน <span class="small muted" id="wSum"></span></h4>
     <div class="grid3">${n("w_att",W.attitude,"จิตพิสัยและการเข้าเรียน")}${n("w_as",W.assignment,"งานปฏิบัติ")}${n("w_pj",W.project,"โครงงานกลุ่ม")}${n("w_q",W.quiz,"ทดสอบย่อย")}${n("w_m",W.midterm,"สอบกลางภาค")}${n("w_f",W.final,"สอบปลายภาค")}</div>
@@ -4082,7 +4099,21 @@ T_AFTER.settings=()=>{
     await ok(sb.from("settings").update({weights:{attitude:g("w_att"),assignment:g("w_as"),project:g("w_pj"),quiz:g("w_q"),midterm:g("w_m"),final:g("w_f")},exam_full:{midterm:g("ef_m"),final:g("ef_f")},project_full:{report:g("pf_r"),present:g("pf_p")},
       rules:{att_threshold:g("r_thr"),late_att_weight:g("r_late"),late_sub_pct:g("r_sub"),absent_pres_penalty:g("r_abs"),weak_attitude_penalty:g("r_weak"),min_sessions_for_risk:g("r_min")},cutoffs:cut,updated_at:new Date().toISOString()}).eq("id",1),"บันทึกเกณฑ์แล้ว");await loadAll();render()};
   $("#courseF").onsubmit=async e=>{e.preventDefault();await ok(sb.from("settings").update({course_code:$("#cfCode").value.trim(),term:$("#cfTerm").value.trim(),term_start:$("#cfStart").value||"2026-11-23",course_name:$("#cfName").value.trim(),teacher_name:$("#cfT").value.trim()}).eq("id",1),"บันทึกแล้ว");await loadAll();shell();render()};
-  const ri=$("#rosterIn");if(ri)ri.oninput=()=>{$("#rosterN").textContent=`พบ ${parseRoster(ri.value).length} คน`}};
+  const ri=$("#rosterIn");if(ri)ri.oninput=()=>{$("#rosterN").textContent=ri.value.trim()?`พบ ${parseRoster(ri.value).length} คน พร้อมนำเข้า`:""};
+  const rf=$("#rosterFile");if(rf)rf.onchange=async()=>{const f=rf.files[0];if(!f)return;try{const list=await readRosterFile(f);
+    if(!list.length)return toast("ไม่พบรหัสนักศึกษาในไฟล์ ถ้าเป็นไฟล์ Excel จริง ให้บันทึกเป็น CSV ก่อน");
+    ri.value=list.map(x=>x.student_id+", "+x.full_name).join("\n");ri.oninput();toast(`อ่านได้ ${list.length} คน ตรวจรายชื่อแล้วกดนำเข้า`)}catch(e){toast("อ่านไฟล์ไม่สำเร็จ: "+e.message)}};
+  const sa=$("#secAddF");if(sa)sa.onsubmit=async e=>{e.preventDefault();const code=$("#saCode").value.trim();if(!code)return;
+    const r=await ok(sb.from("sections").insert({code,name:$("#saName").value.trim(),sort:D.sections.length+1}).select(),"เพิ่มกลุ่ม "+code+" แล้ว");if(r?.[0])S.sec=r[0].id;await loadAll();render()}};
+async function readRosterFile(f){const buf=await f.arrayBuffer();const head=new TextDecoder("latin1").decode(buf.slice(0,4000));
+  const cs=(head.match(/charset=["']?([\w-]+)/i)||[])[1];let txt;
+  try{txt=new TextDecoder(cs&&/874|tis|11/i.test(cs)?"windows-874":(cs||"utf-8")).decode(buf)}catch(_){txt=new TextDecoder("utf-8").decode(buf)}
+  if(!cs&&txt.includes("\uFFFD"))txt=new TextDecoder("windows-874").decode(buf);
+  const clean=s=>s.replace(/\u00a0/g," ").replace(/\s*\([^)]*\)\s*$/,"").replace(/\s+/g," ").trim();const out=[],seen=new Set();
+  if(/<table|<tr/i.test(txt)){const doc=new DOMParser().parseFromString(txt,"text/html");
+    doc.querySelectorAll("tr").forEach(tr=>{const c=[...tr.querySelectorAll("td,th")].map(td=>td.textContent.trim());const i=c.findIndex(x=>/^\d{8,13}$/.test(x.replace(/[\s-]/g,"")));
+      if(i<0)return;const id=c[i].replace(/[\s-]/g,"");const nm=c.slice(i+1).find(x=>/[ก-๙a-zA-Z]/.test(x));if(nm&&!seen.has(id)){seen.add(id);out.push({student_id:id,full_name:clean(nm)})}});return out}
+  return parseRoster(txt.split(/\r?\n/).map(l=>l.replace(/\s*\([^)]*\)\s*$/,"")).join("\n")).filter(x=>!seen.has(x.student_id)&&seen.add(x.student_id))}
 function parseRoster(t){return t.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const parts=l.split(/\t|,|\s{2,}/).map(x=>x.trim()).filter(Boolean);let id=null;const rest=[];
   for(const p of parts){const m=p.replace(/[\s-]/g,"").toLowerCase().match(/^(\d{8,13}|test\d{2,4})$/);if(!id&&m)id=m[0];else if(!/^\d{1,3}$/.test(p))rest.push(p)}
   if(!id){const m=l.match(/(\d{8,13}|[Tt][Ee][Ss][Tt]\d{2,4})\s+(.+)/);if(m)m[1]=m[1].toLowerCase();if(m)return{student_id:m[1],full_name:m[2].trim()}}
@@ -4093,8 +4124,12 @@ Object.assign(ACT,{
      ()=>{$("#dlgf").onsubmit=async e=>{e.preventDefault();const b={code:$("#sC").value.trim(),name:$("#sN").value.trim(),sort:+$("#sO").value||0};if(!b.code)return toast("ใส่รหัสกลุ่ม");
        if(s)await ok(sb.from("sections").update(b).eq("id",s.id),"บันทึกแล้ว");else{const r=await ok(sb.from("sections").insert(b).select(),"เพิ่มกลุ่มแล้ว");S.sec=r?.[0]?.id||S.sec}closeDialog();await loadAll();render()}})},
   secDel:el=>{const s=D.secById[el.dataset.id];confirmBox("ลบกลุ่ม "+s.code,"รายชื่อ เช็คชื่อ การนำเสนอ และโครงงานของกลุ่มนี้จะหายทั้งหมด กู้คืนไม่ได้","ลบกลุ่ม",async()=>{await ok(sb.from("sections").delete().eq("id",s.id),"ลบกลุ่มแล้ว");S.sec=null;await loadAll();render()})},
-  rosterImport:async el=>{const list=parseRoster($("#rosterIn").value);if(!list.length)return toast("ไม่พบรายชื่อ ตรวจว่ามีรหัสนักศึกษา 8–13 หลักและชื่อ");el.disabled=true;
-    try{await ok(sb.from("roster").upsert(list.map(x=>({...x,section_id:S.sec,active:true})),{onConflict:"student_id"}),`นำเข้า ${list.length} คนแล้ว`);await loadAll();render()}catch(_){el.disabled=false}},
+  rosterImport:async el=>{const list=parseRoster($("#rosterIn").value);if(!list.length)return toast("ไม่พบรายชื่อ ตรวจว่ามีรหัสนักศึกษา 8–13 หลักและชื่อ");
+    const go=async()=>{el.disabled=true;try{await ok(sb.from("roster").upsert(list.map(x=>({...x,section_id:S.sec,active:true})),{onConflict:"student_id"}),`นำเข้า ${list.length} คนแล้ว`);await loadAll();render()}catch(_){el.disabled=false}};
+    const moved=list.filter(x=>{const r=D.rosterById[x.student_id];return r&&r.section_id!==S.sec});
+    if(moved.length){const from=[...new Set(moved.map(x=>D.secById[D.rosterById[x.student_id].section_id]?.code))].join(", ");
+      return confirmBox(`ย้าย ${moved.length} คนมากลุ่ม ${D.secById[S.sec]?.code}?`,`มีรหัส ${moved.length} คนอยู่ในกลุ่ม <b>${esc(from)}</b> แล้ว ถ้านำเข้า นักศึกษาเหล่านี้จะ<b>ย้ายออกจากกลุ่มเดิม</b>มาอยู่กลุ่ม ${esc(D.secById[S.sec]?.code)} ถ้าไม่ได้ตั้งใจ กดยกเลิกแล้วเลือกกลุ่มให้ถูกก่อน`,"ย้ายและนำเข้า",go)}
+    go()},
   rosterToggle:async el=>{const r=D.rosterById[el.dataset.id];await ok(sb.from("roster").update({active:r.active===false}).eq("student_id",r.student_id),"บันทึกแล้ว");await loadAll();render()},
   rosterReset:el=>confirmBox("รีเซ็ตรหัสผ่าน "+el.dataset.id,"รหัสผ่านจะกลับเป็นรหัสนักศึกษา และนักศึกษาต้องตั้งรหัสใหม่เมื่อเข้าครั้งถัดไป","รีเซ็ต",async()=>{await ok(sb.rpc("reset_student_password",{p_sid:el.dataset.id}),"รีเซ็ตแล้ว ให้นักศึกษาเข้าด้วยรหัสนักศึกษา");await loadAll();render()},false),
   rosterUnlink:el=>confirmBox("ลบบัญชีของ "+el.dataset.id,"ใช้เมื่อมีคนอื่นเปิดใช้งานบัญชีนี้แทนนักศึกษา บัญชีจะถูกลบ ข้อมูลการเรียน (เช็คชื่อ งาน คะแนน) ยังอยู่ นักศึกษาเปิดใช้งานใหม่ด้วยรหัสนักศึกษา","ลบบัญชี",async()=>{await ok(sb.rpc("remove_student_account",{p_sid:el.dataset.id}),"ลบบัญชีแล้ว");await loadAll();render()}),
