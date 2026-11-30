@@ -7,7 +7,7 @@
 <meta name="description" content="ระบบจัดการรายวิชา 4612351 การวิเคราะห์และออกแบบระบบ มหาวิทยาลัยราชภัฏสงขลา">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Prompt:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Prompt:wght@500;600;700&family=Mali:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1E2A44; --ink-2:#44526E; --muted:#7A879E;
@@ -726,6 +726,39 @@ td.acts{white-space:nowrap;text-align:right}td.acts .btn{margin-left:6px}
 @media (max-width:1200px){.row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ann2{grid-column:1/-1}}
 @media (max-width:900px){.row2{grid-template-columns:1fr}}
 @media (max-width:640px){.upc-row .tx{flex:1 1 100%;order:-1}.upc-row .tag{order:-2}.tiles3{gap:8px}.tile3 b{font-size:26px}}
+/* ===== Hero v4 (GEN-like illustrated banner) ===== */
+.hero3{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:10px;border-radius:26px;overflow:hidden;min-height:230px;padding-left:22px;
+  background:radial-gradient(260px 120px at 62% 105%,rgba(255,255,255,.9),transparent 70%),radial-gradient(300px 160px at 8% 0%,rgba(255,255,255,.7),transparent 70%),linear-gradient(120deg,#CFE4FF 0%,#E8F2FF 40%,#BFDBFF 100%);box-shadow:0 6px 20px rgba(30,80,160,.16)}
+.hero3 .sq{position:absolute;background:#7FB2FF;opacity:.55;border-radius:3px}.hero3 .s1{width:16px;height:16px;left:14px;top:14px;background:#2F6FE0;opacity:.8}.hero3 .s2{width:10px;height:10px;left:46%;top:22px}.hero3 .s3{width:12px;height:12px;right:30%;bottom:26px;opacity:.4}
+.h3-teach{position:relative;align-self:end;display:flex;flex-direction:column;align-items:center}
+.h3-teach img{height:200px;width:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 10%);mask-composite:intersect}
+.h3-teach .tr{position:absolute;bottom:10px;background:#fff;border-radius:14px;padding:4px 14px 6px;box-shadow:0 3px 10px rgba(20,60,140,.25);text-align:center;white-space:nowrap;line-height:1.2}
+.h3-teach .tr small{display:block;color:#2F6FE0;font-weight:700;font-size:12px}.h3-teach .tr b{color:#12306B;font-family:var(--display);font-size:16px}
+.h3-txt{align-self:center;padding:24px 0 22px 6px;min-width:0}
+.h3-title{position:relative;display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(34px,4.8vw,62px);line-height:1;color:#0F2C6E;letter-spacing:-.01em;text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.8)}
+.h3-title span{color:#2F6FE0}
+.h3-title .swoosh{position:absolute;left:30%;right:-4%;bottom:-14px;width:74%;height:18px}
+.h3-tag{font-family:"Mali",var(--display);font-style:italic;font-weight:700;font-size:clamp(17px,2.2vw,28px);color:#173A8A;margin-top:24px}
+.swoosh2{display:block;width:min(320px,70%);height:12px;margin:2px 0 0 18%}
+.h3-sub{margin-top:10px;display:inline-block;background:rgba(255,255,255,.85);border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:600;color:#1F4FB8}
+.h3-char{align-self:end;width:clamp(220px,30vw,400px)}
+.h3-char img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+@media (max-width:900px){.hero3{grid-template-columns:auto minmax(0,1fr)}.h3-char{display:none}}
+@media (max-width:640px){.hero3{grid-template-columns:1fr;padding:0;text-align:center}.h3-teach{order:2;margin:0 auto}.h3-teach img{height:150px}.h3-txt{padding:22px 16px 6px}.swoosh2{margin:2px auto 0}
+  .h3-title .swoosh{left:15%;width:80%}}
+/* page header art (students) */
+.page-h{position:relative;overflow:hidden}
+.page-h .ph-art{height:120px;width:auto;margin:-16px -20px -16px auto;align-self:stretch;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.page-h .act+.ph-art{margin-left:12px}
+@media (max-width:640px){.page-h .ph-art{display:none}}
+.h3-title{white-space:nowrap;font-size:clamp(30px,3.7vw,56px)}
+.h3-tag{font-size:clamp(16px,1.8vw,25px);margin-top:22px}
+.h3-char{width:clamp(220px,28vw,380px)}
+/* student check-in: big input like GEN */
+.code-in{display:grid!important;grid-template-columns:1fr;gap:12px;max-width:none}
+.code-in input{width:100%;height:76px;text-align:center;font-family:var(--display);font-size:clamp(30px,4vw,44px);letter-spacing:.35em;border:1.5px solid #CBD5E4;border-radius:16px;background:#fff;color:#12306B}
+.code-in input:focus{outline:none;border-color:#2F6FE0;box-shadow:0 0 0 4px rgba(47,111,224,.16)}
+.code-in .btn{height:54px;font-size:18px;border-radius:14px;width:100%;justify-content:center}
 
 </style>
 </head>
@@ -3499,6 +3532,7 @@ function render(){
   const fn=P[r.v]||P.home;
   try{m.innerHTML=fn(r.id)||""}catch(e){console.error(e);m.innerHTML=`<div class="notice bad">แสดงหน้านี้ไม่ได้: ${esc(e.message)}</div>`}
   const after=(S.teacher?T_AFTER:S_AFTER)[r.v];after&&after(r.id);
+  if(!S.teacher){const ph=m.querySelector(".page-h");if(ph&&!ph.querySelector(".ph-art"))ph.insertAdjacentHTML("beforeend",`<img class="ph-art" src="${CHAR_IMG}" alt="">`)}
   paintBell();
 }
 const AUTH_DOMAIN="sad.skru.ac.th";
@@ -3627,16 +3661,15 @@ function workStatus(a,sub){
   if(a.due_at&&Date.now()>ts(a.due_at))return{c:"bad",l:"เลยกำหนด"};
   return{c:"",l:"ยังไม่ส่ง"}}
 
-function sadBanner(){const st=D.settings||{};
-  return`<div class="hero2"><div class="h2-teach"><div class="ph"><img src="${TEACHER_IMG}" alt="${esc(TNAME())}"></div><div class="tr"><small>ผู้สอน</small><b>${esc(TNAME())}</b></div></div>
-  <div class="h2-txt"><div class="h2-title">SAD <span>Classroom</span></div>
-    <div class="h2-course">รายวิชา ${esc(st.course_code||"4612351")} : ${esc(st.course_name||"การวิเคราะห์และออกแบบระบบ")}</div>
-    <div class="h2-en">System Analysis and Design</div>
-    <div class="h2-tag">“เรียนรู้ • คิดวิเคราะห์ • ออกแบบระบบให้ใช้ได้จริง”</div>
-    <div class="h2-chips"><span>💻 Computer Science</span><span>⚙️ System Analysis</span><span>🎯 Design Thinking</span></div></div>
-  <div class="h2-pic"><img src="${LAPTOP_IMG}" alt=""></div></div>`}
+function sadBanner(){
+  return`<div class="hero3"><div class="h3-teach"><img src="${TEACHER_IMG}" alt="${esc(TNAME())}"><div class="tr"><small>ผู้สอน</small><b>${esc(TNAME())}</b></div></div>
+  <div class="h3-txt"><div class="h3-title">SAD <span>Classroom</span><svg class="swoosh" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 120 4, 260 2, 396 10" fill="none" stroke="#FFC83D" stroke-width="7" stroke-linecap="round"/></svg></div>
+    <div class="h3-tag">วิเคราะห์สนุก… ออกแบบระบบให้ใช้ได้จริง</div><svg class="swoosh2" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 90 2, 200 2, 296 8" fill="none" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/></svg>
+    <div class="h3-sub">รายวิชา ${esc(D.settings?.course_code||"4612351")} การวิเคราะห์และออกแบบระบบ</div></div>
+  <div class="h3-char"><img src="${CHAR_IMG}" alt="นักศึกษาและหุ่นยนต์ผู้ช่วย: เรียนรู้ได้ทุกที่ สร้างอนาคตไปด้วยกันค่ะ"></div>
+  <i class="sq s1"></i><i class="sq s2"></i><i class="sq s3"></i></div>`}
 function donut(p){const r=42,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));
-  return`<svg viewBox="0 0 100 100" class="donut" role="img" aria-label="ความก้าวหน้า ${Math.round(v*100)}%"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#E6EEF9" stroke-width="10"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="#1FA463" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" dominant-baseline="middle" class="dn-v">${Math.round(v*100)}<tspan class="dn-p">%</tspan></text></svg>`}
+  return`<svg viewBox="0 0 100 100" class="donut" role="img" aria-label="ความก้าวหน้า ${Math.round(v*100)}%"><circle cx="50" cy="50" r="${r}" fill="none" stroke="#E6EEF9" stroke-width="10"/>${v>0?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#1FA463" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*v).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/>`:""}<text x="50" y="52" text-anchor="middle" dominant-baseline="middle" class="dn-v">${Math.round(v*100)}<tspan class="dn-p">%</tspan></text></svg>`}
 S_PAGES.home=()=>{
   const L=learnStats();const me=S.me;const st=D.settings;const now=Date.now();
   const A=attStats(sid(),me?.section_id);const thr=+(st.rules?.att_threshold??80);
@@ -3670,6 +3703,10 @@ S_PAGES.home=()=>{
   <div class="hello2"><span>สวัสดี <b>${esc(me?.full_name||S.profile?.full_name||"")}</b></span><a class="att-chip ${A.count&&A.raw*100<thr?"bad":""}" href="#attend">🏆 เข้าเรียน ${A.count?pct(A.raw):"–"} <small>(${A.present+A.late}/${A.count-A.leave} คาบ)</small></a></div>
   ${openSess.length?`<a class="live-att" href="#attend"><span class="dot"></span><b>คาบเช็คชื่อเปิดอยู่</b><span>สแกน QR หรือกรอกรหัสจากจอหน้าห้อง</span><span class="go">เช็คชื่อ ›</span></a>`:""}
   ${A.count>=+(st.rules?.min_sessions_for_risk??3)&&A.raw*100<thr?`<div class="notice bad" style="margin-bottom:14px">เวลาเรียนต่ำกว่าร้อยละ ${thr} อาจไม่มีสิทธิ์สอบ ปรึกษาอาจารย์ผู้สอน</div>`:""}
+  <section class="tw"><div class="tw-head"><span class="pin">📍</span><div><small>สัปดาห์นี้</small><h2>${esc(wi.label)}${ch?` · บทที่ ${ch.id} ${esc(ch.title)}`:""}</h2></div></div>
+    ${cards.length?`<div class="tw-steps">${cards.join("")}</div>`:`<p class="muted" style="margin:6px 0 14px">${W===+ex.midterm||W===+ex.final?"สัปดาห์สอบ ทบทวนบัตรคำและแบบฝึกท้ายบทที่เมนูเรียนรู้":"ยังไม่มีภารกิจของสัปดาห์นี้"}</p>`}
+    <div class="wk-strip">${strip}</div>
+    <p class="tw-note">นับสัปดาห์ตามปฏิทินเรียน (สัปดาห์ที่ 1 เริ่ม ${new Date(st.term_start||"2026-11-23").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}) · <a href="#learn">ยังเรียนไม่ครบสัปดาห์ก่อนหน้า? ไปที่ “เรียนรู้” ›</a></p></section>
   <div class="row2">
     <section class="pcard prog"><h3>📊 ความก้าวหน้าการเรียนของคุณ</h3><div class="prog-in">${donut(L.total?L.done/L.total:0)}
       <ul class="chk">${[[lesD,lesT,"เรียนบทเรียน"],[actD,actT,"ทำกิจกรรม/ใบงาน"],[asgD,asgT,"ส่งงาน"],[qzD,qzT,"แบบทดสอบท้ายบท"]].map(([d,t,l])=>`<li class="${t&&d>=t?"ok":""}"><span class="ck">${t&&d>=t?ICON.check:""}</span><span class="cl">${l}</span><b>${d}/${t}</b></li>`).join("")}</ul></div>
@@ -3680,10 +3717,6 @@ S_PAGES.home=()=>{
       <a class="tile3 t-o" href="#scores"><span class="ti">🏆</span><b>${L.xp}<small> XP</small></b><span>เลเวล ${L.level}</span><em>ดูคะแนน ›</em></a></div>
     <section class="pcard ann2"><h3>📢 ประกาศจากอาจารย์</h3>${D.ann.length?D.ann.slice(0,3).map(x=>`<div class="an-row">${annNew(x)?`<span class="new">NEW</span>`:`<span class="odot"></span>`}<div><b>${esc(x.title)}</b><small>📅 ${fmtDT(x.created_at)}</small>${x.body?`<p>${esc(x.body)}</p>`:""}</div></div>`).join(""):`<p class="muted" style="margin:6px 0">ยังไม่มีประกาศ</p>`}</section>
   </div>
-  <section class="tw"><div class="tw-head"><span class="pin">📍</span><div><small>สัปดาห์นี้</small><h2>${esc(wi.label)}${ch?` · บทที่ ${ch.id} ${esc(ch.title)}`:""}</h2></div></div>
-    ${cards.length?`<div class="tw-steps">${cards.join("")}</div>`:`<p class="muted" style="margin:6px 0 14px">${W===+ex.midterm||W===+ex.final?"สัปดาห์สอบ ทบทวนบัตรคำและแบบฝึกท้ายบทที่เมนูเรียนรู้":"ยังไม่มีภารกิจของสัปดาห์นี้"}</p>`}
-    <div class="wk-strip">${strip}</div>
-    <p class="tw-note">นับสัปดาห์ตามปฏิทินเรียน (สัปดาห์ที่ 1 เริ่ม ${new Date(st.term_start||"2026-11-23").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}) · <a href="#learn">ยังเรียนไม่ครบสัปดาห์ก่อนหน้า? ไปที่ “เรียนรู้” ›</a></p></section>
   <div class="row3">
     <section class="pcard upc"><h3>📅 กิจกรรมที่กำลังจะมาถึง<a class="r" href="#work">ดูงานทั้งหมด ›</a></h3>
       ${up.length?`<div class="upc-in">${fd?`<div class="dtile"><span>${fd.toLocaleDateString("th-TH",{weekday:"long"})}</span><b>${fd.getDate()}</b><span>${fd.toLocaleDateString("th-TH",{month:"short",year:"numeric"})}</span></div>`:""}
