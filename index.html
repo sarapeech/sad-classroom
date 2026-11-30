@@ -590,6 +590,63 @@ td.acts{white-space:nowrap;text-align:right}td.acts .btn{margin-left:6px}
 .auth-legal{margin:16px 0 0;font-size:12.5px;color:#8A94A8;text-align:center}
 @media (max-width:480px){.auth{justify-content:flex-start;padding-top:24px}.auth-card{padding:24px 20px 22px;border-radius:14px}.auth-h{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.auth-btn.busy::before{animation:none}}
+/* ===== Student home (GEN layout) ===== */
+.sbanner{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px;min-height:200px;border-radius:24px;overflow:hidden;padding:0 26px 0 22px;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.55) 0 60px,transparent 61px),radial-gradient(circle at 70% 110%,#FFE08A 0 120px,transparent 121px),linear-gradient(110deg,#CFE2FF 0%,#E6F0FF 45%,#D9E8FF 100%);box-shadow:0 4px 14px rgba(30,80,160,.14)}
+.sb-teach{position:relative;align-self:end;display:flex;flex-direction:column;align-items:center}
+.sb-teach img{height:190px;width:auto;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 10%);mask-composite:intersect}
+.sb-teach .tr{position:absolute;bottom:12px;display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:14px;padding:4px 14px 6px;box-shadow:0 3px 10px rgba(20,60,140,.25);white-space:nowrap;line-height:1.2}
+.sb-teach .tr small{color:#2F6FE0;font-weight:700;font-size:12px}.sb-teach .tr b{color:#12306B;font-family:var(--display);font-size:16px}
+.sb-txt{align-self:center;padding:22px 0}
+.sb-title{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.2vw,52px);color:#0F2C6E;line-height:1.05;letter-spacing:-.01em}.sb-title span{color:#2F6FE0}
+.sb-tag{font-family:var(--display);font-size:clamp(15px,1.7vw,21px);color:#28457F;margin-top:6px}
+.sb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.sb-chips span{background:rgba(255,255,255,.85);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;color:#1F4FB8}
+.sb-pic{width:clamp(150px,20vw,240px);align-self:center}.sb-pic svg{width:100%;height:auto;display:block}
+.hhello{margin:14px 4px;font-size:17px;color:var(--ink-2)}.hhello b{color:var(--ink)}
+.live-att{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#E7F8EE;border:1px solid #B5E8CB;color:#0D5C33;border-radius:16px;padding:12px 16px;margin-bottom:14px;text-decoration:none}
+.live-att .dot{width:10px;height:10px;border-radius:50%;background:#12B76A;box-shadow:0 0 0 0 rgba(18,183,106,.6);animation:pulse 1.6s infinite}
+.live-att .go{margin-left:auto;font-weight:700}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+.tw{background:rgba(255,255,255,.97);border-radius:24px;padding:20px 22px 18px;box-shadow:0 3px 12px rgba(30,80,160,.1);margin-bottom:16px}
+.tw-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.tw-head .pin{width:52px;height:52px;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(30,80,160,.15);display:grid;place-items:center;font-size:26px;flex:none}
+.tw-head small{color:#2F6FE0;font-weight:700;font-size:13px}.tw-head h2{font-family:var(--display);font-size:clamp(17px,2vw,21px);color:#12306B;margin:2px 0 0;line-height:1.35}
+.tw-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.tw-step{display:flex;align-items:center;gap:10px;border:1.5px solid #D6E3F8;border-radius:16px;padding:14px;text-decoration:none;color:inherit;background:#fff;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tw-step:hover{border-color:#2F6FE0;box-shadow:0 6px 16px rgba(30,80,160,.12);transform:translateY(-1px)}
+.tw-step .n{width:30px;height:30px;border-radius:50%;background:#2F6FE0;color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+.tw-step.done .n{background:#12B76A}.tw-step .ic{font-size:24px;flex:none}
+.tw-step .tx{display:flex;flex-direction:column;min-width:0}.tw-step .tx b{color:#12306B;font-family:var(--display);font-weight:600;font-size:15px}
+.tw-step .tx small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw-step .go{margin-left:auto;color:#5B6680;font-size:18px}
+.wk-strip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px}
+.wk{height:34px;border-radius:999px;background:#E7EEFA;color:#5B6A88;display:grid;place-items:center;font-weight:700;font-size:13.5px;text-decoration:none}
+.wk.past{background:#1F9D55;color:#fff}.wk.miss{background:#FFE7C2;color:#9A5B00}.wk.cur{background:#2F6FE0;color:#fff;box-shadow:0 3px 10px rgba(47,111,224,.4)}
+.tw-note{font-size:13px;color:var(--muted);margin:10px 2px 8px}
+.tw-back{display:inline-block;background:#EEF4FF;color:#1F4FB8;font-weight:600;font-size:14px;border-radius:999px;padding:7px 14px;text-decoration:none}.tw-back:hover{background:#E0EBFF}
+.hstats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hst{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.97);border-radius:20px;padding:14px 16px;box-shadow:0 3px 10px rgba(30,80,160,.1);min-width:0}
+.hst b{display:block;font-size:26px;line-height:1.1;color:#12306B;font-family:var(--display)}.hst span{font-size:13px;color:var(--muted)}
+.hico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.hico.i1{background:#DBEAFE}.hico.i2{background:#E6DCFF}.hico.i3{background:#DCF5DF}.hico.i4{background:#FFE9C2}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;margin-top:18px;align-items:start}
+.hcol{display:grid;gap:18px}
+.ncard{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 3px 12px rgba(30,80,160,.1)}
+.nhd{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#173A8A,#1F4FB8);color:#fff;font-family:var(--display);font-weight:600;font-size:17px;padding:14px 20px}
+.nhd .r{margin-left:auto;color:#fff;font-size:14px;font-weight:500;text-decoration:none;opacity:.9}.nhd a.r:hover{opacity:1;text-decoration:underline}
+.nbd{padding:6px 20px 12px}
+.up-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #EDF2FA;text-decoration:none;color:inherit}.up-row:last-child{border-bottom:0}
+.up-row .ic{font-size:20px;flex:none}.up-row .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.up-row .tx b{color:#12306B;font-weight:600;font-size:15px}.up-row .tx small{color:var(--muted);font-size:13px}.up-row .go{color:#5B6680;font-size:18px}
+.up-row:hover .tx b{color:#2F6FE0}
+.up-day{background:#F1F6FF;color:#1F4FB8;font-weight:700;font-size:13.5px;border-radius:8px;padding:6px 12px;margin:10px 0 2px}
+.dpill{background:#E4EEFF;color:#1F4FB8;font-weight:700;font-size:12.5px;border-radius:999px;padding:3px 10px;white-space:nowrap}.dpill.warn{background:#FFF1D6;color:#9A5B00}.dpill.bad{background:#FDE4E4;color:#B42318}
+.nempty{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px 6px}.nempty b{color:#12306B;font-family:var(--display)}.nempty span{color:var(--muted);font-size:14px}.nempty .btn{margin-top:6px}
+.nmore{display:block;text-align:center;font-weight:700;color:#1F4FB8;padding:12px 0 4px;text-decoration:none;border-top:1px solid #EDF2FA}
+@media (max-width:1000px){.tw-steps{grid-template-columns:1fr}.hstats4{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{grid-template-columns:1fr}}
+@media (max-width:640px){.sbanner{grid-template-columns:auto 1fr;padding:0 14px;min-height:150px}.sb-pic{display:none}.sb-teach img{height:140px}.sb-teach .tr b{font-size:13px}.sb-chips{display:none}
+  .wk-strip{grid-template-columns:repeat(8,minmax(0,1fr))}.tw{padding:16px}.hst b{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.live-att .dot{animation:none}.tw-step{transition:none}}
 
 </style>
 </head>
@@ -3103,7 +3160,7 @@ function buildDemoData(content,T_ID,S_ID){
   db.sessions.push(s1);db.session_secrets.push({session_id:1,secret:"x1"});
   db.roster.forEach((r,j)=>db.attendance.push({session_id:1,student_id:r.student_id,status:j===7?"absent":j===4?"late":"present",checked_at:at("2026-11-24",13,j===4?22:5)}));
   db.assignments.push({id:1,section_id:null,chapter_id:1,title:"ปฏิบัติ 1 วิเคราะห์กรณีศึกษาและเลือก SDLC",description:"ทำเป็นกลุ่มโครงงาน แต่ส่งรายบุคคล ตามใบงานปฏิบัติ 1 ในบทที่ 1\n- เอกสาร 1–2 หน้า\n- ส่งเป็นลิงก์ Google Docs หรือไฟล์ PDF",due_at:at("2026-12-08",23,59),points:10,published:true,created_at:at("2026-11-24",15)});
-  db.announcements.push({id:1,section_id:null,title:"ยินดีต้อนรับสู่ SAD Classroom ภาคเรียน 2/2569",body:"ล็อกอินด้วยบัญชี @skru.ac.th แล้วกรอกรหัสนักศึกษาครั้งเดียว\nเช็คชื่อ ส่งงาน ทำแบบทดสอบ และส่งโครงงาน ใช้ระบบนี้ทั้งหมดตั้งแต่ภาคเรียนนี้",created_at:at("2026-11-29",19)},
+  db.announcements.push({id:1,section_id:null,title:"ยินดีต้อนรับสู่ SAD Classroom ภาคเรียน 2/2569",body:"เข้าสู่ระบบด้วยรหัสนักศึกษา (รหัสผ่านครั้งแรก = รหัสนักศึกษา) แล้วตั้งรหัสผ่านใหม่\nเช็คชื่อ ส่งงาน ทำแบบทดสอบ และส่งโครงงาน ใช้ระบบนี้ทั้งหมดตั้งแต่ภาคเรียนนี้",created_at:at("2026-11-29",19)},
     {id:2,section_id:null,title:"สัปดาห์ที่ 2: ตั้งกลุ่มโครงงานและเริ่มปฏิบัติ 1",body:"รวมกลุ่ม 3–5 คน ตัวแทนตั้งบริษัทที่เมนูโครงงาน ส่งปฏิบัติ 1 ภายใน 8 ธ.ค. 2569",created_at:at("2026-11-30",18)});
   return db;
 }
@@ -3488,33 +3545,53 @@ function workStatus(a,sub){
   if(a.due_at&&Date.now()>ts(a.due_at))return{c:"bad",l:"เลยกำหนด"};
   return{c:"",l:"ยังไม่ส่ง"}}
 
+function sadBanner(){
+  return`<div class="sbanner"><div class="sb-teach"><img src="${TEACHER_IMG}" alt="${esc(TNAME())}"><div class="tr"><small>ผู้สอน</small><b>${esc(TNAME())}</b></div></div>
+  <div class="sb-txt"><div class="sb-title">SAD <span>Classroom</span></div><div class="sb-tag">วิเคราะห์ให้ชัด… ออกแบบให้ใช้ได้จริง</div><div class="sb-chips"><span>📐 DFD</span><span>🧩 ER</span><span>🖥️ UI/UX</span><span>🚀 โครงงานทีม</span></div></div>
+  <div class="sb-pic">${MASCOT}</div></div>`}
 S_PAGES.home=()=>{
-  const L=learnStats();const me=S.me;const st=D.settings;
+  const L=learnStats();const me=S.me;const st=D.settings;const now=Date.now();
   const A=attStats(sid(),me?.section_id);const thr=+(st.rules?.att_threshold??80);
-  const nextStep=L.next;const nextCh=nextStep?D.chById[nextStep.chapter_id]:null;
+  const wi=weekInfo();const ex=st.exam_weeks||{midterm:9,final:17};const W=Math.max(1,wi.w);
+  const chOfWeek=w=>D.chapters.find(c=>c.week_from&&c.week_from<=w&&w<=(c.week_to||c.week_from));
+  const ch=wi.ch||chOfWeek(W)||(L.next?D.chById[L.next.chapter_id]:null);
+  const pend=D.assignments.filter(a=>!D.subKey[a.id+"|"+sid()]).sort((x,y)=>(ts(x.due_at)||9e15)-(ts(y.due_at)||9e15));
+  const openQ=D.quizzes.filter(q=>q.counts_in_grade&&!D.attemptKey[q.id+"|"+sid()]?.submitted_at&&(!q.opens_at||ts(q.opens_at)<=now)&&(!q.closes_at||ts(q.closes_at)>now));
   const openSess=D.sessions.filter(s=>s.is_open&&!D.attKey[s.id+"|"+sid()]);
-  const pend=D.assignments.filter(a=>!D.subKey[a.id+"|"+sid()]).sort((a,b)=>(ts(a.due_at)||9e15)-(ts(b.due_at)||9e15));
-  const gq=D.quizzes.filter(q=>q.counts_in_grade&&!D.attemptKey[q.id+"|"+sid()]?.submitted_at&&(!q.closes_at||ts(q.closes_at)>Date.now()));
-  const todo=[];
-  openSess.forEach(s=>todo.push(`<li><span class="ic">✅</span><span><b>เช็คชื่อ${esc(s.title?" "+s.title:"")}</b><br><span class="muted small">คาบเปิดอยู่ กรอกรหัสจากจอหน้าห้อง</span></span><a class="btn sm pri" href="#attend" style="margin-left:auto">เช็คชื่อ</a></li>`));
-  gq.forEach(q=>todo.push(`<li><span class="ic">📝</span><span><b>${esc(q.title)}</b><br><span class="muted small">นับคะแนนเก็บ ทำได้ครั้งเดียว${q.closes_at?" · ปิด "+fmtDT(q.closes_at):""}</span></span><a class="btn sm" href="#quiz/${q.id}" style="margin-left:auto">เปิด</a></li>`));
-  pend.slice(0,4).forEach(a=>{const over=a.due_at&&Date.now()>ts(a.due_at);todo.push(`<li><span class="ic">📋</span><span><b>${esc(a.title)}</b><br><span class="muted small">${a.due_at?(over?"เลยกำหนด ":"ส่งภายใน ")+fmtDT(a.due_at):"ไม่มีกำหนดส่ง"}</span></span><span class="pill ${over?"bad":"warn"}">${over?"ค้างส่ง":"ยังไม่ส่ง"}</span></li>`)});
-  return`<div class="hero"><div class="hero-main has-teach">${teachBadge("cut")}<span class="sticker">ภาคเรียน ${esc(st.term)} · ${esc(weekInfo().label)}${weekInfo().ch?" · บทที่ "+weekInfo().ch.id:""}</span>
-    <h1>สวัสดี ${esc(firstName(me?.full_name))}! พร้อมออกแบบระบบหรือยัง</h1>
-    <p>ทำภารกิจทีละบท อ่าน → ลงมือทำ → ทบทวน → ทดสอบ เก็บ XP ไปพร้อมกับโครงงานของทีม</p>
-    <div class="xp"><div><b>${L.xp}</b><span>XP</span></div><div><b>${L.level}</b><span>เลเวล</span></div><div><b>${L.done}/${L.total}</b><span>ขั้นที่ผ่าน</span></div></div>
-    <div class="bar"><i style="width:${L.total?Math.round(L.done/L.total*100):0}%"></i></div></div>
-   <aside class="next"><span class="lb">🎯 ภารกิจถัดไปของคุณ</span>${nextStep?`<h3>บทที่ ${nextCh.id} · ${esc(nextStep.title)}</h3><p>${esc(nextCh.title)}</p><a class="btn pri" href="#step/${nextStep.id}">เริ่มเลย</a>`:`<h3>ผ่านครบทุกภารกิจแล้ว</h3><p>เยี่ยมมาก ทบทวนบัตรคำก่อนสอบได้ที่เมนูเรียนรู้</p><a class="btn" href="#learn">ไปที่เรียนรู้</a>`}</aside></div>
-  <div class="grid2"><div>
-    <section class="card"><div class="hd">✅ ต้องทำ<span class="r">${new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})}</span></div><div class="bd">${todo.length?`<ul class="todo">${todo.join("")}</ul>`:`<p class="muted" style="margin:0">ไม่มีงานค้าง เยี่ยมมาก</p>`}</div></section>
-    <section class="card"><div class="hd">📢 ประกาศ</div><div class="bd">${annList(D.ann,5)}</div></section></div>
-   <div><section class="card"><div class="hd">📅 การเข้าเรียน<span class="r">เกณฑ์ ${thr}%</span></div><div class="bd">
-      ${A.count?`<div class="row" style="align-items:baseline"><b style="font-family:var(--display);font-size:40px;color:${A.raw*100<thr?"var(--bad)":"var(--ok)"}">${pct(A.raw)}</b><span class="muted">เข้าเรียน ${A.present+A.late} จาก ${A.count-A.leave} คาบ</span></div>
-      <div class="bar" style="margin:8px 0 12px"><i style="width:${Math.round((A.raw||0)*100)}%;background:${A.raw*100<thr?"var(--bad)":"var(--ok)"}"></i></div>
-      <div class="row small"><span class="pill ok">มา ${A.present}</span><span class="pill warn">สาย ${A.late}</span><span class="pill bad">ขาด ${A.absent}</span><span class="pill">ลา ${A.leave}</span></div>
-      ${A.raw*100<thr?`<div class="notice bad" style="margin:12px 0 0">เวลาเรียนต่ำกว่าร้อยละ ${thr} อาจไม่มีสิทธิ์สอบ ปรึกษาอาจารย์ผู้สอน</div>`:""}`:`<p class="muted" style="margin:0">ยังไม่มีการเช็คชื่อ</p>`}</div></section>
-    <section class="card"><div class="hd">📖 ความคืบหน้ารายบท</div><div class="bd">${D.chapters.map(c=>{const ss=stepsOf(c.id).filter(countable);const d=ss.filter(isDone).length;
-      return`<a href="#learn" style="display:grid;grid-template-columns:28px 1fr 60px;gap:8px;align-items:center;text-decoration:none;color:var(--ink);margin-bottom:8px"><span class="m-num" style="width:26px;height:26px;font-size:13px;background:${CH_COLORS[(c.id-1)%9]}">${c.id}</span><span><span class="small" style="display:block;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.title)}</span><span class="bar" style="display:block;height:6px;margin-top:3px"><i style="width:${ss.length?d/ss.length*100:0}%"></i></span></span><span class="small muted" style="text-align:right">${d}/${ss.length}</span></a>`}).join("")}</div></section></div></div>`};
+  const P=D.grades?.[0]?.published;
+  const daysLeft=d=>{const n=Math.ceil((ts(d)-now)/864e5);return n<0?`<span class="dpill bad">เลยกำหนด</span>`:n===0?`<span class="dpill warn">วันนี้</span>`:`<span class="dpill">อีก ${n} วัน</span>`};
+  // this week's 3 steps
+  const KD={lesson:"อ่านบทเรียน",workshop:"ทำใบงานในคาบ",quiz:"แบบฝึกท้ายบท",flashcards:"ทบทวนบัตรคำ"};
+  const steps=ch?stepsOf(ch.id).filter(s=>countable(s)&&KD[s.kind]):[];
+  const pick=["lesson","workshop","quiz"].map(k=>steps.find(s=>s.kind===k)).filter(Boolean);
+  const chAsg=ch?pend.find(a=>a.chapter_id===ch.id||new RegExp("ปฏิบัติ\\s*"+ch.id+"\\b").test(a.title)):null;
+  const cards=pick.slice(0,chAsg?2:3).map((s,i)=>{const d=isDone(s);return`<a class="tw-step ${d?"done":""}" href="#step/${s.id}"><span class="n">${d?"✓":i+1}</span><span class="ic">${KIND[s.kind]?.[0]||"📌"}</span><span class="tx"><b>${esc(KD[s.kind])}</b><small>${d?"ทำแล้ว":esc(s.title)}</small></span><span class="go">›</span></a>`});
+  if(chAsg)cards.push(`<a class="tw-step" href="#work"><span class="n">${cards.length+1}</span><span class="ic">📤</span><span class="tx"><b>ส่งงาน: ${esc(chAsg.title)}</b><small>${chAsg.due_at?"กำหนดส่ง "+fmtDT(chAsg.due_at):"ไม่มีกำหนดส่ง"}</small></span><span class="go">›</span></a>`);
+  const weekDone=w=>{const c=chOfWeek(w);if(!c)return null;const ss=stepsOf(c.id).filter(countable);return ss.length&&ss.every(isDone)};
+  const strip=Array.from({length:16},(_,i)=>i+1).map(w=>{const cur=w===W,past=w<W,dn=weekDone(w);const lb=w===+ex.midterm?"สอบ":"";
+    return`<a href="#learn" class="wk ${cur?"cur":past?(dn===false?"miss":"past"):""}" title="สัปดาห์ที่ ${w}${lb?" (สอบกลางภาค)":""}">${past&&dn!==false?"✓":w}</a>`}).join("");
+  const tile=(ico,cls,big,small)=>`<div class="hst"><div class="hico ${cls}">${ico}</div><div><b>${big}</b><span>${small}</span></div></div>`;
+  const upcoming=[...pend.filter(a=>a.due_at&&ts(a.due_at)>now&&ts(a.due_at)<now+14*864e5).map(a=>({t:ts(a.due_at),i:"📋",n:a.title,k:"งาน",h:"#work"})),
+    ...openQ.filter(q=>q.closes_at&&ts(q.closes_at)<now+14*864e5).map(q=>({t:ts(q.closes_at),i:"📝",n:q.title,k:"แบบทดสอบปิด",h:"#quiz/"+q.id}))].sort((x,y)=>x.t-y.t);
+  let lastDay="";const upHtml=upcoming.map(u=>{const day=new Date(u.t).toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"short"});const hd=day!==lastDay?`<div class="up-day">${day}</div>`:"";lastDay=day;
+    return hd+`<a class="up-row" href="${u.h}"><span class="ic">${u.i}</span><span class="tx"><b>${esc(u.n)}</b><small>${u.k} · ${new Date(u.t).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})} น.</small></span>${daysLeft(u.t)}<span class="go">›</span></a>`}).join("");
+  return`${sadBanner()}
+  <p class="hhello">สวัสดี <b>${esc(me?.full_name||S.profile?.full_name||"")}</b></p>
+  ${openSess.length?`<a class="live-att" href="#attend"><span class="dot"></span><b>คาบเช็คชื่อเปิดอยู่</b><span>สแกน QR หรือกรอกรหัสจากจอหน้าห้อง</span><span class="go">เช็คชื่อ ›</span></a>`:""}
+  <section class="tw"><div class="tw-head"><span class="pin">📍</span><div><small>สัปดาห์นี้</small><h2>${esc(wi.label)}${ch?` · บทที่ ${ch.id} ${esc(ch.title)}`:""}</h2></div></div>
+    ${cards.length?`<div class="tw-steps">${cards.join("")}</div>`:`<p class="muted" style="margin:6px 0 14px">${W===+ex.midterm||W===+ex.final?"สัปดาห์สอบ ทบทวนบัตรคำและแบบฝึกท้ายบทที่เมนูเรียนรู้":"ยังไม่มีภารกิจของสัปดาห์นี้"}</p>`}
+    <div class="wk-strip">${strip}</div>
+    <p class="tw-note">นับสัปดาห์ตามปฏิทินเรียน (สัปดาห์ที่ 1 เริ่ม ${new Date(st.term_start||"2026-11-23").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})})</p>
+    <a class="tw-back" href="#learn">📚 ยังเรียนไม่ครบสัปดาห์ก่อนหน้า? ไปที่ “เรียนรู้” เพื่อทำย้อนหลัง ›</a></section>
+  <div class="hstats4">${tile("🏆","i1",A.count?pct(A.raw):"–",`การเข้าเรียน (${A.present+A.late}/${A.count-A.leave} คาบ)`)}${tile("⚡","i2",L.xp,`XP · ผ่าน ${L.done}/${L.total} ขั้น`)}${tile("🏅","i3",P?nf(P.total):"–",P?`คะแนนสะสม / 100 · เกรด ${esc(P.grade||"-")}`:"ยังไม่เผยแพร่คะแนน")}${tile("📅","i4",pend.length,"งานที่ยังไม่ส่ง")}</div>
+  ${A.count>=+(st.rules?.min_sessions_for_risk??3)&&A.raw*100<thr?`<div class="notice bad" style="margin-top:14px">เวลาเรียนต่ำกว่าร้อยละ ${thr} อาจไม่มีสิทธิ์สอบ ปรึกษาอาจารย์ผู้สอน</div>`:""}
+  <div class="hgrid">
+    <section class="ncard"><div class="nhd">งานที่ต้องส่ง<span class="r">🔔</span></div><div class="nbd">${pend.length?pend.slice(0,5).map(a=>`<a class="up-row" href="#work"><span class="tx"><b>${esc(a.title)}</b><small>${a.due_at?"กำหนดส่ง "+fmtDT(a.due_at):"ไม่มีกำหนดส่ง"}</small></span>${a.due_at?daysLeft(a.due_at):""}<span class="go">›</span></a>`).join("")+(pend.length>5?`<a class="nmore" href="#work">ดูงานทั้งหมด (${pend.length} ชิ้น) ›</a>`:""):`<div class="nempty"><b>ส่งครบทุกงานแล้ว 🎉</b><span>เยี่ยมมาก รอใบงานบทถัดไปได้เลย</span></div>`}</div></section>
+    <div class="hcol">
+      <section class="ncard"><div class="nhd">📝 แบบทดสอบที่เปิดอยู่<a class="r" href="#quizzes">ดูทั้งหมด →</a></div><div class="nbd">${openQ.length?openQ.map(q=>`<a class="up-row" href="#quiz/${q.id}"><span class="tx"><b>${esc(q.title)}</b><small>ทำได้ครั้งเดียว${q.closes_at?" · ปิด "+fmtDT(q.closes_at):""}</small></span><span class="go">›</span></a>`).join(""):`<div class="nempty"><b>ตอนนี้ยังไม่มีแบบทดสอบที่เปิด</b><span>ระหว่างนี้ทบทวนบทเรียนและทำแบบฝึกท้ายบทได้เลย</span><a class="btn sm pri" href="#learn">ไปหน้าเรียนรู้ ›</a></div>`}</div></section>
+      <section class="ncard"><div class="nhd">📅 กำหนดการที่จะถึง (14 วัน)<a class="r" href="#work">ดูงานทั้งหมด →</a></div><div class="nbd">${upHtml||`<div class="nempty"><span>ไม่มีกำหนดส่งใน 14 วันนี้</span></div>`}</div></section>
+    </div></div>
+  <section class="ncard" style="margin-top:18px"><div class="nhd">📢 ประกาศ</div><div class="nbd" style="padding:4px 20px 10px">${annList(D.ann,5)}</div></section>`};
 S_AFTER.home=()=>{const unread=D.ann.filter(a=>!D.readSet.has(String(a.id)));if(!unread.length)return;
   sb.from("announcement_reads").insert(unread.map(a=>({announcement_id:a.id,user_id:S.session.user.id}))).then(r=>{if(!r.error)unread.forEach(a=>D.readSet.add(String(a.id)));paintBell()})};
 
