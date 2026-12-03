@@ -918,6 +918,8 @@ a.toc-i:hover{background:#F1F6FF}
 .cc{border:1.5px solid #DCE6F6;border-radius:16px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:4px}
 .cc b{color:#2F5FD0;font-family:var(--display);font-size:16.5px}.cc span{color:#5B6680;font-size:14px;line-height:1.55}
 .slide .cc-grid{grid-template-columns:repeat(auto-fill,minmax(22cqw,1fr));gap:1.2cqw}.slide .cc{padding:1.2cqw 1.6cqw}.slide .cc b{font-size:clamp(12px,2cqw,22px)}.slide .cc span{font-size:clamp(10px,1.6cqw,17px)}
+.g-jump{border:0;background:#FFF1D6;color:#7A4A00;border-radius:999px;padding:2px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin-left:2px}.g-jump:hover{background:#FFE3B0}
+.exq.flash-miss{border-color:#E69A00;box-shadow:0 0 0 4px rgba(230,154,0,.25)}
 
 </style>
 </head>
@@ -4091,7 +4093,7 @@ S_PAGES.step=id=>{
   let body="";
   if(s.kind==="lesson"||s.kind==="workshop"){
     body=`<div class="prose">${md(s.body)||`<p class="muted">ยังไม่มีเนื้อหา</p>`}</div>`;
-    if(/^\?\? /m.test(s.body||""))body=`<div class="exbar" id="exBar"></div>`+body+`<div class="exbar" style="margin-top:16px"><span class="muted">แบบฝึกหัดนี้ทำซ้ำได้ไม่จำกัด ไม่นับคะแนน · ตอบครบแล้วกดทำเครื่องหมายว่าเสร็จเพื่อรับ XP</span></div>`;
+    if(/^\?\? /m.test(s.body||""))body=`<div class="exbar" id="exBar"></div>`+body+`<div class="exbar" style="margin-top:16px"><span class="muted">แบบฝึกหัดนี้ไม่นับคะแนน · ตอบให้ครบทุกข้อ (ถูกหรือผิดก็ได้) แล้วกด “ถัดไป” ได้เลย</span></div>`;
     if(s.kind==="workshop"){const as=D.assignments.filter(a=>a.chapter_id===s.chapter_id&&a.published!==false);
       if(as.length)body+=`<div class="notice" style="margin-top:16px"><b>ส่งงานของบทนี้:</b> ${as.map(a=>`<a href="#work/${a.id}">${esc(a.title)}</a>`).join(" · ")}</div>`}
     if(s.url)body+=`<p><a class="btn" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">เปิดไฟล์แนบ</a></p>`;
@@ -4136,7 +4138,7 @@ async function startTrack(s){
   paintGate(s)}
 function gateConds(s){const L=[];if(!TR)return L;
   if(TR.min>0)L.push([TR.sec>=TR.min,`ใช้เวลาเรียน ${fmtMS(Math.min(TR.sec,TR.min))} / ${fmtMS(TR.min)} นาที`,TR.min?Math.min(1,TR.sec/TR.min):1]);
-  if(s.kind==="lesson"||s.kind==="workshop"){const ex=$$(".exq");if(ex.length){const d=ex.filter(b=>b.classList.contains("answered")).length;L.push([d===ex.length,`ตอบแบบฝึกหัดครบ ${d}/${ex.length} ข้อ`])}else L.push([TR.end,"เลื่อนอ่านจนจบหน้า"])}
+  if(s.kind==="lesson"||s.kind==="workshop"){const ex=$$(".exq");if(ex.length){const d=ex.filter(b=>b.classList.contains("answered")).length;const miss=ex.map((b,i)=>b.classList.contains("answered")?null:i+1).filter(Boolean);L.push([d===ex.length,`ตอบแบบฝึกหัดครบ ${d}/${ex.length} ข้อ`+(miss.length&&miss.length<=5?` · ยังไม่ได้ตอบ ${miss.map(n=>`<button type="button" class="g-jump" data-act="exJump" data-n="${n}">ข้อ ${n}</button>`).join(" ")}`:miss.length?` · <button type="button" class="g-jump" data-act="exJump" data-n="${miss[0]}">ไปข้อที่ยังไม่ได้ตอบ</button>`:"")])}else L.push([TR.end,"เลื่อนอ่านจนจบหน้า"])}
   if(s.kind==="slides"&&S.ui.sl&&$("#deck"))L.push([S.ui.sl.max>=S.ui.sl.n-1,`ดูสไลด์ครบ ${S.ui.sl.max+1}/${S.ui.sl.n} หน้า`]);
   if(RES_KINDS.includes(s.kind)&&s.url&&!$("#deck"))L.push([TR.opened||!!embedUrl(safeUrl(s.url)),"เปิดดูสื่อ"]);
   if(s.kind==="flashcards"){const f=S.ui.fc;const n=(s.cards||[]).length;L.push([f&&f.seen.size>=n,`ดูบัตรคำครบ ${f?f.seen.size:0}/${n} ใบ`])}
@@ -4163,6 +4165,7 @@ Object.assign(ACT,{
     const ok=el.dataset.ok==="1";el.classList.add(ok?"right":"wrong");if(!ok)box.querySelector('[data-ok="1"]')?.classList.add("right");
     box.querySelectorAll(".exq-b").forEach(b=>b.disabled=true);const f=box.querySelector(".exq-f");f.hidden=false;f.className="exq-f "+(ok?"ok":"bad");
     f.innerHTML=`<b>${ok?"ถูกต้อง เยี่ยมมาก! 🎉":"ยังไม่ใช่ ลองดูคำอธิบาย"}</b>${EXN_STORE[box.id]?`<span>${esc(EXN_STORE[box.id])}</span>`:""}`;exScore();if(TR)paintGate(D.stepById[TR.id])},
+  exJump:el=>{const b=$$(".exq")[+el.dataset.n-1];if(!b)return;b.scrollIntoView({behavior:"smooth",block:"center"});b.classList.add("flash-miss");setTimeout(()=>b.classList.remove("flash-miss"),1800)},
   exReset:()=>{document.querySelectorAll(".exq").forEach(b=>{b.classList.remove("answered");b.querySelectorAll(".exq-b").forEach(x=>{x.disabled=false;x.classList.remove("right","wrong")});const f=b.querySelector(".exq-f");f.hidden=true});exScore();window.scrollTo({top:0,behavior:"smooth"})},
   slMove:el=>slideGo(S.ui.sl.i+ +el.dataset.d),
   slFull:()=>{const d=$("#deck");if(!d)return;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen?.()},
