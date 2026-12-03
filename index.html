@@ -1002,6 +1002,49 @@ a.toc-i:hover{background:#F1F6FF}
 .dqm>*:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(30,80,160,.12)}.dqm span{font-size:28px}
 @media (max-width:1200px){.dks{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid,.dgrid3{grid-template-columns:1fr}}
 @media (max-width:760px){.dbn{grid-template-columns:120px minmax(0,1fr);height:180px}.dbn-ch{display:none}.dbn-tag{display:none}.dks{grid-template-columns:1fr}}
+/* ===== student home v5: learning path + 3-column row (keeps SAD palette) ===== */
+html,body{background:var(--bg);min-height:100%}
+.lpath{background:#fff;border-radius:22px;box-shadow:0 3px 12px rgba(30,80,160,.1);padding:18px 20px 20px;margin-bottom:16px}
+.lp-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lp-rk{font-size:30px;line-height:1}.lp-ttl{flex:1;min-width:200px}
+.lp-ttl h2{margin:0;font-family:var(--display);font-size:20px;font-weight:700;color:#12306B}.lp-ttl small{color:var(--muted);font-size:13px}
+.lp-stats{display:flex;gap:0;background:#F2F6FD;border-radius:999px;padding:6px 6px;flex-wrap:wrap}
+.lp-stats span{padding:4px 14px;color:#12306B;font-weight:600;font-size:14.5px;white-space:nowrap}.lp-stats span+span{border-left:2px solid #D5E0F2}.lp-stats b{font-family:var(--display)}
+.lp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:16px;align-items:stretch}
+.lp-steps{display:flex;align-items:flex-start;justify-content:space-around;gap:4px;background:linear-gradient(180deg,#F5F9FF,#EAF2FE);border-radius:18px;padding:18px 10px 16px}
+.lp-arr{align-self:center;margin-top:-34px;color:#9DB2D6;font-size:30px;font-weight:300}
+.lp-st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;flex:1;min-width:0}
+.lp-ic{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#fff;box-shadow:0 4px 12px rgba(30,80,160,.12);border:3px solid #E1E9F7}
+.lp-ic i{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;border:2px solid #fff}.lp-ic i svg{width:14px;height:14px}
+.lp-st b{font-family:var(--display);font-weight:600;font-size:15px;color:#12306B;background:#fff;border-radius:999px;padding:4px 14px;box-shadow:0 1px 4px rgba(30,80,160,.1);white-space:nowrap}
+.lp-st small{color:var(--muted);font-size:12.5px}
+.lp-st.cur .lp-ic{background:linear-gradient(135deg,#2F6FE0,#173A8A);border-color:#BFD4FA;box-shadow:0 0 0 7px rgba(47,111,224,.14),0 6px 16px rgba(23,58,138,.3)}
+.lp-st.cur b{background:#2F6FE0;color:#fff}.lp-st.cur small{color:#1F4FB8;font-weight:600}
+.lp-st.ok .lp-ic{border-color:#BFE7CF;background:#F0FBF4}.lp-st.ok b{color:var(--ok)}
+.lp-next{background:linear-gradient(160deg,#FFF8E1,#FFEFC2);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;border:1px solid #FBE3A1}
+.lp-next h3{margin:0;font-family:var(--display);font-size:16.5px;font-weight:700;color:#12306B}
+.lp-next p{margin:0;flex:1;display:flex;flex-direction:column;gap:3px}.lp-next p b{color:#12306B;font-size:15px}.lp-next p span{color:var(--ink-2);font-size:13px}
+.lp-go{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#2F6FE0,#173A8A);color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;font-size:16px;border-radius:999px;padding:11px 18px;box-shadow:0 6px 14px rgba(23,58,138,.28);transition:transform .15s}
+.lp-go:hover{transform:translateY(-2px)}.lp-go span{font-size:20px;line-height:1}
+.hrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ha-in{min-height:118px}.ha-sl{display:flex;gap:12px;align-items:flex-start}
+.ha-ic{flex:none;width:62px;height:62px;border-radius:50%;background:#FFF3D6;display:grid;place-items:center;font-size:32px}
+.ha-sl b{display:block;color:#12306B;font-size:15px;line-height:1.35}.ha-sl p{margin:4px 0;color:var(--ink-2);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.ha-sl small{color:var(--muted);font-size:12.5px}.ha-sl .new{display:inline-block;background:var(--bad);color:#fff;font-size:10.5px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.ha-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}.ha-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#D5E0F2;padding:0;cursor:pointer}.ha-dots button.on{background:#2F6FE0;width:22px;border-radius:6px}
+.hqm-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hqm-g a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:16px;background:#F5F8FE;border:1px solid #E3EAF6;text-decoration:none;color:#12306B;font-weight:600;font-size:14px;transition:transform .15s,box-shadow .15s}
+.hqm-g a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(30,80,160,.12)}.hqm-g a span{font-size:28px}
+.hqm-g em{position:absolute;top:6px;right:8px;background:var(--bad);color:#fff;font-style:normal;font-size:11px;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.hldr .ldr{padding:8px 0}.hldr .ldr>b{font-size:14.5px}.hldr .ldr>b small{color:#2F6FE0;font-weight:600}
+.hldr .ldr.me{background:#EEF4FF;border-radius:12px;padding:8px 10px;margin:0 -10px;border-bottom:0}
+.ldr-sep{text-align:center;color:var(--muted);line-height:1;margin:2px 0}
+@media (max-width:1100px){.hrow{grid-template-columns:1fr 1fr}.hann{grid-column:1/-1}}
+@media (max-width:860px){.lp-body{grid-template-columns:1fr}}
+@media (max-width:640px){.hrow{grid-template-columns:1fr}.lp-steps{display:grid;grid-template-columns:1fr 1fr;gap:14px 6px}.lp-arr{display:none}.lp-ic{width:68px;height:68px;font-size:30px}
+ .lp-stats{width:100%;justify-content:space-between}.lp-stats span{padding:4px 8px;font-size:13px}}
+.ha-sl[hidden]{display:none}
+.hqm-g{height:calc(100% - 40px);grid-auto-rows:1fr}.hqm-g a{justify-content:center}
 
 </style>
 </head>
@@ -3505,6 +3548,11 @@ function createDemoClient(content){
     step_open({p_step}){let v=db.step_views.find(x=>same(x.step_id,p_step)&&x.user_id===uid());if(!v){v={step_id:+p_step,user_id:uid(),first_at:nowI(),last_at:nowI(),seconds:0,opens:1};db.step_views.push(v)}else{v.opens++;v.last_at=nowI()}
       const s=db.steps.find(x=>same(x.id,p_step));return{data:{seconds:v.seconds,min_seconds:Math.min(s?.min_seconds||0,8)},error:null}},
     step_ping({p_step,p_sec}){const v=db.step_views.find(x=>same(x.step_id,p_step)&&x.user_id===uid());if(v){v.seconds+=Math.min(+p_sec||0,40);v.last_at=nowI()}return{data:v?.seconds||0,error:null}},
+    section_leaderboard({p_limit}){const me=sid(),sec=mySec();const mask=n=>{const p=String(n).replace(/^\s*(นางสาว|น\.ส\.|นาย|นาง)\s*/,"").trim().split(/\s+/);return p[0]+(p[1]?" "+p[1][0]+".":"")};
+      const myXp=db.step_progress.filter(x=>x.user_id===uid()).reduce((t,x)=>t+((db.steps.find(s=>same(s.id,x.step_id))||{}).xp||0),0);
+      const rows=db.roster.filter(r=>r.section_id===sec&&r.active).map((r,i)=>({sid:r.student_id,name:mask(r.full_name),xp:r.student_id===me?myXp:[120,95,80,60,40,25][i%9]||0}));
+      rows.sort((a,b)=>b.xp-a.xp);rows.forEach((r,i)=>r.rnk=i&&rows[i-1].xp===r.xp?rows[i-1].rnk:i+1);
+      return{data:rows.filter(r=>(r.xp>0&&r.rnk<=(p_limit||5))||r.sid===me).map(r=>({rnk:r.rnk,name:r.name,xp:r.xp,is_me:r.sid===me})),error:null}},
     complete_step({p_step}){if(!db.step_progress.some(x=>same(x.step_id,p_step)&&x.user_id===uid()))db.step_progress.push({step_id:+p_step,user_id:uid(),done_at:nowI()});return{data:true,error:null}},
     claim_student_id({p_sid}){const r=db.roster.find(x=>x.student_id===String(p_sid).trim()&&x.active);if(!r)return err("ไม่พบรหัสนักศึกษานี้ในรายชื่อรายวิชา ติดต่ออาจารย์ผู้สอน");
       if(db.profiles.some(p=>p.student_id===r.student_id))return err("รหัสนักศึกษานี้ถูกผูกกับบัญชีอื่นแล้ว ติดต่ออาจารย์ผู้สอน");
@@ -4051,37 +4099,56 @@ S_PAGES.home=()=>{
     ...pend.map(a=>({t:a.due_at?ts(a.due_at):9e15,tag:["ส่งงาน","b"],n:a.title,sub:a.due_at?"กำหนดส่ง "+fmtDT(a.due_at):"ไม่มีกำหนดส่ง",btn:["ส่งงาน ›","#work","b"],due:a.due_at}))].sort((x,y)=>x.t-y.t);
   const firstT=up.find(u=>u.t<9e15)?.t;const fd=firstT?new Date(firstT):null;
   const annNew=a=>!D.readSet.has(String(a.id));
+  // learning path: chapter where the student is now
+  const pc=L.next?D.chById[L.next.chapter_id]:[...D.chapters].reverse().find(c=>c.published!==false&&stepsOf(c.id).some(countable));
+  const pss=pc?stepsOf(pc.id).filter(countable):[];
+  const isEx=s=>s.kind==="lesson"&&/^\?\? /m.test(s.body||"");
+  const stg=s=>s.kind==="quiz"?2:s.kind==="lesson"&&!isEx(s)?0:1;
+  const G=[0,1,2].map(i=>pss.filter(s=>stg(s)===i));
+  const chDone=pss.length&&pss.every(isDone);const chXp=pss.filter(isDone).reduce((t,s)=>t+(s.xp||0),0),chXpT=pss.reduce((t,s)=>t+(s.xp||0),0);
+  const curStage=chDone?3:L.next&&pc&&L.next.chapter_id===pc.id?stg(L.next):0;
+  const SG=[["📖","อ่านบทเรียน","ทำความเข้าใจเนื้อหา"],["🎬","ทบทวนความรู้","สไลด์ · แบบฝึก · บัตรคำ"],["📝","ทำแบบทดสอบ","วัดความเข้าใจ"],["🏆","สะสมคะแนน","ก้าวสู่ความสำเร็จ"]];
+  const path=SG.map(([ic,t,sub],i)=>{const g=G[i];const dn=i<3?g.filter(isDone).length:chXp,tt=i<3?g.length:chXpT;
+    const ok=i<3?(tt&&dn>=tt):chDone,cur=!ok&&i===curStage;
+    return`${i?`<span class="lp-arr" aria-hidden="true">›</span>`:""}<div class="lp-st ${ok?"ok":cur?"cur":""}"><span class="lp-ic">${ic}${ok?`<i>${ICON.check}</i>`:""}</span><b>${t}</b><small>${i<3?(tt?`${dn}/${tt} ขั้น`:"—"):`${dn}/${tt} XP`}</small></div>`}).join("");
+  const nx=L.next;const nxCh=nx?D.chById[nx.chapter_id]:null;
+  const firstAnn=D.ann.slice(0,4);
   return`${sadBanner()}
-  <div class="hello2"><span>สวัสดี <b>${esc(me?.full_name||S.profile?.full_name||"")}</b></span><a class="att-chip ${A.count&&A.raw*100<thr?"bad":""}" href="#attend">🏆 เข้าเรียน ${A.count?pct(A.raw):"–"} <small>(${A.present+A.late}/${A.count-A.leave} คาบ)</small></a></div>
+  <div class="hello2"><span>สวัสดี <b>${esc(me?.full_name||S.profile?.full_name||"")}</b> 👋</span><a class="att-chip ${A.count&&A.raw*100<thr?"bad":""}" href="#attend">✅ เข้าเรียน ${A.count?pct(A.raw):"–"} <small>(${A.present+A.late}/${A.count-A.leave} คาบ)</small></a></div>
   ${openSess.length?`<a class="live-att" href="#attend"><span class="dot"></span><b>คาบเช็คชื่อเปิดอยู่</b><span>สแกน QR หรือกรอกรหัสจากจอหน้าห้อง</span><span class="go">เช็คชื่อ ›</span></a>`:""}
   ${A.count>=+(st.rules?.min_sessions_for_risk??3)&&A.raw*100<thr?`<div class="notice bad" style="margin-bottom:14px">เวลาเรียนต่ำกว่าร้อยละ ${thr} อาจไม่มีสิทธิ์สอบ ปรึกษาอาจารย์ผู้สอน</div>`:""}
-  <section class="tw"><div class="tw-head"><span class="pin">📍</span><div><small>สัปดาห์นี้</small><h2>${esc(wi.label)}${ch?` · บทที่ ${ch.id} ${esc(ch.title)}`:""}</h2></div></div>
-    ${cards.length?`<div class="tw-steps">${cards.join("")}</div>`:`<p class="muted" style="margin:6px 0 14px">${W===+ex.midterm||W===+ex.final?"สัปดาห์สอบ ทบทวนบัตรคำและแบบฝึกท้ายบทที่เมนูเรียนรู้":"ยังไม่มีภารกิจของสัปดาห์นี้"}</p>`}
-    <div class="wk-strip">${strip}</div>
-    <p class="tw-note">นับสัปดาห์ตามปฏิทินเรียน (สัปดาห์ที่ 1 เริ่ม ${new Date(st.term_start||"2026-11-23").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"})}) · <a href="#learn">ยังเรียนไม่ครบสัปดาห์ก่อนหน้า? ไปที่ “เรียนรู้” ›</a></p></section>
-  <div class="row2">
-    <section class="pcard prog"><h3>📊 ความก้าวหน้าการเรียนของคุณ</h3><div class="prog-in">${donut(L.total?L.done/L.total:0)}
-      <ul class="chk">${[[lesD,lesT,"เรียนบทเรียน"],[actD,actT,"ทำกิจกรรม/ใบงาน"],[asgD,asgT,"ส่งงาน"],[qzD,qzT,"แบบทดสอบท้ายบท"]].map(([d,t,l])=>`<li class="${t&&d>=t?"ok":""}"><span class="ck">${t&&d>=t?ICON.check:""}</span><span class="cl">${l}</span><b>${d}/${t}</b></li>`).join("")}</ul></div>
-      <a class="btn pri sm prog-btn" href="#learn">ดูรายละเอียด ›</a></section>
-    <div class="tiles3">
-      <a class="tile3 t-b" href="#learn"><span class="ti">📖</span><b>${lesT}</b><span>บทเรียน</span><em>ดูทั้งหมด ›</em></a>
-      <a class="tile3 t-g" href="#learn"><span class="ti">📋</span><b>${actT}</b><span>กิจกรรม</span><em>ดูทั้งหมด ›</em></a>
-      <a class="tile3 t-o" href="#scores"><span class="ti">🏆</span><b>${L.xp}<small> XP</small></b><span>เลเวล ${L.level}</span><em>ดูคะแนน ›</em></a></div>
-    <section class="pcard ann2"><h3>📢 ประกาศจากอาจารย์</h3>${D.ann.length?D.ann.slice(0,3).map(x=>`<div class="an-row">${annNew(x)?`<span class="new">NEW</span>`:`<span class="odot"></span>`}<div><b>${esc(x.title)}</b><small>📅 ${fmtDT(x.created_at)}</small>${x.body?`<p>${esc(x.body)}</p>`:""}</div></div>`).join(""):`<p class="muted" style="margin:6px 0">ยังไม่มีประกาศ</p>`}</section>
+  <section class="lpath"><div class="lp-head"><span class="lp-rk">🚀</span><div class="lp-ttl"><h2>เส้นทางการเรียนรู้ของคุณ</h2><small>${esc(wi.label)}${pc?` · บทที่ ${pc.id} ${esc(pc.title)}`:""}</small></div>
+      <div class="lp-stats"><span>⭐ <b>${L.xp}</b> XP</span><span>📊 Level <b>${L.level}</b></span><span>🏆 <b>${L.done}/${L.total}</b> ขั้นที่ผ่าน</span></div></div>
+    <div class="lp-body"><div class="lp-steps">${path}</div>
+      <aside class="lp-next"><h3>📣 ภารกิจถัดไปของคุณ</h3>
+        ${nx?`<p><b>${esc(nx.title)}</b><span>บทที่ ${nxCh.id} ${esc(nxCh.title)}</span></p><a class="lp-go" href="#step/${nx.id}">▶ ${L.done?"เรียนต่อเลย":"เริ่มเรียนรู้เลย"} <span>›</span></a>`
+          :`<p><b>ผ่านครบทุกภารกิจแล้ว 🎉</b><span>ทบทวนบัตรคำและแบบฝึกก่อนสอบได้เลย</span></p><a class="lp-go" href="#learn">↺ ไปที่เรียนรู้ <span>›</span></a>`}</aside></div></section>
+  <div class="hrow">
+    <section class="pcard hann"><h3>📢 ประกาศจากอาจารย์</h3>
+      ${firstAnn.length?`<div class="ha-in">${firstAnn.map((x,i)=>`<div class="ha-sl" data-i="${i}" ${i?"hidden":""}><span class="ha-ic" aria-hidden="true">📣</span><div><b>${annNew(x)?`<span class="new">NEW</span>`:""}${esc(x.title)}</b>${x.body?`<p>${esc(x.body)}</p>`:""}<small>📅 ${fmtDT(x.created_at)}</small></div></div>`).join("")}</div>
+        ${firstAnn.length>1?`<div class="ha-dots">${firstAnn.map((_,i)=>`<button data-act="annGo" data-i="${i}" class="${i?"":"on"}" aria-label="ประกาศที่ ${i+1}"></button>`).join("")}</div>`:""}`
+        :`<p class="muted" style="margin:6px 0">ยังไม่มีประกาศ</p>`}</section>
+    <section class="pcard hqm"><h3>⭐ เมนูด่วน</h3><div class="hqm-g">
+      <a href="#learn"><span>📖</span>เรียนรู้</a><a href="#attend"><span>✅</span>เช็คชื่อ</a><a href="#work"><span>📋</span>งาน${pend.length?`<em>${pend.length}</em>`:""}</a>
+      <a href="#quizzes"><span>📝</span>แบบทดสอบ</a><a href="#studio"><span>🚀</span>โครงงาน</a><a href="#scores"><span>📊</span>คะแนน</a></div></section>
+    <section class="pcard hldr"><h3>🏆 อันดับคะแนนประจำกลุ่ม</h3><div id="ldrBox"><p class="muted small" style="margin:6px 0">กำลังโหลด…</p></div></section>
   </div>
-  <div class="row3">
-    <section class="pcard upc"><h3>📅 กิจกรรมที่กำลังจะมาถึง<a class="r" href="#work">ดูงานทั้งหมด ›</a></h3>
-      ${up.length?`<div class="upc-in">${fd?`<div class="dtile"><span>${fd.toLocaleDateString("th-TH",{weekday:"long"})}</span><b>${fd.getDate()}</b><span>${fd.toLocaleDateString("th-TH",{month:"short",year:"numeric"})}</span></div>`:""}
-        <div class="upc-list">${up.slice(0,3).map(u=>`<div class="upc-row"><span class="tag ${u.tag[1]}">${u.tag[0]}</span><div class="tx"><b>${esc(u.n)}</b><small>🕘 ${esc(u.sub)}</small></div>${u.due?daysLeft(u.due):""}<a class="abtn ${u.btn[2]}" href="${u.btn[1]}">${u.btn[0]}</a></div>`).join("")}</div></div>`
-      :`<div class="nempty"><b>ไม่มีงานค้าง 🎉</b><span>ระหว่างนี้ทบทวนบทเรียนที่เมนูเรียนรู้ได้เลย</span></div>`}</section>
-    <section class="pcard qm"><h3>⭐ เมนูด่วน</h3><div class="qm-grid">
-      <a href="#learn" class="q1"><span>📖</span>เนื้อหาการเรียน</a><a href="#learn" class="q2"><span>✏️</span>ใบงาน/แบบฝึก</a><a href="#quizzes" class="q3"><span>📝</span>แบบทดสอบ</a>
-      <a href="#work" class="q4"><span>📤</span>ส่งงาน</a><a href="#scores" class="q5"><span>📊</span>ผลการเรียน</a><a href="#attend" class="q6"><span>✅</span>เช็คชื่อ</a></div></section>
-  </div>
+  ${up.length?`<section class="pcard upc" style="margin-top:16px"><h3>📅 กิจกรรมที่กำลังจะมาถึง<a class="r" href="#work">ดูงานทั้งหมด ›</a></h3>
+      <div class="upc-in">${fd?`<div class="dtile"><span>${fd.toLocaleDateString("th-TH",{weekday:"long"})}</span><b>${fd.getDate()}</b><span>${fd.toLocaleDateString("th-TH",{month:"short",year:"numeric"})}</span></div>`:""}
+        <div class="upc-list">${up.slice(0,3).map(u=>`<div class="upc-row"><span class="tag ${u.tag[1]}">${u.tag[0]}</span><div class="tx"><b>${esc(u.n)}</b><small>🕘 ${esc(u.sub)}</small></div>${u.due?daysLeft(u.due):""}<a class="abtn ${u.btn[2]}" href="${u.btn[1]}">${u.btn[0]}</a></div>`).join("")}</div></div></section>`:""}
   <div class="hfoot"><p>— “เรียนรู้วันนี้ สู่อนาคตที่เราสร้างได้ไปด้วยกัน” —</p><img src="${SKY_IMG}" alt=""></div>`};
-S_AFTER.home=()=>{const unread=D.ann.filter(a=>!D.readSet.has(String(a.id)));if(!unread.length)return;
+S_AFTER.home=()=>{loadLdr();const unread=D.ann.filter(a=>!D.readSet.has(String(a.id)));if(!unread.length)return;
   sb.from("announcement_reads").insert(unread.map(a=>({announcement_id:a.id,user_id:S.session.user.id}))).then(r=>{if(!r.error)unread.forEach(a=>D.readSet.add(String(a.id)));paintBell()})};
 
+function loadLdr(){const box=document.getElementById("ldrBox");if(!box)return;
+  sb.rpc("section_leaderboard",{p_limit:5}).then(({data,error})=>{const el=document.getElementById("ldrBox");if(!el)return;
+    if(error){el.innerHTML=`<p class="muted small" style="margin:6px 0">ยังแสดงอันดับไม่ได้</p>`;return}
+    const rows=(data||[]);const top=rows.filter(r=>r.xp>0&&r.rnk<=5);const mine=rows.find(r=>r.is_me);
+    const row=r=>`<div class="ldr${r.is_me?" me":""}"><span class="rk r${r.rnk}">${r.rnk}</span><b>${esc(r.name)}${r.is_me?` <small>(คุณ)</small>`:""}</b><span class="lxp">${r.xp} XP</span></div>`;
+    el.innerHTML=(top.length?top.map(row).join(""):`<div class="nempty"><b>ยังไม่มีใครสะสม XP</b><span>เริ่มเรียนก่อน ขึ้นอันดับ 1 ได้เลย! 🚀</span></div>`)
+      +(mine&&!top.some(r=>r.is_me)?`<div class="ldr-sep">…</div>${mine.xp>0?row(mine):`<div class="ldr me"><span class="rk">–</span><b>${esc(mine.name)} <small>(คุณ)</small></b><span class="lxp">0 XP</span></div>`}`:"")},
+    ()=>{const el=document.getElementById("ldrBox");if(el)el.innerHTML=`<p class="muted small">ยังแสดงอันดับไม่ได้</p>`})}
+ACT.annGo=el=>{const i=el.dataset.i;const sec=el.closest(".hann");sec.querySelectorAll(".ha-sl").forEach(x=>x.hidden=x.dataset.i!==i);sec.querySelectorAll(".ha-dots button").forEach(b=>b.classList.toggle("on",b.dataset.i===i))};
 function missionCards(teacherMode){
   const WI=weekInfo();
   return D.chapters.map(c=>{const ss=stepsOf(c.id);const cnt=ss.filter(countable);const d=cnt.filter(isDone).length;const now=WI.ch&&WI.ch.id===c.id;
