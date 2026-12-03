@@ -4079,7 +4079,7 @@ function chShell(c,s,inner,{prev,next,canNext}){const [n,t]=stepNum(s);const ss=
     ${inner}
     <nav class="chr-nav" aria-label="เลื่อนขั้น">${prev?`<a class="btn" href="#step/${prev.id}">‹ ก่อนหน้า<small>${esc(stepNum(prev)[1])}</small></a>`:`<span></span>`}
       <a class="btn ghost" href="#learn">🏠 หน้าบทเรียน</a>
-      ${next?(canNext?`<a class="btn pri" href="#step/${next.id}">ถัดไป ›<small>${esc(stepNum(next)[1])}</small></a>`:`<span class="btn dis" aria-disabled="true">ถัดไป 🔒<small>ผ่านขั้นนี้ก่อน</small></span>`):`<a class="btn pri" href="#learn">จบเส้นทาง 🎉<small>กลับหน้าบทเรียน</small></a>`}</nav>
+      ${next?(canNext?`<a class="btn pri" href="#step/${next.id}">ถัดไป ›<small>${esc(stepNum(next)[1])}</small></a>`:`<span class="btn dis" id="nextLock" aria-disabled="true">ถัดไป 🔒<small>ผ่านเงื่อนไขขั้นนี้ก่อน</small></span>`):`<a class="btn pri" href="#learn">จบเส้นทาง 🎉<small>กลับหน้าบทเรียน</small></a>`}</nav>
   </main></div></div>`}
 function stepNav(s){const all=D.chapters.flatMap(c=>stepsOf(c.id)).filter(x=>S.teacher||countable(x));const i=all.findIndex(x=>x.id===s.id);return{prev:all[i-1],next:all[i+1]}}
 S_PAGES.step=id=>{
@@ -4141,8 +4141,9 @@ function gateConds(s){const L=[];if(!TR)return L;
   return L}
 const fmtMS=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,"0")}`;
 function paintGate(s){const g=$("#gate"),b=$("#doneBtn");if(!g||!TR)return;const L=gateConds(s);const all=L.every(x=>x[0]);
-  g.innerHTML=`<div class="g-h">${all?"✅ ครบเงื่อนไขแล้ว กดปุ่มด้านล่างเพื่อบันทึกว่าเรียนขั้นนี้เสร็จ":"📌 เงื่อนไขก่อนไปขั้นถัดไป"}</div>`+L.map(([ok,t,p])=>`<div class="g-row ${ok?"ok":""}"><span class="g-ck">${ok?ICON.check:""}</span><span>${t}</span>${p!=null&&!ok?`<span class="g-bar"><i style="width:${Math.round(p*100)}%"></i></span>`:""}</div>`).join("");
-  if(b)b.disabled=!all}
+  g.innerHTML=`<div class="g-h">${all?"✅ ครบเงื่อนไขแล้ว กด “เรียนขั้นนี้เสร็จแล้ว” หรือ “ถัดไป” เพื่อไปขั้นถัดไป":"📌 เงื่อนไขก่อนไปขั้นถัดไป"}</div>`+L.map(([ok,t,p])=>`<div class="g-row ${ok?"ok":""}"><span class="g-ck">${ok?ICON.check:""}</span><span>${t}</span>${p!=null&&!ok?`<span class="g-bar"><i style="width:${Math.round(p*100)}%"></i></span>`:""}</div>`).join("");
+  if(b)b.disabled=!all;
+  const nl=$("#nextLock");if(nl&&all)nl.outerHTML=`<button type="button" class="btn pri" data-act="markDone" data-id="${s.id}">ถัดไป ›<small>บันทึกว่าเรียนเสร็จ แล้วไปขั้นถัดไป</small></button>`}
 function exScore(){const all=$$(".exq");const bar=$("#exBar");if(!all.length||!bar)return;const done=all.filter(b=>b.classList.contains("answered")).length,right=all.filter(b=>b.querySelector(".exq-b.right.wrong, .exq-b.right")&&!b.querySelector(".exq-b.wrong")&&b.classList.contains("answered")).length;
   bar.innerHTML=`<span>ทำแล้ว <b>${done}/${all.length}</b> ข้อ · ถูก <b>${right}</b> ข้อ</span>${done===all.length?`<span class="pill ${right/all.length>=.8?"ok":"warn"}">${right/all.length>=.8?"ผ่านเกณฑ์ 80% 🎉":"ทบทวนบทเรียนแล้วลองใหม่"}</span><button class="btn sm" data-act="exReset">ทำใหม่อีกครั้ง</button>`:""}`}
 function slideGo(i){const P=S.ui.sl;if(!P)return;const sl=$$(".slide");P.n=sl.length;P.i=Math.max(0,Math.min(P.n-1,i));P.max=Math.max(P.max||0,P.i);if(TR)paintGate(D.stepById[P.id]);sl.forEach((x,k)=>x.hidden=k!==P.i);
