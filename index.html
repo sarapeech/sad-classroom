@@ -4007,9 +4007,20 @@ function missionCards(teacherMode){
         :`<span class="m-prog"><span class="bar"><i style="width:${cnt.length?d/cnt.length*100:0}%"></i></span>${d}/${cnt.length} ขั้น</span>`}</div>
       ${chBody(c,ss,cnt,d,teacherMode)}</section>`}).join("")}
 function chBody(c,ss,cnt,d,tm){
-  const kinds={};cnt.forEach(s=>{const k=s.kind==="lesson"&&/^แบบฝึกหัด/.test(s.title)?"ex":s.kind;kinds[k]=(kinds[k]||0)+1});
-  const KL={lesson:["📖","บทเรียน"],slides:["📊","สไลด์"],video:["🎬","วิดีโอ"],flashcards:["🃏","บัตรคำ"],ex:["✏️","แบบฝึกหัด"],workshop:["🛠️","ปฏิบัติ"],quiz:["📝","แบบทดสอบ"],doc:["📄","เอกสาร"],link:["🔗","ลิงก์"]};
-  const chips=Object.entries(kinds).map(([k,n])=>`<span class="cchip">${KL[k]?.[0]||"•"} ${KL[k]?.[1]||k}${n>1?` ${n}`:""}</span>`).join("");
+  const isEx=s=>s.kind==="lesson"&&/^\?\? /m.test(s.body||"");
+  const les=cnt.filter(s=>s.kind==="lesson"&&!isEx(s)),ex=cnt.filter(isEx);
+  const sl=cnt.filter(s=>s.kind==="slides"),fc=cnt.filter(s=>s.kind==="flashcards"),vd=cnt.filter(s=>s.kind==="video"),ws=cnt.filter(s=>s.kind==="workshop"),qz=cnt.filter(s=>s.kind==="quiz"),oth=cnt.filter(s=>["doc","link"].includes(s.kind));
+  const nSl=x=>x.url?0:(x.body||"").split(/\n-{3,}\s*\n/).length,nQ=x=>((x.body||"").match(/^\?\? /gm)||[]).length;
+  const parts=[
+    les.length&&["📖",les.length>1?`เนื้อหา ${les.length} ตอน`:"เนื้อหาบทเรียน"],
+    vd.length&&["🎬",`วิดีโอ ${vd.length} เรื่อง`],
+    sl.length&&["📊",sl.some(x=>!x.url)?`สไลด์ ${sl.reduce((t,x)=>t+nSl(x),0)} หน้า`:"สไลด์ประกอบการสอน"],
+    fc.length&&["🃏",`บัตรคำ ${fc.reduce((t,x)=>t+(x.cards||[]).length,0)} ใบ`],
+    ex.length&&["✏️",`แบบฝึกหัด ${ex.reduce((t,x)=>t+nQ(x),0)} ข้อ`],
+    oth.length&&["📄",`เอกสารประกอบ ${oth.length} รายการ`],
+    ws.length&&["🛠️",ws.length>1?`ใบงานปฏิบัติ ${ws.length} ชิ้น`:"ใบงานปฏิบัติ"],
+    qz.length&&["📝","แบบทดสอบท้ายบท"]].filter(Boolean);
+  const chips=parts.map(([i,t])=>`<span class="cchip">${i} ${t}</span>`).join("");
   if(tm){const open=S.ui.chOpen===c.id;
     return`<div class="ch-row"><div class="cchips">${chips||`<span class="muted">ยังไม่มีขั้นในบทนี้</span>`}</div><div class="ch-go">
       ${ss[0]?`<a class="btn" href="#step/${ss[0].id}">👁 ดูหน้าเนื้อหา</a>`:""}<button class="btn ghost" data-act="chToggle" data-id="${c.id}" aria-expanded="${open}">${open?"ซ่อนรายการขั้น ▴":`จัดการขั้น (${ss.length}) ▾`}</button></div></div>
