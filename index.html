@@ -920,6 +920,48 @@ a.toc-i:hover{background:#F1F6FF}
 .slide .cc-grid{grid-template-columns:repeat(auto-fill,minmax(22cqw,1fr));gap:1.2cqw}.slide .cc{padding:1.2cqw 1.6cqw}.slide .cc b{font-size:clamp(12px,2cqw,22px)}.slide .cc span{font-size:clamp(10px,1.6cqw,17px)}
 .g-jump{border:0;background:#FFF1D6;color:#7A4A00;border-radius:999px;padding:2px 10px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin-left:2px}.g-jump:hover{background:#FFE3B0}
 .exq.flash-miss{border-color:#E69A00;box-shadow:0 0 0 4px rgba(230,154,0,.25)}
+/* ===== Learn page v2 (illustrated) ===== */
+.lh2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-bottom:20px}
+.lh2-main{display:grid;grid-template-columns:minmax(180px,34%) minmax(0,1fr);background:#fff;border-radius:26px;box-shadow:0 6px 22px rgba(30,80,160,.14);overflow:hidden}
+.lh2-pic{background:linear-gradient(160deg,#D8E8FF,#EEF5FF)}
+.lh2-pic img{width:100%;height:100%;object-fit:cover;object-position:35% 40%;display:block}
+.lh2-card{padding:18px 20px 16px}
+.lh2-title{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#2F6FE0,#2452B8);color:#fff;font-family:var(--display);font-weight:700;font-size:20px;padding:11px 18px;border-radius:16px;box-shadow:0 6px 14px rgba(47,111,224,.3)}
+.lh2-title .ti{background:#fff;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;font-size:19px}
+.lh2-sub{margin:10px 2px 8px;font-weight:600;color:#33405C;font-size:14.5px}.lh2-sub a{color:#2F6FE0}
+.lh2-greet{background:linear-gradient(90deg,#FFF3C4,#FFF8DF);border-radius:14px;padding:10px 14px;font-weight:600;color:#5A3E00;margin-bottom:12px}
+.lh2-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #E3EAF6;border-radius:16px;padding:10px 0;text-align:center;box-shadow:inset 0 1px 0 #fff}
+.lh2-stats>div+div{border-left:1px solid #EDF2FA}
+.lh2-stats span{display:block;font-size:24px;line-height:1.15}.lh2-stats b{display:block;font-family:var(--display);font-size:28px;color:#12306B;line-height:1.2}.lh2-stats small{color:#5B6680}
+.lh2-bar{display:flex;align-items:center;gap:12px;margin-top:12px}.lh2-bar .bar{flex:1;height:10px;background:#E3EAF6;border-radius:999px;overflow:hidden;display:block}.lh2-bar .bar i{display:block;height:100%;background:linear-gradient(90deg,#2F6FE0,#5B8DEF);border-radius:999px}
+.lh2-bar small{color:#5B6680;white-space:nowrap}.lh2-bar b{color:#12306B}
+.lh2-next{position:relative;background:linear-gradient(160deg,#FFE6EE,#FFD5E2);border-radius:26px;box-shadow:0 6px 22px rgba(200,60,110,.18);padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:hidden}
+.lh2-next::after{content:"✨";position:absolute;right:16px;top:10px;font-size:26px;opacity:.8}
+.nx-h{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.65);border-radius:14px;padding:8px 12px;font-family:var(--display);font-weight:700;color:#7A1838;font-size:17px}
+.nx-h span{font-size:22px}.nx-h em{margin-left:auto;font-style:normal;background:#E5484D;color:#fff;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center;font-size:15px}
+.nx-t{margin:4px 2px;color:#4A2A38;font-size:14.5px;line-height:1.6}.nx-t b{color:#2A1420;font-size:16px}
+.nx-go{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(90deg,#F0386B,#E5266A);color:#fff;font-family:var(--display);font-weight:700;font-size:20px;border-radius:999px;padding:13px 18px;text-decoration:none;box-shadow:0 8px 18px rgba(229,38,106,.35);transition:transform .15s}
+.nx-go:hover{transform:translateY(-2px)}
+/* mission cards */
+.mission{border-radius:24px;padding:18px 20px;box-shadow:0 4px 16px rgba(30,80,160,.1)}
+.mission.now{box-shadow:0 0 0 2.5px #2F6FE0,0 6px 20px rgba(47,111,224,.18)}
+.m-num{width:44px;height:44px;font-size:19px}
+.m-h h3{font-size:19px}
+.m-ok{width:26px;height:26px;border-radius:50%;background:#1FA463;color:#fff;display:inline-grid;place-items:center;font-weight:700;margin-left:6px}
+.m-prog .bar{width:130px;height:9px}
+.cchips{gap:10px}
+.ctile{display:flex;align-items:center;gap:10px;background:#F2F6FD;border:1px solid #E3EAF6;border-radius:16px;padding:8px 14px 8px 10px;min-width:0}
+.ctile .ci{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:21px;box-shadow:0 2px 6px rgba(30,80,160,.1);flex:none}
+.ctile .ct{display:flex;flex-direction:column;line-height:1.25}.ctile b{color:#12306B;font-size:14.5px}.ctile small{color:#5B6680;font-size:13px}
+.ctile:nth-child(6n+1) .ci{background:#E3EEFF}.ctile:nth-child(6n+2) .ci{background:#E2F6EA}.ctile:nth-child(6n+3) .ci{background:#EFE6FF}.ctile:nth-child(6n+4) .ci{background:#FFF1D6}.ctile:nth-child(6n+5) .ci{background:#FDE4E4}.ctile:nth-child(6n+6) .ci{background:#E0F7FA}
+.cchip.ok{background:#E2F6EA;color:#0D5C33;border-radius:999px;padding:8px 14px;font-weight:700;align-self:center}
+.ch-go{align-items:center}
+.trophy{position:relative;display:flex;flex-direction:column;align-items:center;margin-right:6px}
+.tr-cup{font-size:54px;line-height:1;filter:drop-shadow(0 4px 6px rgba(160,110,0,.35))}
+.tr-rib{margin-top:-8px;background:linear-gradient(90deg,#F5B400,#FFCF3A,#F5B400);color:#5A3200;font-family:var(--display);font-weight:800;font-style:italic;padding:3px 14px;border-radius:8px;box-shadow:0 3px 8px rgba(200,140,0,.35);transform:rotate(-4deg);font-size:15px}
+.ch-go .btn.big{border-radius:999px;padding:12px 26px}
+@media (max-width:1100px){.lh2{grid-template-columns:1fr}}
+@media (max-width:700px){.lh2-main{grid-template-columns:1fr}.lh2-pic{max-height:200px}.trophy{display:none}.ctile{flex:1 1 calc(50% - 10px)}}
 
 </style>
 </head>
@@ -4006,7 +4048,7 @@ function missionCards(teacherMode){
     return`<section class="mission${c.published===false?" off":""}${now?" now":""}" ${now?'id="thisweek"':""}><div class="m-h"><span class="m-num" style="background:${CH_COLORS[(c.id-1)%9]}">${c.id}</span>
       <h3>ภารกิจที่ ${c.id} · บทที่ ${c.id} ${esc(c.title)}<small>${esc(c.title_en)} · ${esc(c.weeks)}${c.week_from?" ("+weekRange(c.week_from,c.week_to)+")":""} · ${esc(c.clo)}</small></h3>${now?`<span class="pill acc">📍 สัปดาห์นี้</span>`:""}
       ${teacherMode?`<span class="m-prog">${c.published===false?`<span class="pill bad">ซ่อนจากนักศึกษา</span>`:""}<button class="btn sm" data-act="chEdit" data-id="${c.id}">แก้ไขบท</button><button class="btn sm pri" data-act="stepNew" data-ch="${c.id}">เพิ่มขั้น</button></span>`
-        :`<span class="m-prog"><span class="bar"><i style="width:${cnt.length?d/cnt.length*100:0}%"></i></span>${d}/${cnt.length} ขั้น</span>`}</div>
+        :`<span class="m-prog"><span class="bar"><i style="width:${cnt.length?d/cnt.length*100:0}%"></i></span>${d}/${cnt.length} ขั้น${cnt.length&&d>=cnt.length?`<span class="m-ok">✓</span>`:""}</span>`}</div>
       ${chBody(c,ss,cnt,d,teacherMode)}</section>`}).join("")}
 function chBody(c,ss,cnt,d,tm){
   const isEx=s=>s.kind==="lesson"&&/^\?\? /m.test(s.body||"");
@@ -4014,15 +4056,16 @@ function chBody(c,ss,cnt,d,tm){
   const sl=cnt.filter(s=>s.kind==="slides"),fc=cnt.filter(s=>s.kind==="flashcards"),vd=cnt.filter(s=>s.kind==="video"),ws=cnt.filter(s=>s.kind==="workshop"),qz=cnt.filter(s=>s.kind==="quiz"),oth=cnt.filter(s=>["doc","link"].includes(s.kind));
   const nSl=x=>x.url?0:(x.body||"").split(/\n-{3,}\s*\n/).length,nQ=x=>((x.body||"").match(/^\?\? /gm)||[]).length;
   const parts=[
-    les.length&&["📖",les.length>1?`เนื้อหา ${les.length} ตอน`:"เนื้อหาบทเรียน"],
+    les.length&&["📘",les.length>1?`เนื้อหา ${les.length} ตอน`:"เนื้อหาบทเรียน"],
     vd.length&&["🎬",`วิดีโอ ${vd.length} เรื่อง`],
-    sl.length&&["📊",sl.some(x=>!x.url)?`สไลด์ ${sl.reduce((t,x)=>t+nSl(x),0)} หน้า`:"สไลด์ประกอบการสอน"],
-    fc.length&&["🃏",`บัตรคำ ${fc.reduce((t,x)=>t+(x.cards||[]).length,0)} ใบ`],
+    sl.length&&["🖥️",sl.some(x=>!x.url)?`สไลด์ ${sl.reduce((t,x)=>t+nSl(x),0)} หน้า`:"สไลด์ประกอบการสอน"],
+    fc.length&&["🗂️",`บัตรคำ ${fc.reduce((t,x)=>t+(x.cards||[]).length,0)} ใบ`],
     ex.length&&["✏️",`แบบฝึกหัด ${ex.reduce((t,x)=>t+nQ(x),0)} ข้อ`],
     oth.length&&["📄",`เอกสารประกอบ ${oth.length} รายการ`],
     ws.length&&["🛠️",ws.length>1?`ใบงานปฏิบัติ ${ws.length} ชิ้น`:"ใบงานปฏิบัติ"],
     qz.length&&["📝","แบบทดสอบท้ายบท"]].filter(Boolean);
-  const chips=parts.map(([i,t])=>`<span class="cchip">${i} ${t}</span>`).join("");
+  const tile=(i,t)=>{const m=t.match(/^(.*?)\s(\d+\s\S+)$/);return`<span class="ctile"><span class="ci">${i}</span><span class="ct"><b>${esc(m?m[1]:t)}</b>${m?`<small>${esc(m[2])}</small>`:""}</span></span>`};
+  const chips=parts.map(([i,t])=>tile(i,t)).join("");
   if(tm){const open=S.ui.chOpen===c.id;
     return`<div class="ch-row"><div class="cchips">${chips||`<span class="muted">ยังไม่มีขั้นในบทนี้</span>`}</div><div class="ch-go">
       ${ss[0]?`<a class="btn" href="#step/${ss[0].id}">👁 ดูหน้าเนื้อหา</a>`:""}<button class="btn ghost" data-act="chToggle" data-id="${c.id}" aria-expanded="${open}">${open?"ซ่อนรายการขั้น ▴":`จัดการขั้น (${ss.length}) ▾`}</button></div></div>
@@ -4032,7 +4075,7 @@ function chBody(c,ss,cnt,d,tm){
   const btn=!firstUndone?`<a class="btn big" href="#step/${cnt[0].id}">↺ ทบทวนบทนี้</a>`
     :lk&&lk.chapter_id!==c.id?`<span class="btn big dis" aria-disabled="true">🔒 เรียนบทที่ ${lk.chapter_id} ให้ผ่านก่อน</span>`
     :`<a class="btn pri big" href="#step/${firstUndone.id}">${d?"เรียนต่อ ›":"เริ่มเรียน ›"}</a>`;
-  return`<div class="ch-row"><div class="cchips">${chips}${!firstUndone?`<span class="cchip ok">✓ ผ่านครบแล้ว</span>`:d?`<span class="cchip cur">ถัดไป: ${esc(stepNum(firstUndone)[1])}</span>`:""}</div><div class="ch-go">${btn}</div></div>`}
+  return`<div class="ch-row"><div class="cchips">${chips}${!firstUndone?`<span class="cchip ok">✓ ผ่านครบแล้ว</span>`:d?`<span class="cchip cur">ถัดไป: ${esc(stepNum(firstUndone)[1])}</span>`:""}</div><div class="ch-go">${!firstUndone?`<div class="trophy" aria-label="ผ่านครบแล้ว"><span class="tr-cup">🏆</span><span class="tr-rib">เก่งมาก!</span></div>`:""}${btn}</div></div>`}
 function stepTile(s,tm,i,n){
   const [ic]=KIND[s.kind]||["•"];const dis=!countable(s)&&!tm;
   const sub=dis?"รออาจารย์แนบไฟล์":s.kind==="quiz"&&!tm&&isDone(s)?`ได้ ${nf(+D.attemptKey[s.quiz_id+"|"+sid()]?.score)}/${nf(+D.attemptKey[s.quiz_id+"|"+sid()]?.max_score)}`:s.subtitle||KIND[s.kind]?.[1]||"";
@@ -4054,14 +4097,18 @@ const MASCOT=`<svg viewBox="0 0 200 150" role="img" aria-label="หุ่นย�
 <rect x="28" y="80" width="48" height="40" rx="14" fill="#2F6FE0" stroke="#173A8A" stroke-width="3"/><text x="52" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Prompt,sans-serif">SAD</text>
 <path d="M76 92q14-6 22-14" fill="none" stroke="#173A8A" stroke-width="7" stroke-linecap="round"/><path d="M76 92q14-6 22-14" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
 <path d="M30 92q-12 6-10 18" fill="none" stroke="#173A8A" stroke-width="7" stroke-linecap="round"/><path d="M30 92q-12 6-10 18" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>`;
-function learnHead(){const L=learnStats();const n=L.next,c=n?D.chById[n.chapter_id]:null;
-  const greet=!L.done?"สวัสดีจ้า! เริ่มจากภารกิจแรกกันเลย":n?`เก่งมาก! ผ่านแล้ว ${L.done} ขั้น ไปต่อที่ภารกิจที่ ${c.id} กัน`:"ยอดเยี่ยม! ผ่านครบทุกภารกิจแล้ว";
-  return`<div class="lh"><section class="lh-main"><div class="lh-pic char"><img src="${CHAR_IMG}" alt="นักศึกษาและหุ่นยนต์ผู้ช่วย ชวนเรียนรู้"></div><div class="lh-body">
-    <div class="lh-title">🧭 เส้นทางการเรียนรู้</div><p class="lh-sub">${esc(weekInfo().label)}${weekInfo().ch?` · เรียนบทที่ ${weekInfo().ch.id} <a href="#thisweek" data-act="toWeek">ไปที่บทนี้</a>`:""} · ทำภารกิจทีละบท: อ่าน → ลงมือทำ → ทบทวน → ทดสอบ</p>
-    <div class="lh-greet">${esc(greet)}</div>
-    <div class="lh-stats"><div><span aria-hidden="true">⭐</span><b>${L.xp}</b><small>XP</small></div><div><span aria-hidden="true">🏆</span><b>${L.level}</b><small>เลเวล</small></div><div><span aria-hidden="true">🏁</span><b>${L.done}/${L.total}</b><small>ขั้นที่ผ่าน</small></div></div>
-    <div class="bar lh-bar"><i style="width:${L.total?Math.round(L.done/L.total*100):0}%"></i></div></div></section>
-   <aside class="lh-next"><span class="lb">🎯 ภารกิจถัดไปของคุณ</span>${n?`<h3>ภารกิจที่ ${c.id}</h3><p>${esc(n.title)} · ${esc(c.title)}</p><a class="btn pri" href="#step/${n.id}">เริ่มเลย ›</a>`:`<h3>ครบทุกภารกิจ</h3><p>ทบทวนบัตรคำก่อนสอบได้เลย</p>`}</aside></div>`}
+function learnHead(){const L=learnStats();const n=L.next,c=n?D.chById[n.chapter_id]:null;const wi=weekInfo();
+  const pct=L.total?Math.round(L.done/L.total*100):0;
+  const greet=!L.done?"สวัสดีจ้า! เริ่มภารกิจแรกกันเลยค่ะ ✨":n?`เยี่ยมมาก! ผ่านแล้ว ${L.done} ขั้น ไปต่อที่ภารกิจที่ ${c.id} กันเลยค่ะ ✨`:"ยอดเยี่ยม! ผ่านครบทุกภารกิจแล้ว 🎉";
+  const todo=D.chapters.filter(ch=>ch.published!==false&&stepsOf(ch.id).filter(countable).some(s=>!isDone(s))&&!lockedBy(stepsOf(ch.id).filter(countable).find(s=>!isDone(s))||{})).length;
+  return`<div class="lh2"><section class="lh2-main"><div class="lh2-pic"><img src="${CHAR_IMG}" alt="นักศึกษาและหุ่นยนต์ผู้ช่วย ชวนเรียนรู้"></div>
+    <div class="lh2-card"><div class="lh2-title"><span class="ti">📖</span>เส้นทางการเรียนรู้</div>
+      <p class="lh2-sub">${esc(wi.label)}${wi.ch?` · เรียนบทที่ ${wi.ch.id} <a href="#thisweek" data-act="toWeek">ไปที่บทนี้</a>`:""} · ทำภารกิจทีละบท: อ่าน → ลงมือทำ → ทบทวน → ทดสอบ</p>
+      <div class="lh2-greet">📣 ${esc(greet)}</div>
+      <div class="lh2-stats"><div><span>⭐</span><b>${L.xp}</b><small>XP</small></div><div><span>🏆</span><b>${L.level}</b><small>เลเวล</small></div><div><span>🏁</span><b>${L.done}/${L.total}</b><small>ขั้นที่ผ่าน</small></div></div>
+      <div class="lh2-bar"><span class="bar"><i style="width:${pct}%"></i></span><small>ความคืบหน้า <b>${pct}%</b></small></div></div></section>
+   <aside class="lh2-next"><div class="nx-h"><span>📢</span>ภารกิจที่ต้องทำ${n?`<em>${todo||1}</em>`:""}</div>
+     ${n?`<p class="nx-t"><b>${esc(n.title)}</b><br>${esc(c.title)}</p><a class="nx-go" href="#step/${n.id}">▶ ${L.done?"เรียนต่อ":"เริ่มเลย"}</a>`:`<p class="nx-t"><b>ครบทุกภารกิจแล้ว 🎉</b><br>ทบทวนบัตรคำก่อนสอบได้เลย</p>`}</aside></div>`}
 S_PAGES.learn=()=>learnHead()+missionCards(false);
 
 
