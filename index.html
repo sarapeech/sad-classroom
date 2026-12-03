@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -843,6 +843,67 @@ details.think[open] summary::after{content:"ซ่อน ▴"}
 @media (max-width:900px){.hero4{grid-template-columns:150px minmax(0,1fr);height:200px}.h4-char{display:none}}
 @media (max-width:560px){.hero4{grid-template-columns:110px minmax(0,1fr);height:170px}.h4-teach .tr b{font-size:11.5px}.h4-teach .tr{padding:2px 8px 4px}.h4-tag{font-size:14px;white-space:normal}.h4-sub{display:none}.h4-title{font-size:26px}}
 .h4-char img{object-position:55% 70%}
+/* ===== Sequential learning: locks, gate, tracking ===== */
+.step.locked{opacity:.62;background:#F1F4F9!important;border-style:dashed!important;cursor:not-allowed}
+.step.locked b{color:#5B6680}
+.lockbox{text-align:center;padding:36px 20px}.lockbox .lk-ic{font-size:54px}.lockbox h2{font-family:var(--display);color:#12306B;margin:6px 0 8px}.lockbox p{color:#5B6680;line-height:1.8;margin:0 0 18px}
+.gate{margin:22px 0 4px;border:1.5px solid #D6E3F8;background:#F5F9FF;border-radius:14px;padding:12px 16px}
+.gate .g-h{font-weight:700;color:#12306B;margin-bottom:6px}
+.gate .g-row{display:flex;align-items:center;gap:10px;padding:5px 0;color:#5B6680;font-size:15px}
+.gate .g-row.ok{color:#0D5C33}.gate .g-row.bad{color:#B42318}
+.gate .g-ck{width:20px;height:20px;border-radius:50%;border:2px solid #C7D3E6;display:grid;place-items:center;flex:none}
+.gate .g-row.ok .g-ck{background:#1FA463;border-color:#1FA463;color:#fff}
+.gate .g-bar{flex:1;max-width:220px;height:7px;background:#E3EAF6;border-radius:999px;overflow:hidden}.gate .g-bar i{display:block;height:100%;background:#2F6FE0;border-radius:999px;transition:width .4s}
+#doneBtn:disabled{opacity:.55;cursor:not-allowed}
+.trk-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(260px,1fr);gap:16px;align-items:start}
+@media (max-width:1100px){.trk-grid{grid-template-columns:1fr}}
+table.trk td,table.trk th{white-space:nowrap}
+.trk-c{min-width:78px}.trk-c span{font-size:13px}.trk-c em{display:block;font-style:normal;font-size:12px;color:#6B3FD6;font-weight:700}
+.trk-c .tb{display:block;height:6px;background:#E6EDF8;border-radius:999px;overflow:hidden;margin-bottom:3px}.trk-c .tb i{display:block;height:100%;background:#7FB2FF}
+.trk-c.full .tb i{background:#1FA463}.trk-c.full span{color:#0D5C33;font-weight:700}
+.lnk{background:none;border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}.lnk b{display:block;color:#1F4FB8}.lnk small{color:var(--muted);font-size:12px}.lnk:hover b{text-decoration:underline}
+.fd-row{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #EDF2FA}.fd-row:last-child{border:0}
+.fd-row b{display:block;color:#12306B;font-size:14.5px}.fd-row small{color:var(--muted);font-size:12.5px}
+.fd-sc{min-width:58px;text-align:center;font-weight:700;border-radius:10px;padding:6px 4px;font-size:14px}.fd-sc.ok{background:#E2F6EA;color:#0D5C33}.fd-sc.mid{background:#FFF1D6;color:#7A4A00}.fd-sc.low{background:#FDE4E4;color:#B42318}
+.logl{max-height:280px;overflow:auto;border:1px solid #E3EAF6;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.9}
+.trk-grid{grid-template-columns:1fr}.trk-grid>section:last-child{order:-1}
+.trk-grid>section:last-child .bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 20px}
+/* ===== Chapter reader (GEN style) ===== */
+.chr{max-width:1180px}
+.chr-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.chr-crumb{color:var(--muted);font-size:14px}
+.chr-pg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#1F4FB8}
+.chr-pg .bar{width:140px;height:8px;background:#E3EAF6;border-radius:999px;overflow:hidden;display:block}.chr-pg .bar i{display:block;height:100%;background:#1FA463;border-radius:999px}
+.chr-h{display:flex;align-items:center;gap:22px;background:#fff;border-radius:22px;padding:22px 28px;box-shadow:0 3px 12px rgba(30,80,160,.1);margin-bottom:16px}
+.chr-no{font-family:var(--display);font-weight:700;font-size:clamp(54px,7vw,86px);line-height:.9;color:#FFC83D;-webkit-text-stroke:2.5px #2F6FE0;paint-order:stroke fill;letter-spacing:-.02em}
+.chr-h h1{font-family:var(--display);font-size:clamp(24px,3vw,38px);color:#0F1E3D;margin:0;line-height:1.2}
+.chr-h p{margin:4px 0 0;color:#64708A;font-size:clamp(15px,1.6vw,20px)}
+.chr-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.chr-toc{position:sticky;top:86px;background:#fff;border-radius:18px;padding:14px 10px 12px;box-shadow:0 3px 12px rgba(30,80,160,.08);max-height:calc(100vh - 110px);overflow:auto}
+.chr-toc .lb{font-weight:700;color:#5B6680;font-size:13.5px;padding:0 10px 8px}
+.toc-i{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:#26324D;font-size:14.5px;line-height:1.45}
+a.toc-i:hover{background:#F1F6FF}
+.toc-i .tn{font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;color:#2F6FE0;font-size:13.5px;min-width:30px;padding-top:1px}
+.toc-i .tt{flex:1}.toc-i .ts{font-size:13px;color:#98A2B6}.toc-i .ts.ok{color:#1FA463;font-weight:700}
+.toc-i.on{background:#EAF2FF;box-shadow:inset 3px 0 0 #2F6FE0;font-weight:700;color:#12306B}
+.toc-i.lk{color:#A3ACBE;cursor:not-allowed}.toc-i.lk .tn{color:#B9C2D3}
+.chr-sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 6px}
+.chr-sh .num{background:#FCEBB6;color:#7A4A00;font-family:ui-monospace,Menlo,monospace;font-weight:700;border-radius:10px;padding:4px 12px;font-size:17px}
+.chr-sh h2{font-family:var(--display);font-size:clamp(20px,2.3vw,27px);color:#12306B;margin:0;flex:1;min-width:0}
+.chr-sub{color:#64708A;margin:0 0 12px}
+.chr-card .bd{padding:24px 28px}
+.chr-main .reader-f{border-top:0;margin-top:8px;padding-top:0}
+.chr-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin-top:16px}
+.chr-nav .btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 16px;border-radius:14px;line-height:1.3;text-decoration:none;min-width:0}
+.chr-nav .btn small{font-weight:500;font-size:12.5px;opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chr-nav>:last-child{align-items:flex-end;text-align:right}.chr-nav .btn.ghost{align-items:center}
+.chr-nav .btn.dis{background:#EEF1F6;color:#98A2B6;border-color:#E1E6EF;cursor:not-allowed}
+.prose h3.hn{display:flex;align-items:center;gap:12px;border:0;padding:0}
+.prose h3 .hnum{background:#FCEBB6;color:#7A4A00;font-family:ui-monospace,Menlo,monospace;font-size:16px;border-radius:10px;padding:3px 11px;flex:none}
+.box-def{background:#FBEFCB;border-color:#F3DE9F;border-radius:18px;padding:16px 22px 8px}.box-def .box-h{font-size:13px;letter-spacing:.18em;color:#2F6FE0;font-family:inherit}
+@media (max-width:900px){.chr-grid{grid-template-columns:1fr}.chr-toc{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px}.chr-toc .lb{display:none}
+  .toc-i{flex:none;max-width:200px;padding:7px 10px;font-size:13.5px}.chr-h{padding:16px 18px;gap:14px}.chr-card .bd{padding:18px 16px}
+  .chr-nav{grid-template-columns:1fr 1fr}.chr-nav .btn.ghost{grid-column:1/-1;order:3}}
 
 </style>
 </head>
@@ -3224,7 +3285,7 @@ function createDemoClient(content){
     step_progress:["step_id","user_id"],sessions:["id"],session_secrets:["session_id"],attendance:["session_id","student_id"],assignments:["id"],
     assignment_subs:["assignment_id","student_id"],quiz_attempts:["quiz_id","student_id"],announcements:["id"],announcement_reads:["announcement_id","user_id"],
     presentations:["id"],presentation_marks:["presentation_id","student_id"],grades:["student_id"],teams:["id"],team_editors:["team_id","user_id"],
-    team_secrets:["team_id"],proj_submissions:["team_id","deliverable"],proj_feedback:["team_id","deliverable"],likes:["team_id","user_id"],activity_log:["id"]};
+    team_secrets:["team_id"],proj_submissions:["team_id","deliverable"],proj_feedback:["team_id","deliverable"],likes:["team_id","user_id"],activity_log:["id"],step_views:["step_id","user_id"]};
   const SERIAL=new Set(["quizzes","quiz_questions","steps","sessions","assignments","announcements","presentations","activity_log"]);
   const UUIDT=new Set(["sections","teams"]);
   const CASCADE={sections:[["roster","section_id"],["sessions","section_id"],["presentations","section_id"],["teams","section_id"]],
@@ -3317,6 +3378,10 @@ function createDemoClient(content){
   const win=()=>Math.floor(Date.now()/20000);
   const err=m=>({data:null,error:{message:m}});
   const RPC={
+    step_open({p_step}){let v=db.step_views.find(x=>same(x.step_id,p_step)&&x.user_id===uid());if(!v){v={step_id:+p_step,user_id:uid(),first_at:nowI(),last_at:nowI(),seconds:0,opens:1};db.step_views.push(v)}else{v.opens++;v.last_at=nowI()}
+      const s=db.steps.find(x=>same(x.id,p_step));return{data:{seconds:v.seconds,min_seconds:Math.min(s?.min_seconds||0,8)},error:null}},
+    step_ping({p_step,p_sec}){const v=db.step_views.find(x=>same(x.step_id,p_step)&&x.user_id===uid());if(v){v.seconds+=Math.min(+p_sec||0,40);v.last_at=nowI()}return{data:v?.seconds||0,error:null}},
+    complete_step({p_step}){if(!db.step_progress.some(x=>same(x.step_id,p_step)&&x.user_id===uid()))db.step_progress.push({step_id:+p_step,user_id:uid(),done_at:nowI()});return{data:true,error:null}},
     claim_student_id({p_sid}){const r=db.roster.find(x=>x.student_id===String(p_sid).trim()&&x.active);if(!r)return err("ไม่พบรหัสนักศึกษานี้ในรายชื่อรายวิชา ติดต่ออาจารย์ผู้สอน");
       if(db.profiles.some(p=>p.student_id===r.student_id))return err("รหัสนักศึกษานี้ถูกผูกกับบัญชีอื่นแล้ว ติดต่ออาจารย์ผู้สอน");
       db.profiles.find(p=>p.id===uid()).student_id=r.student_id;return{data:{student_id:r.student_id,full_name:r.full_name},error:null}},
@@ -3375,7 +3440,7 @@ function buildDemoData(content,T_ID,S_ID){
   let s=7;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const day=d=>{const x=new Date();x.setDate(x.getDate()+d);return x};
   const iso=d=>day(d).toISOString();
-  const db={profiles:[],settings:[],sections:[],roster:[],chapters:[],quizzes:[],quiz_questions:[],steps:[],step_progress:[],sessions:[],session_secrets:[],
+  const db={step_views:[],profiles:[],settings:[],sections:[],roster:[],chapters:[],quizzes:[],quiz_questions:[],steps:[],step_progress:[],sessions:[],session_secrets:[],
     attendance:[],assignments:[],assignment_subs:[],quiz_attempts:[],announcements:[],announcement_reads:[],presentations:[],presentation_marks:[],grades:[],
     teams:[],team_editors:[],team_secrets:[],proj_submissions:[],proj_feedback:[],likes:[],activity_log:[]};
   db.settings.push({id:1,course_code:"4612351",course_name:"การวิเคราะห์และออกแบบระบบ",course_name_en:"System Analysis and Design",term:"2/2569",teacher_name:"ผศ.สารภี จุลแก้ว",
@@ -3404,7 +3469,7 @@ function buildDemoData(content,T_ID,S_ID){
       ["slides","สไลด์ประกอบการสอน","อาจารย์แนบไฟล์","",[],null,5,""],
       ["quiz","แบบทดสอบท้ายบท","5 ข้อ ทำได้ครั้งเดียว","",[],quiz.id,20,""]];
     const st=c.steps?[...c.steps,base[1],base[4]]:base;
-    st.forEach((x,i)=>db.steps.push({id:stid++,chapter_id:c.id,sort:i,kind:x[0],title:x[1],subtitle:x[2],body:x[3],cards:x[4],quiz_id:x[5],xp:x[6],url:x[7],published:true}));
+    st.forEach((x,i)=>db.steps.push({id:stid++,chapter_id:c.id,sort:i,kind:x[0],title:x[1],subtitle:x[2],body:x[3],cards:x[4],quiz_id:x[5],xp:x[6],url:x[7],published:true,min_seconds:x[0]==="lesson"?120:x[0]==="slides"?90:0}));
   }
   // สถานะต้นภาค: สัปดาห์ที่ 1 เรียนไปแล้ว 1 คาบ (24 พ.ย. 2569)
   db.steps.filter(x=>x.chapter_id===1&&x.kind==="lesson").forEach(x=>db.step_progress.push({step_id:x.id,user_id:S_ID,done_at:at("2026-11-25",20)}));
@@ -3471,7 +3536,7 @@ function md(src){
   const lines=String(src||"").split("\n");let out="",open=null,i=0;
   const close=()=>{if(open){out+=open[1];open=null}};
   const want=(o,c)=>{if(!open||open[0]!==o){close();out+=o;open=[o,c]}};
-  const BOX={tip:["💡","เคล็ดลับ"],key:["🔑","สรุปสำคัญ"],example:["🏪","ตัวอย่าง"],warn:["⚠️","ข้อควรระวัง"],note:["📝","หมายเหตุ"],goal:["🎯","จุดประสงค์การเรียนรู้"]};
+  const BOX={def:["","ความหมาย"],tip:["💡","เคล็ดลับ"],key:["🔑","สรุปสำคัญ"],example:["🏪","ตัวอย่าง"],warn:["⚠️","ข้อควรระวัง"],note:["📝","หมายเหตุ"],goal:["🎯","จุดประสงค์การเรียนรู้"]};
   while(i<lines.length){
     const l=lines[i].trimEnd();let m;
     if(!l.trim()){close();i++;continue}
@@ -3489,6 +3554,7 @@ function md(src){
       const id="ex"+(++EXN);EXN_STORE[id]=ex;
       out+=`<div class="exq" id="${id}"><div class="exq-q"><span class="exq-n">ข้อ</span>${inline(q)}</div><div class="exq-o">${opts.map(([t,ok],k)=>`<button type="button" class="exq-b" data-act="exPick" data-q="${id}" data-ok="${ok?1:0}"><span class="exq-l">${"กขคง"[k]||k+1}</span>${inline(t)}</button>`).join("")}</div><div class="exq-f" hidden></div></div>`;continue}
     if((m=l.match(/^### (.*)/))){close();out+=`<h4>${inline(m[1])}</h4>`}
+    else if((m=l.match(/^## (\d+(?:\.\d+)*)\.?\s+(.*)/))){close();out+=`<h3 class="hn"><span class="hnum">${m[1]}</span>${inline(m[2])}</h3>`}
     else if((m=l.match(/^## (.*)/))){close();out+=`<h3>${inline(m[1])}</h3>`}
     else if((m=l.match(/^- \[[ xX]\] (.*)/))){want('<ul class="check">',"</ul>");out+=`<li>${inline(m[1])}</li>`}
     else if((m=l.match(/^[-•] (.*)/))){want("<ul>","</ul>");out+=`<li>${inline(m[1])}</li>`}
@@ -3537,7 +3603,8 @@ async function loadAll(){
       fetchAll("assignments",q=>q.order("due_at").order("id")),fetchAll("assignment_subs"),fetchAll("quiz_questions",q=>q.order("quiz_id").order("sort").order("id")),
       fetchAll("quiz_attempts"),fetchAll("presentations",q=>q.order("held_on").order("id")),fetchAll("presentation_marks"),fetchAll("grades"),
       fetchAll("announcement_reads"),fetchAll("step_progress"),fetchAll("team_secrets")]);
-    Object.assign(D,{roster,profiles,sessions,att,assignments,subs,questions,attempts,pres,marks,grades,reads,progress,secrets,myTeams:new Set()});
+    const views=await fetchAll("step_views").catch(()=>[]);
+    Object.assign(D,{roster,profiles,sessions,att,assignments,subs,questions,attempts,pres,marks,grades,reads,progress,secrets,views,myTeams:new Set()});
   }else{
     const me=(await fetchAll("roster",q=>q.eq("student_id",sid)))[0]||null;S.me=me;const sec=me?.section_id;
     const [sessions,att,assignments,subs,attempts,pres,marks,grades,reads,progress,editors]=await Promise.all([
@@ -3577,6 +3644,9 @@ function index(){
 const stepsOf=ch=>D.steps.filter(s=>s.chapter_id===ch).sort((a,b)=>a.sort-b.sort||a.id-b.id);
 const countable=s=>!(RES_KINDS.includes(s.kind)&&!s.url&&!(s.kind==="slides"&&s.body));
 const isDone=s=>s.kind==="quiz"?!!(s.quiz_id&&D.attemptKey[s.quiz_id+"|"+S.profile?.student_id]?.submitted_at)||D.done.has(String(s.id)):D.done.has(String(s.id));
+const seqOn=()=>D.settings?.rules?.sequential!==false;
+function pathSteps(){return D.chapters.filter(c=>c.published!==false).sort((x,y)=>x.id-y.id).flatMap(c=>stepsOf(c.id)).filter(s=>s.published!==false&&countable(s))}
+function lockedBy(s){if(S.teacher||!seqOn()||!countable(s))return null;const P=pathSteps();const i=P.findIndex(x=>x.id===s.id);if(i<0)return null;return P.slice(0,i).find(x=>!isDone(x))||null}
 function termStart(){const t=D.settings?.term_start||"2026-11-23";return new Date(t+"T00:00:00")}
 function weekNo(d=new Date()){const t=new Date(d);t.setHours(0,0,0,0);return Math.floor((t-termStart())/864e5/7)+1}
 function weekRange(a,b){const s=new Date(termStart());s.setDate(s.getDate()+(a-1)*7);const e=new Date(termStart());e.setDate(e.getDate()+(b||a)*7-1);
@@ -3621,7 +3691,9 @@ async function onSession(session){
   try{await loadAll()}catch(e){console.error(e);$("#main").innerHTML=`<div class="notice bad">โหลดข้อมูลไม่สำเร็จ: ${esc(errMsg(e))}</div>`;return}
   shell();render();
   if(!DEMO&&!window._rt){window._rt=sb.channel("sadc");
-    ["attendance","sessions","assignment_subs","quiz_attempts","announcements","teams","proj_submissions","proj_feedback","likes"].forEach(t=>window._rt.on("postgres_changes",{event:"*",schema:"public",table:t},scheduleReload));
+    ["attendance","sessions","assignment_subs","quiz_attempts","announcements","teams","proj_submissions","proj_feedback","likes","step_progress"].forEach(t=>window._rt.on("postgres_changes",{event:"*",schema:"public",table:t},scheduleReload));
+    window._rt.on("postgres_changes",{event:"UPDATE",schema:"public",table:"quiz_attempts"},p=>{const n=p.new||{};if(!S.teacher||!n.submitted_at||(p.old&&p.old.submitted_at))return;
+      const r=D.rosterById?.[n.student_id];const q=D.quizById?.[n.quiz_id];toast(`📝 ${r?firstName(r.full_name):n.student_id} ส่ง “${q?.title||"แบบทดสอบ"}” ได้ ${nf(+n.score)}/${nf(+n.max_score)}`)});
     window._rt.subscribe()}
   if(!S.teacher&&!sessionStorage.getItem("sadc_log")){try{sessionStorage.setItem("sadc_log","1")}catch(_){}sb.from("activity_log").insert({user_id:session.user.id,action:"login"}).then(()=>{})}
 }
@@ -3635,7 +3707,7 @@ document.addEventListener("focusout",()=>setTimeout(()=>{if(S.pending&&!editing(
 function navItems(){
   if(S.teacher){
     const toGrade=D.subs?.filter(s=>s.score==null).length||0;
-    return[["home","📊","ภาพรวม"],["attend","✅","เช็คชื่อ"],["learn","📖","บทเรียน"],["work","📋","งาน",toGrade],["quizzes","📝","แบบทดสอบ"],["studio","🚀","โครงงาน"],["present","🎤","การนำเสนอ"],["grades","⭐","คะแนน"],["ann","📢","ประกาศ"],null,["settings","⚙️","ตั้งค่า"]]}
+    return[["home","📊","ภาพรวม"],["attend","✅","เช็คชื่อ"],["learn","📖","บทเรียน"],["track","📈","ติดตามการเรียน"],["work","📋","งาน",toGrade],["quizzes","📝","แบบทดสอบ"],["studio","🚀","โครงงาน"],["present","🎤","การนำเสนอ"],["grades","⭐","คะแนน"],["ann","📢","ประกาศ"],null,["settings","⚙️","ตั้งค่า"]]}
   const pend=(D.assignments||[]).filter(a=>!D.subKey[a.id+"|"+S.profile.student_id]).length;
   return[["home","🏠","หน้าแรก"],["learn","📖","เรียนรู้"],["attend","✅","เช็คชื่อ"],["work","📋","งาน",pend],["quizzes","📝","แบบทดสอบ"],["studio","🚀","โครงงาน"],["scores","⭐","คะแนน"]]}
 const ROUTE_NAV={step:"learn",quiz:"quizzes",team:"studio",mine:"studio"};
@@ -3678,7 +3750,7 @@ function paintBell(){const d=$(".bdot");if(!d)return;const n=bellItems().length;
 function closeMenus(except){document.querySelectorAll(".pmenu.open,.bellwrap.open").forEach(x=>{if(x!==except)x.classList.remove("open")})}
 document.addEventListener("click",e=>{if(!e.target.closest(".pmenu,.bellwrap"))closeMenus()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
-window.addEventListener("hashchange",()=>closeMenus());
+window.addEventListener("hashchange",()=>{closeMenus();if(TR&&route().v!=="step")stopTrack()});
 function render(){
   if(!S.session||!S.loaded)return;
   if(!$("#main")||!$("#side"))shell();
@@ -3898,7 +3970,10 @@ function stepTile(s,tm,i,n){
   const sub=dis?"รออาจารย์แนบไฟล์":s.kind==="quiz"&&!tm&&isDone(s)?`ได้ ${nf(+D.attemptKey[s.quiz_id+"|"+sid()]?.score)}/${nf(+D.attemptKey[s.quiz_id+"|"+sid()]?.max_score)}`:s.subtitle||KIND[s.kind]?.[1]||"";
   const inner=`<span class="ic" aria-hidden="true">${ic}</span><span><b>${esc(s.title)}</b><small>${esc(sub)}${tm&&s.published===false?" · ซ่อนอยู่":""}${tm&&RES_KINDS.includes(s.kind)&&!s.url?" · ยังไม่แนบลิงก์":""}</small></span>`;
   if(tm)return`<div class="step k-${s.kind}" style="padding-bottom:30px"><a href="#step/${s.id}" style="display:contents;color:inherit;text-decoration:none">${inner}</a><span class="step-tools"><button data-act="stepMove" data-id="${s.id}" data-d="-1" ${i?"":"disabled"} aria-label="เลื่อนขึ้น">◀</button><button data-act="stepMove" data-id="${s.id}" data-d="1" ${i<n-1?"":"disabled"} aria-label="เลื่อนลง">▶</button><button data-act="stepEdit" data-id="${s.id}">แก้ไข</button></span></div>`;
-  return dis?`<div class="step k-${s.kind} dis">${inner}</div>`:`<a class="step k-${s.kind}${isDone(s)?" done":""}" href="#step/${s.id}">${inner}</a>`}
+  if(dis)return`<div class="step k-${s.kind} dis">${inner}</div>`;
+  const lk=!isDone(s)&&lockedBy(s);
+  if(lk)return`<div class="step k-${s.kind} locked" title="ต้องผ่าน “${esc(lk.title)}” ก่อน"><span class="ic" aria-hidden="true">🔒</span><span><b>${esc(s.title)}</b><small>ล็อกอยู่ · ผ่านขั้นก่อนหน้าก่อน</small></span></div>`;
+  return`<a class="step k-${s.kind}${isDone(s)?" done":""}" href="#step/${s.id}">${inner}</a>`}
 
 const MASCOT=`<svg viewBox="0 0 200 150" role="img" aria-label="หุ่นยนต์นักวิเคราะห์ระบบถือแผนภาพ DFD"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE2FF"/><stop offset="1" stop-color="#EAF3FF"/></linearGradient></defs>
 <rect width="200" height="150" rx="18" fill="url(#mg)"/><circle cx="170" cy="28" r="16" fill="#FFC83D" opacity=".8"/><circle cx="30" cy="128" r="22" fill="#fff" opacity=".7"/>
@@ -3921,10 +3996,32 @@ function learnHead(){const L=learnStats();const n=L.next,c=n?D.chById[n.chapter_
    <aside class="lh-next"><span class="lb">🎯 ภารกิจถัดไปของคุณ</span>${n?`<h3>ภารกิจที่ ${c.id}</h3><p>${esc(n.title)} · ${esc(c.title)}</p><a class="btn pri" href="#step/${n.id}">เริ่มเลย ›</a>`:`<h3>ครบทุกภารกิจ</h3><p>ทบทวนบัตรคำก่อนสอบได้เลย</p>`}</aside></div>`}
 S_PAGES.learn=()=>learnHead()+missionCards(false);
 
+
+function stepNum(s){const m=(s.title||"").match(/^(\d+\.\d+)\s+(.*)$/);return m?[m[1],m[2]]:[null,s.title]}
+function chToc(c,cur){const ss=stepsOf(c.id).filter(x=>S.teacher||(x.published!==false&&countable(x)));
+  return ss.map(x=>{const [n,t]=stepNum(x);const dn=!S.teacher&&isDone(x);const lk=!dn&&lockedBy(x);const on=x.id===cur.id;
+    const lab=`<span class="tn">${n?n:KIND[x.kind]?.[0]||"•"}</span><span class="tt">${esc(t)}</span>${dn?`<span class="ts ok" aria-label="ผ่านแล้ว">✓</span>`:lk?`<span class="ts" aria-label="ล็อก">🔒</span>`:""}`;
+    return lk?`<span class="toc-i lk">${lab}</span>`:`<a class="toc-i${on?" on":""}${dn?" dn":""}" href="#step/${x.id}" ${on?'aria-current="page"':""}>${lab}</a>`}).join("")}
+function chShell(c,s,inner,{prev,next,canNext}){const [n,t]=stepNum(s);const ss=stepsOf(c.id).filter(x=>x.published!==false&&countable(x));const d=S.teacher?0:ss.filter(isDone).length;
+  return`<div class="chr">
+  <div class="chr-bar"><a class="btn ghost sm" href="#learn">‹ กลับหน้าบทเรียน</a><span class="chr-crumb">บทที่ ${c.id} · ${esc(c.title)}</span>${!S.teacher?`<span class="chr-pg"><span class="bar"><i style="width:${ss.length?d/ss.length*100:0}%"></i></span>${d}/${ss.length}</span>`:""}</div>
+  <header class="chr-h"><span class="chr-no">${String(c.id).padStart(2,"0")}</span><div><h1>${esc(c.title)}</h1><p>${esc(c.title_en||"")}</p></div></header>
+  <div class="chr-grid"><aside class="chr-toc"><div class="lb">ในบทนี้</div>${chToc(c,s)}</aside>
+  <main class="chr-main"><div class="chr-sh"><span class="num">${n||KIND[s.kind]?.[0]||""}</span><h2>${esc(t)}</h2>
+      ${S.teacher?`<button class="btn sm" data-act="stepEdit" data-id="${s.id}">แก้ไขขั้นนี้</button>`:isDone(s)?`<span class="pill ok">✓ ผ่านแล้ว</span>`:`<span class="pill">+${s.xp} XP</span>`}</div>
+    ${s.subtitle?`<p class="chr-sub">${esc(s.subtitle)}</p>`:""}
+    ${inner}
+    <nav class="chr-nav" aria-label="เลื่อนขั้น">${prev?`<a class="btn" href="#step/${prev.id}">‹ ก่อนหน้า<small>${esc(stepNum(prev)[1])}</small></a>`:`<span></span>`}
+      <a class="btn ghost" href="#learn">🏠 หน้าบทเรียน</a>
+      ${next?(canNext?`<a class="btn pri" href="#step/${next.id}">ถัดไป ›<small>${esc(stepNum(next)[1])}</small></a>`:`<span class="btn dis" aria-disabled="true">ถัดไป 🔒<small>ผ่านขั้นนี้ก่อน</small></span>`):`<a class="btn pri" href="#learn">จบเส้นทาง 🎉<small>กลับหน้าบทเรียน</small></a>`}</nav>
+  </main></div></div>`}
 function stepNav(s){const all=D.chapters.flatMap(c=>stepsOf(c.id)).filter(x=>S.teacher||countable(x));const i=all.findIndex(x=>x.id===s.id);return{prev:all[i-1],next:all[i+1]}}
 S_PAGES.step=id=>{
   const s=D.stepById[id];if(!s)return`<div class="empty">ไม่พบขั้นนี้ <a href="#learn">กลับหน้าเรียนรู้</a></div>`;
   const c=D.chById[s.chapter_id];const {prev,next}=stepNav(s);const done=!S.teacher&&isDone(s);
+  const lk=!done&&lockedBy(s);
+  if(lk)return chShell(c,s,`<section class="card"><div class="bd lockbox"><div class="lk-ic">🔒</div><h2>ขั้นนี้ยังล็อกอยู่</h2><p>บทเรียนออนไลน์ต้องเรียนตามลำดับ ข้ามขั้นไม่ได้<br>ขั้นที่ต้องผ่านก่อนคือ <b>${esc(lk.title)}</b> (บทที่ ${lk.chapter_id})</p>
+    <a class="btn pri big" href="#step/${lk.id}">ไปที่ขั้นที่ต้องเรียน ›</a></div></section>`,{prev,next:null,canNext:false});
   let body="";
   if(s.kind==="lesson"||s.kind==="workshop"){
     body=`<div class="prose">${md(s.body)||`<p class="muted">ยังไม่มีเนื้อหา</p>`}</div>`;
@@ -3951,16 +4048,38 @@ S_PAGES.step=id=>{
       :`${em?`<div style="aspect-ratio:16/10;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:14px;background:var(--soft)"><iframe src="${esc(em)}" title="${esc(s.title)}" style="width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>`:""}
        ${s.body?`<div class="prose">${md(s.body)}</div>`:""}<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener" data-act="openRes" data-id="${s.id}">เปิด${esc(KIND[s.kind][1])}ในแท็บใหม่</a>`;
   }
-  const canMark=!S.teacher&&!["quiz"].includes(s.kind)&&!(s.kind==="flashcards");
-  return`<div class="reader"><div class="crumb"><a href="#learn">เรียนรู้</a> › ภารกิจที่ ${c?.id} ${esc(c?.title||"")}</div>
-    <div class="page-h" style="margin-top:0"><div><h1>${KIND[s.kind]?.[0]||""} ${esc(s.title)}</h1><p>${esc(s.subtitle||"")}${!S.teacher?` · +${s.xp} XP`:""}</p></div>${S.teacher?`<div class="act"><button class="btn" data-act="stepEdit" data-id="${s.id}">แก้ไขขั้นนี้</button></div>`:done?`<div class="act"><span class="pill ok">ผ่านแล้ว ✓</span></div>`:""}</div>
-    <section class="card"><div class="bd">${body}
-    <div class="reader-f">${canMark&&!done&&countable(s)?`<button class="btn pri" data-act="markDone" data-id="${s.id}">✓ ทำเครื่องหมายว่าเสร็จ (+${s.xp} XP)</button>`:""}
-      <span class="r">${prev?`<a class="btn ghost" href="#step/${prev.id}">‹ ก่อนหน้า</a>`:""}${next?`<a class="btn" href="#step/${next.id}">ถัดไป ›</a>`:""}</span></div></div></section></div>`};
-S_AFTER.step=id=>{const s=D.stepById[id];if(s&&s.kind==="flashcards")drawFlash(s);if(s&&s.kind==="slides"&&!s.url&&s.body){S.ui.sl={id:s.id,i:0,n:$$(".slide").length};slideGo(0)}exScore()};
+  const canMark=!S.teacher&&s.kind!=="quiz";
+  const gate=canMark&&!done&&countable(s);
+  return chShell(c,s,`<section class="card chr-card"><div class="bd">${body}
+    ${gate?`<div class="gate" id="gate" aria-live="polite"></div><div class="reader-f"><button class="btn pri" data-act="markDone" data-id="${s.id}" id="doneBtn" disabled>✓ เรียนขั้นนี้เสร็จแล้ว (+${s.xp} XP)</button></div>`:""}</div></section>`,
+    {prev,next,canNext:done||S.teacher||!countable(s)||!next||!lockedBy(next)})};
+S_AFTER.step=id=>{const s=D.stepById[id];if(s&&s.kind==="flashcards")drawFlash(s);if(s&&s.kind==="slides"&&!s.url&&s.body){S.ui.sl={id:s.id,i:0,n:$$(".slide").length,max:0};slideGo(0)}exScore();
+  stopTrack();if(s&&$("#gate"))startTrack(s)};
+/* ---- ติดตามเวลาเรียน/เงื่อนไขผ่านขั้น ---- */
+let TR=null;
+function stopTrack(){if(!TR)return;clearInterval(TR.t);document.removeEventListener("visibilitychange",TR.vis);window.removeEventListener("scroll",TR.sc);if(TR.pend>0&&!DEMO)sb.rpc("step_ping",{p_step:TR.id,p_sec:TR.pend});TR=null}
+async function startTrack(s){
+  TR={id:s.id,min:+(s.min_seconds||0),sec:0,pend:0,end:false,opened:false,t:null};const me=TR;
+  try{const r=await ok(sb.rpc("step_open",{p_step:s.id}));if(TR!==me)return;me.sec=+(r?.seconds||0);me.min=+(r?.min_seconds??me.min)}catch(_){if(TR===me){$("#gate").innerHTML=`<div class="g-row bad">เปิดขั้นนี้ไม่ได้ ลองรีเฟรชหน้า</div>`}return}
+  me.vis=()=>{};document.addEventListener("visibilitychange",me.vis);
+  me.sc=()=>{const r=document.querySelector(".reader-f");if(r&&r.getBoundingClientRect().top<innerHeight+40){me.end=true;paintGate(s)}};window.addEventListener("scroll",me.sc,{passive:true});me.sc();
+  me.t=setInterval(()=>{if(document.visibilityState!=="visible"||!document.hasFocus())return;me.sec++;me.pend++;
+    if(me.pend>=30&&!DEMO){const p=me.pend;me.pend=0;sb.rpc("step_ping",{p_step:me.id,p_sec:p})}paintGate(s)},1000);
+  paintGate(s)}
+function gateConds(s){const L=[];if(!TR)return L;
+  if(TR.min>0)L.push([TR.sec>=TR.min,`ใช้เวลาเรียน ${fmtMS(Math.min(TR.sec,TR.min))} / ${fmtMS(TR.min)} นาที`,TR.min?Math.min(1,TR.sec/TR.min):1]);
+  if(s.kind==="lesson"||s.kind==="workshop"){const ex=$$(".exq");if(ex.length){const d=ex.filter(b=>b.classList.contains("answered")).length;L.push([d===ex.length,`ตอบแบบฝึกหัดครบ ${d}/${ex.length} ข้อ`])}else L.push([TR.end,"เลื่อนอ่านจนจบหน้า"])}
+  if(s.kind==="slides"&&S.ui.sl&&$("#deck"))L.push([S.ui.sl.max>=S.ui.sl.n-1,`ดูสไลด์ครบ ${S.ui.sl.max+1}/${S.ui.sl.n} หน้า`]);
+  if(RES_KINDS.includes(s.kind)&&s.url&&!$("#deck"))L.push([TR.opened||!!embedUrl(safeUrl(s.url)),"เปิดดูสื่อ"]);
+  if(s.kind==="flashcards"){const f=S.ui.fc;const n=(s.cards||[]).length;L.push([f&&f.seen.size>=n,`ดูบัตรคำครบ ${f?f.seen.size:0}/${n} ใบ`])}
+  return L}
+const fmtMS=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,"0")}`;
+function paintGate(s){const g=$("#gate"),b=$("#doneBtn");if(!g||!TR)return;const L=gateConds(s);const all=L.every(x=>x[0]);
+  g.innerHTML=`<div class="g-h">${all?"✅ ครบเงื่อนไขแล้ว กดปุ่มด้านล่างเพื่อบันทึกว่าเรียนขั้นนี้เสร็จ":"📌 เงื่อนไขก่อนไปขั้นถัดไป"}</div>`+L.map(([ok,t,p])=>`<div class="g-row ${ok?"ok":""}"><span class="g-ck">${ok?ICON.check:""}</span><span>${t}</span>${p!=null&&!ok?`<span class="g-bar"><i style="width:${Math.round(p*100)}%"></i></span>`:""}</div>`).join("");
+  if(b)b.disabled=!all}
 function exScore(){const all=$$(".exq");const bar=$("#exBar");if(!all.length||!bar)return;const done=all.filter(b=>b.classList.contains("answered")).length,right=all.filter(b=>b.querySelector(".exq-b.right.wrong, .exq-b.right")&&!b.querySelector(".exq-b.wrong")&&b.classList.contains("answered")).length;
   bar.innerHTML=`<span>ทำแล้ว <b>${done}/${all.length}</b> ข้อ · ถูก <b>${right}</b> ข้อ</span>${done===all.length?`<span class="pill ${right/all.length>=.8?"ok":"warn"}">${right/all.length>=.8?"ผ่านเกณฑ์ 80% 🎉":"ทบทวนบทเรียนแล้วลองใหม่"}</span><button class="btn sm" data-act="exReset">ทำใหม่อีกครั้ง</button>`:""}`}
-function slideGo(i){const P=S.ui.sl;if(!P)return;const sl=$$(".slide");P.n=sl.length;P.i=Math.max(0,Math.min(P.n-1,i));sl.forEach((x,k)=>x.hidden=k!==P.i);
+function slideGo(i){const P=S.ui.sl;if(!P)return;const sl=$$(".slide");P.n=sl.length;P.i=Math.max(0,Math.min(P.n-1,i));P.max=Math.max(P.max||0,P.i);if(TR)paintGate(D.stepById[P.id]);sl.forEach((x,k)=>x.hidden=k!==P.i);
   const c=$("#slCnt");if(c)c.textContent=`${P.i+1} / ${P.n}`;const b=$("#slBar");if(b)b.style.width=((P.i+1)/P.n*100)+"%";
   $$("[data-act=slMove]").forEach(x=>x.disabled=(+x.dataset.d<0&&P.i===0)||(+x.dataset.d>0&&P.i===P.n-1))}
 function drawFlash(s){
@@ -3968,12 +4087,12 @@ function drawFlash(s){
   const all=f.seen.size>=cards.length;const done=!S.teacher&&isDone(s);
   box.innerHTML=`<div class="flash-card${f.flip?" flip":""}" data-act="fcFlip" role="button" tabindex="0" aria-label="พลิกบัตร"><div class="flash-face f"><b>${esc(c.front)}</b><small>แตะเพื่อดูคำตอบ</small></div><div class="flash-face b"><p>${esc(c.back)}</p><small>แตะเพื่อพลิกกลับ</small></div></div>
     <div class="flash-nav"><button class="btn" data-act="fcMove" data-d="-1" ${f.i?"":"disabled"}>‹</button><span class="muted">${f.i+1} / ${cards.length}</span><button class="btn" data-act="fcMove" data-d="1" ${f.i<cards.length-1?"":"disabled"}>›</button><button class="btn ghost" data-act="fcShuffle">สลับลำดับ</button></div>
-    ${!S.teacher&&!done?`<p style="text-align:center;margin-top:14px"><button class="btn pri" data-act="markDone" data-id="${s.id}" ${all?"":"disabled"}>${all?"ทบทวนครบแล้ว (+"+s.xp+" XP)":"ดูให้ครบทุกใบ ("+f.seen.size+"/"+cards.length+")"}</button></p>`:""}`}
+`;if(TR)paintGate(s)}
 Object.assign(ACT,{
   exPick:el=>{const box=document.getElementById(el.dataset.q);if(!box||box.classList.contains("answered"))return;box.classList.add("answered");
     const ok=el.dataset.ok==="1";el.classList.add(ok?"right":"wrong");if(!ok)box.querySelector('[data-ok="1"]')?.classList.add("right");
     box.querySelectorAll(".exq-b").forEach(b=>b.disabled=true);const f=box.querySelector(".exq-f");f.hidden=false;f.className="exq-f "+(ok?"ok":"bad");
-    f.innerHTML=`<b>${ok?"ถูกต้อง เยี่ยมมาก! 🎉":"ยังไม่ใช่ ลองดูคำอธิบาย"}</b>${EXN_STORE[box.id]?`<span>${esc(EXN_STORE[box.id])}</span>`:""}`;exScore()},
+    f.innerHTML=`<b>${ok?"ถูกต้อง เยี่ยมมาก! 🎉":"ยังไม่ใช่ ลองดูคำอธิบาย"}</b>${EXN_STORE[box.id]?`<span>${esc(EXN_STORE[box.id])}</span>`:""}`;exScore();if(TR)paintGate(D.stepById[TR.id])},
   exReset:()=>{document.querySelectorAll(".exq").forEach(b=>{b.classList.remove("answered");b.querySelectorAll(".exq-b").forEach(x=>{x.disabled=false;x.classList.remove("right","wrong")});const f=b.querySelector(".exq-f");f.hidden=true});exScore();window.scrollTo({top:0,behavior:"smooth"})},
   slMove:el=>slideGo(S.ui.sl.i+ +el.dataset.d),
   slFull:()=>{const d=$("#deck");if(!d)return;if(document.fullscreenElement)document.exitFullscreen();else d.requestFullscreen?.()},
@@ -3981,9 +4100,11 @@ Object.assign(ACT,{
   fcMove:el=>{const f=S.ui.fc;f.i=Math.max(0,Math.min(f.order.length-1,f.i+ +el.dataset.d));f.flip=false;drawFlash(D.stepById[f.id])},
   fcShuffle:()=>{const f=S.ui.fc;for(let i=f.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f.order[i],f.order[j]]=[f.order[j],f.order[i]]}f.i=0;f.flip=false;drawFlash(D.stepById[f.id])},
   markDone:async el=>{const s=D.stepById[el.dataset.id];if(!s||S.teacher)return;el.disabled=true;
-    await ok(sb.from("step_progress").upsert({step_id:s.id,user_id:S.session.user.id},{onConflict:"step_id,user_id",ignoreDuplicates:true}));
-    D.progress.push({step_id:s.id,user_id:S.session.user.id});D.done.add(String(s.id));toast(`ผ่านแล้ว +${s.xp} XP`);render()},
-  openRes:el=>{const s=D.stepById[el.dataset.id];if(s&&!S.teacher&&!isDone(s))ACT.markDone({dataset:{id:s.id},set disabled(v){}})},
+    if(TR&&TR.pend>0&&!DEMO){const p=TR.pend;TR.pend=0;try{await sb.rpc("step_ping",{p_step:s.id,p_sec:p})}catch(_){}}
+    try{await ok(sb.rpc("complete_step",{p_step:s.id}))}catch(_){el.disabled=false;return}
+    stopTrack();D.progress.push({step_id:s.id,user_id:S.session.user.id});D.done.add(String(s.id));toast(`ผ่านแล้ว +${s.xp} XP ปลดล็อกขั้นถัดไปแล้ว`);
+    const {next}=stepNav(s);if(next){location.hash="step/"+next.id}else render()},
+  openRes:()=>{if(TR){TR.opened=true;paintGate(D.stepById[TR.id])}},
 });
 document.addEventListener("keydown",e=>{if(route().v==="step"&&$("#deck")&&!editing()){if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();slideGo(S.ui.sl.i+1)}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();slideGo(S.ui.sl.i-1)}return}
   if(route().v==="step"&&S.ui.fc&&$("#flash")&&!editing()){
@@ -4003,7 +4124,7 @@ S_PAGES.attend=()=>{
     ${rows.map(s=>{const r=D.attKey[s.id+"|"+sid()];const st=r?ATT[r.status]:s.is_open?["ยังไม่เช็ค",""]:ATT.absent;return`<tr><td>${fmtDay(s.held_on)}</td><td>${esc(s.title)}</td><td><span class="att-cell ${st[1]}" style="cursor:default">${st[0]}</span></td><td>${r?fmtDT(r.checked_at):"-"}</td></tr>`}).join("")}</tbody></table>`:`<div class="empty">ยังไม่มีการเช็คชื่อ</div>`}</div></section>`};
 S_AFTER.attend=(qc)=>{const f=$("#checkf");if(!f)return;$("#code").focus();
   f.onsubmit=async e=>{e.preventDefault();const v=$("#code").value.replace(/\D/g,"");if(v.length!==6)return toast("กรอกรหัสให้ครบ 6 หลัก");const b=e.submitter;b.disabled=true;
-    try{const st=await ok(sb.rpc("check_in",{p_code:v}));toast(st==="late"?"เช็คชื่อแล้ว (มาสาย)":"เช็คชื่อแล้ว ✓");await loadAll();render()}catch(_){b.disabled=false;$("#code").select()}};
+    try{const st=await ok(sb.rpc("check_in",{p_code:v}));if(st==="invalid"||st==="locked"){toast(st==="locked"?"กรอกรหัสผิดหลายครั้ง ระบบพักการเช็คชื่อ 10 นาที แจ้งอาจารย์หน้าห้อง":"รหัสไม่ถูกต้องหรือหมดเวลาแล้ว ดูรหัสล่าสุดบนจอแล้วลองใหม่");b.disabled=false;$("#code").select();return}toast(st==="late"?"เช็คชื่อแล้ว (มาสาย)":"เช็คชื่อแล้ว ✓");await loadAll();render()}catch(_){b.disabled=false;$("#code").select()}};
   if(/^\d{6}$/.test(qc||"")){history.replaceState(null,"",location.pathname+"#attend");$("#code").value=qc;f.requestSubmit(f.querySelector("button"))}};
 
 /* ---------- งาน (นักศึกษา) ---------- */
@@ -4269,6 +4390,7 @@ function stepForm(s,ch){
   const k=s?.kind||"lesson";const quizOpts=D.quizzes.map(q=>`<option value="${q.id}" ${String(s?.quiz_id)===String(q.id)?"selected":""}>${esc(q.title)}</option>`).join("");
   return`<div class="two"><label class="f">ประเภท<select id="stKind">${Object.entries(KIND).map(([v,[ic,l]])=>`<option value="${v}" ${k===v?"selected":""}>${ic} ${l}</option>`).join("")}</select></label>
     <label class="f">XP<input type="number" id="stXp" value="${s?.xp??10}" min="0" max="100"></label></div>
+  <label class="f">เวลาเรียนขั้นต่ำ (นาที)<small>นักศึกษาต้องเปิดหน้านี้อยู่ครบเวลานี้จึงกดผ่านได้ · วิดีโอใส่ความยาววิดีโอ · 0 = ไม่บังคับ</small><input type="number" id="stMin" value="${Math.round((s?.min_seconds||0)/6)/10}" min="0" max="180" step="0.5"></label>
   <label class="f">ชื่อขั้น<input type="text" id="stTitle" value="${esc(s?.title||"")}" required maxlength="80"></label>
   <label class="f">คำอธิบายสั้น (บรรทัดล่างในการ์ด)<input type="text" id="stSub" value="${esc(s?.subtitle||"")}" maxlength="80"></label>
   <label class="f" data-for="url">ลิงก์<small>Google Slides, Docs, Drive, YouTube หรือ PDF ตั้งค่าแชร์ให้ทุกคนที่มีลิงก์ดูได้</small><input type="url" id="stUrl" value="${esc(s?.url||"")}" placeholder="https://"></label>
@@ -4285,7 +4407,7 @@ function openStepDialog(s,ch){
       const url=$("#stUrl").value.trim();if(url&&!safeUrl(url))return toast("ลิงก์ต้องขึ้นต้นด้วย https://");
       const cards=$("#stCards").value.split("\n").map(l=>l.split("|")).filter(p=>p[0]?.trim()&&p[1]?.trim()).map(p=>({front:p[0].trim(),back:p.slice(1).join("|").trim()}));
       if(kind==="flashcards"&&!cards.length)return toast("ใส่บัตรคำอย่างน้อย 1 ใบ");
-      const body={kind,title,subtitle:$("#stSub").value.trim(),url,body:$("#stBody").value,cards,quiz_id:kind==="quiz"&&$("#stQuiz").value?+$("#stQuiz").value:null,xp:+$("#stXp").value||0,published:$("#stPub").checked};
+      const body={kind,title,subtitle:$("#stSub").value.trim(),url,body:$("#stBody").value,cards,quiz_id:kind==="quiz"&&$("#stQuiz").value?+$("#stQuiz").value:null,xp:+$("#stXp").value||0,min_seconds:Math.round((+$("#stMin").value||0)*60),published:$("#stPub").checked};
       const b=e.submitter;b.disabled=true;
       try{if(s)await ok(sb.from("steps").update(body).eq("id",s.id),"บันทึกแล้ว");
         else{const mx=Math.max(-1,...stepsOf(+ch).map(x=>x.sort));await ok(sb.from("steps").insert({...body,chapter_id:+ch,sort:mx+1}),"เพิ่มขั้นแล้ว")}
@@ -4553,6 +4675,7 @@ T_PAGES.settings=()=>{
     <h4 style="margin:6px 0 8px">กฎ</h4>
     <div class="grid3">${n("r_thr",R.att_threshold,"เกณฑ์เวลาเรียน (%)")}${n("r_late",R.late_att_weight,"มาสายนับเป็น (คาบ)",'step="0.05" min="0" max="1"')}${n("r_sub",R.late_sub_pct,"ส่งงานช้าหัก (% ของเต็ม)")}
       ${n("r_abs",R.absent_pres_penalty,"ไม่นำเสนอ หักโครงงาน (ต่อครั้ง)")}${n("r_weak",R.weak_attitude_penalty,"อธิบายระบบไม่ได้ หักจิตพิสัย (ต่อครั้ง)")}${n("r_min",R.min_sessions_for_risk,"เริ่มเตือนเวลาเรียนเมื่อครบ (คาบ)",'step="1"')}</div>
+    <label class="chk" style="margin:4px 0 14px"><input type="checkbox" id="r_seq" ${R.sequential===false?"":"checked"}> 🔒 บังคับเรียนบทเรียนออนไลน์ตามลำดับ (ข้ามขั้น/ข้ามบทไม่ได้)</label>
     <label class="f">เกณฑ์เกรด<small>บรรทัดละ 1 เกรด: เกรด คะแนนขั้นต่ำ</small><textarea id="cut" rows="8">${esc((st.cutoffs||[]).map(c=>c[0]+" "+c[1]).join("\n"))}</textarea></label>
     <button class="btn pri">บันทึกเกณฑ์</button></form></div></section>
   ${DEMO?`<section class="card"><div class="hd">โหมดสาธิต</div><div class="bd"><p style="margin-top:0">ข้อมูลทั้งหมดเป็นข้อมูลสมมุติ เก็บในหน้านี้เท่านั้น รีเฟรชแล้วจะกลับเป็นค่าเริ่มต้น</p><button class="btn" data-act="demoReset">เริ่มข้อมูลสาธิตใหม่</button></div></section>`:""}`};
@@ -4563,7 +4686,7 @@ T_AFTER.settings=()=>{
     const cut=$("#cut").value.split("\n").map(l=>l.trim().split(/\s+/)).filter(p=>p[0]&&p[1]!==undefined&&!isNaN(+p[1])).map(p=>[p[0],+p[1]]).sort((a,b)=>b[1]-a[1]);
     if(!cut.length)return toast("ใส่เกณฑ์เกรดอย่างน้อย 1 บรรทัด");
     await ok(sb.from("settings").update({weights:{attitude:g("w_att"),assignment:g("w_as"),project:g("w_pj"),quiz:g("w_q"),midterm:g("w_m"),final:g("w_f")},exam_full:{midterm:g("ef_m"),final:g("ef_f")},project_full:{report:g("pf_r"),present:g("pf_p")},
-      rules:{att_threshold:g("r_thr"),late_att_weight:g("r_late"),late_sub_pct:g("r_sub"),absent_pres_penalty:g("r_abs"),weak_attitude_penalty:g("r_weak"),min_sessions_for_risk:g("r_min")},cutoffs:cut,updated_at:new Date().toISOString()}).eq("id",1),"บันทึกเกณฑ์แล้ว");await loadAll();render()};
+      rules:{att_threshold:g("r_thr"),late_att_weight:g("r_late"),late_sub_pct:g("r_sub"),absent_pres_penalty:g("r_abs"),weak_attitude_penalty:g("r_weak"),min_sessions_for_risk:g("r_min"),sequential:$("#r_seq").checked},cutoffs:cut,updated_at:new Date().toISOString()}).eq("id",1),"บันทึกเกณฑ์แล้ว");await loadAll();render()};
   $("#courseF").onsubmit=async e=>{e.preventDefault();await ok(sb.from("settings").update({course_code:$("#cfCode").value.trim(),term:$("#cfTerm").value.trim(),term_start:$("#cfStart").value||"2026-11-23",course_name:$("#cfName").value.trim(),teacher_name:$("#cfT").value.trim()}).eq("id",1),"บันทึกแล้ว");await loadAll();shell();render()};
   const ri=$("#rosterIn");if(ri)ri.oninput=()=>{$("#rosterN").textContent=ri.value.trim()?`พบ ${parseRoster(ri.value).length} คน พร้อมนำเข้า`:""};
   const rf=$("#rosterFile");if(rf)rf.onchange=async()=>{const f=rf.files[0];if(!f)return;try{const list=await readRosterFile(f);
@@ -4602,6 +4725,50 @@ Object.assign(ACT,{
   rosterDel:el=>confirmBox("ลบ "+el.dataset.id+" ออกจากรายวิชา","การเช็คชื่อ งาน และคะแนนของนักศึกษาคนนี้จะหายทั้งหมด ถ้าเลิกเรียน แนะนำให้กด เลิกเรียน แทน","ลบถาวร",async()=>{await ok(sb.from("roster").delete().eq("student_id",el.dataset.id),"ลบแล้ว");await loadAll();render()}),
   demoReset:()=>location.reload(),
 });
+
+/* ===================== ติดตามการเรียนออนไลน์ ===================== */
+function trackData(sec){
+  const chs=D.chapters.filter(c=>c.published!==false).sort((a,b)=>a.id-b.id);
+  const uidOf=Object.fromEntries(D.profiles.filter(p=>p.student_id).map(p=>[p.student_id,p.id]));
+  const prog=new Set(D.progress.map(p=>p.step_id+"|"+p.user_id));
+  const vby={};(D.views||[]).forEach(v=>{(vby[v.user_id]=vby[v.user_id]||[]).push(v)});
+  const rows=rosterOf(sec).map(r=>{const u=uidOf[r.student_id];const vs=u?vby[u]||[]:[];
+    const doneOf=s=>s.kind==="quiz"?!!D.attemptKey[s.quiz_id+"|"+r.student_id]?.submitted_at||prog.has(s.id+"|"+u):prog.has(s.id+"|"+u);
+    const per=chs.map(c=>{const ss=stepsOf(c.id).filter(s=>s.published!==false&&countable(s));const d=u?ss.filter(doneOf).length:0;
+      const qs=ss.find(s=>s.kind==="quiz");const at=qs&&D.attemptKey[qs.quiz_id+"|"+r.student_id];return{c,d,n:ss.length,at}});
+    const secs=vs.reduce((t,v)=>t+(v.seconds||0),0);const last=vs.reduce((m,v)=>v.last_at>m?v.last_at:m,"");
+    return{r,u,per,secs,last,done:per.reduce((t,p)=>t+p.d,0),total:per.reduce((t,p)=>t+p.n,0)}});
+  return{chs,rows}}
+const fmtDur=s=>s<60?`${s} วิ`:s<3600?`${Math.round(s/60)} นาที`:`${Math.floor(s/3600)} ชม. ${Math.round(s%3600/60)} นาที`;
+T_PAGES.track=()=>{const sec=S.sec;if(!sec)return`<div class="notice">เพิ่มกลุ่มเรียนที่ ⚙️ ตั้งค่า ก่อน</div>`;
+  const {chs,rows}=trackData(sec);const ids=new Set(rows.map(x=>x.r.student_id));
+  const quizSteps=D.steps.filter(s=>s.kind==="quiz"&&s.quiz_id);const qIds=new Set(quizSteps.map(s=>s.quiz_id));
+  const feed=D.attempts.filter(a=>a.submitted_at&&qIds.has(a.quiz_id)&&ids.has(a.student_id)).sort((a,b)=>b.submitted_at.localeCompare(a.submitted_at)).slice(0,12);
+  const active=rows.filter(x=>x.last&&Date.now()-ts(x.last)<7*864e5).length;const avg=rows.length?Math.round(rows.reduce((t,x)=>t+(x.total?x.done/x.total:0),0)/rows.length*100):0;
+  const notStart=rows.filter(x=>!x.done).length;
+  return`<div class="page-h"><div><h1>📈 ติดตามการเรียนออนไลน์</h1><p>ความคืบหน้ารายบท เวลาเรียน และคะแนนแบบทดสอบท้ายบท อัปเดตทันทีเมื่อนักศึกษาเรียนผ่านหรือส่งแบบทดสอบ</p></div><div class="act">${secChips()}<button class="btn" data-act="trackCsv">⬇ CSV</button></div></div>
+  <div class="hstats4" style="margin-bottom:16px"><div class="hst"><div class="hico i1">👥</div><div><b>${rows.length}</b><span>นักศึกษาในกลุ่ม</span></div></div><div class="hst"><div class="hico i3">📈</div><div><b>${avg}%</b><span>ความคืบหน้าเฉลี่ย</span></div></div><div class="hst"><div class="hico i2">🟢</div><div><b>${active}</b><span>เข้าเรียนออนไลน์ใน 7 วัน</span></div></div><div class="hst"><div class="hico i4">⏳</div><div><b>${notStart}</b><span>ยังไม่เริ่มเรียน</span></div></div></div>
+  <div class="trk-grid"><section class="card"><div class="hd">ความคืบหน้ารายบท <span class="r small muted">${seqOn()?"🔒 บังคับเรียนตามลำดับ":"🔓 เรียนข้ามขั้นได้"} · คลิกชื่อเพื่อดู Log</span></div><div class="bd tbl-wrap">
+    <table class="t trk"><thead><tr><th>นักศึกษา</th>${chs.map(c=>`<th title="${esc(c.title)}">บท ${c.id}</th>`).join("")}<th>เวลาเรียน</th><th>ล่าสุด</th></tr></thead><tbody>
+    ${rows.map(x=>`<tr><td><button class="lnk" data-act="trackLog" data-id="${esc(x.r.student_id)}"><b>${esc(x.r.full_name)}</b><small>${esc(x.r.student_id)}${x.u?"":" · ยังไม่เคยเข้า"}</small></button></td>
+      ${x.per.map(p=>{const pc=p.n?p.d/p.n:0;return`<td class="trk-c ${pc>=1?"full":pc>0?"part":""}"><span class="tb"><i style="width:${Math.round(pc*100)}%"></i></span><span>${p.d}/${p.n}</span>${p.at?.submitted_at?`<em>📝 ${nf(+p.at.score)}/${nf(+p.at.max_score)}</em>`:""}</td>`}).join("")}
+      <td>${x.secs?fmtDur(x.secs):"–"}</td><td class="small">${x.last?fmtDT(x.last):"–"}</td></tr>`).join("")||`<tr><td colspan="${chs.length+3}"><div class="empty">ยังไม่มีรายชื่อในกลุ่มนี้</div></td></tr>`}</tbody></table></div></section>
+  <section class="card"><div class="hd">📝 คะแนนแบบทดสอบท้ายบทล่าสุด</div><div class="bd">${feed.length?feed.map(a=>{const r=D.rosterById[a.student_id];const q=D.quizById[a.quiz_id];const pc=+a.max_score?+a.score/ +a.max_score:0;
+      return`<div class="fd-row"><span class="fd-sc ${pc>=.8?"ok":pc>=.5?"mid":"low"}">${nf(+a.score)}/${nf(+a.max_score)}</span><div><b>${esc(r?.full_name||a.student_id)}</b><small>${esc(q?.title||"")} · ${fmtDT(a.submitted_at)}</small></div></div>`}).join(""):`<p class="muted">ยังไม่มีนักศึกษาส่งแบบทดสอบท้ายบท เมื่อมีคนส่ง คะแนนจะขึ้นที่นี่ทันที</p>`}</div></section></div>`};
+Object.assign(ACT,{
+  trackCsv:()=>{const {chs,rows}=trackData(S.sec);csvDownload(`ติดตามการเรียน_${D.secById[S.sec]?.code}.csv`,[["รหัส","ชื่อ",...chs.flatMap(c=>[`บท ${c.id} ผ่าน`,`บท ${c.id} แบบทดสอบ`]),"เวลาเรียน (นาที)","ล่าสุด"],
+    ...rows.map(x=>[x.r.student_id,x.r.full_name,...x.per.flatMap(p=>[`${p.d}/${p.n}`,p.at?.submitted_at?`${+p.at.score}/${+p.at.max_score}`:""]),Math.round(x.secs/60),x.last?fmtDT(x.last):""])])},
+  trackLog:async el=>{const sidv=el.dataset.id;const r=D.rosterById[sidv];const p=D.profiles.find(x=>x.student_id===sidv);
+    if(!p)return toast("นักศึกษาคนนี้ยังไม่เคยเข้าสู่ระบบ");
+    const vs=(D.views||[]).filter(v=>v.user_id===p.id);const vBy=Object.fromEntries(vs.map(v=>[v.step_id,v]));const prog=Object.fromEntries(D.progress.filter(x=>x.user_id===p.id).map(x=>[x.step_id,x]));
+    let log=[];try{log=await ok(sb.from("activity_log").select("*").eq("user_id",p.id).order("created_at",{ascending:false}).limit(150))||[]}catch(_){}
+    const AN={step_open:"เปิดขั้น",step_done:"เรียนขั้นผ่าน",quiz_start:"เริ่มแบบทดสอบ",quiz_submit:"ส่งแบบทดสอบ",check_in:"เช็คชื่อ",claim:"ผูกรหัส",reset_password:"รีเซ็ตรหัสผ่าน"};
+    const refName=(a,ref)=>a.startsWith("step")?(D.stepById[ref]?`บท ${D.stepById[ref].chapter_id} · ${D.stepById[ref].title}`:ref):a.startsWith("quiz")?(D.quizById[ref]?.title||ref):a==="check_in"?(D.sessions.find(s=>String(s.id)===ref)?.title||"คาบ "+ref):ref||"";
+    const steps=D.chapters.flatMap(c=>stepsOf(c.id)).filter(s=>vBy[s.id]||prog[s.id]);
+    dialog(`Log การเรียน · ${r?.full_name||sidv}`,`<h4 style="margin:0 0 8px">สรุปรายขั้น</h4><div class="tbl-wrap"><table class="t"><thead><tr><th>ขั้น</th><th>เปิด</th><th>เวลาเรียน</th><th>ผ่านเมื่อ</th></tr></thead><tbody>
+      ${steps.map(s=>{const v=vBy[s.id];const d=prog[s.id];const at=s.kind==="quiz"&&D.attemptKey[s.quiz_id+"|"+sidv];return`<tr><td>บท ${s.chapter_id} · ${esc(s.title)}</td><td>${v?v.opens+" ครั้ง":"–"}</td><td>${v?fmtDur(v.seconds):"–"}${s.min_seconds&&v&&v.seconds<s.min_seconds?` <span class="pill warn">ไม่ครบ</span>`:""}</td><td class="small">${d?fmtDT(d.done_at):at?.submitted_at?fmtDT(at.submitted_at)+` · ${nf(+at.score)}/${nf(+at.max_score)}`:"–"}</td></tr>`}).join("")||`<tr><td colspan="4" class="muted">ยังไม่เคยเปิดบทเรียน</td></tr>`}</tbody></table></div>
+      <h4 style="margin:16px 0 8px">กิจกรรมล่าสุด (${log.length} รายการ)</h4><div class="logl">${log.map(l=>`<div><span class="small muted">${fmtDT(l.created_at)}</span> <b>${esc(AN[l.action]||l.action)}</b> ${esc(refName(l.action,l.ref))}</div>`).join("")||`<p class="muted">ยังไม่มี</p>`}</div>`,
+      `<button type="button" class="btn pri" data-act="dlgClose">ปิด</button>`)}});
 
 /* ======================================================================
    โครงงานกลุ่ม (สตูดิโอผลงาน) ใช้ร่วมกันทั้งอาจารย์และนักศึกษา
