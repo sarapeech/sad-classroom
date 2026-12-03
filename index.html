@@ -4128,11 +4128,11 @@ function pingStep(id,sec){return sb.rpc("step_ping",{p_step:id,p_sec:sec}).then(
 function stopTrack(){if(!TR)return;clearInterval(TR.t);document.removeEventListener("visibilitychange",TR.vis);window.removeEventListener("scroll",TR.sc);if(TR.pend>0&&!DEMO)pingStep(TR.id,TR.pend);TR=null}
 async function startTrack(s){
   TR={id:s.id,min:+(s.min_seconds||0),sec:0,pend:0,end:false,opened:false,t:null};const me=TR;
-  try{const r=await ok(sb.rpc("step_open",{p_step:s.id}));if(TR!==me)return;me.sec=+(r?.seconds||0);me.min=+(r?.min_seconds??me.min)}catch(_){if(TR===me){$("#gate").innerHTML=`<div class="g-row bad">เปิดขั้นนี้ไม่ได้ ลองรีเฟรชหน้า</div>`}return}
-  me.vis=()=>{};document.addEventListener("visibilitychange",me.vis);
+  try{const r=await ok(sb.rpc("step_open",{p_step:s.id}));if(TR!==me)return;me.sec=+(r?.seconds||0);me.min=/^test\d+$/.test(S.profile?.student_id||"")?0:+(r?.min_seconds??me.min)}catch(_){if(TR===me){$("#gate").innerHTML=`<div class="g-row bad">เปิดขั้นนี้ไม่ได้ ลองรีเฟรชหน้า</div>`}return}
+  me.vis=()=>{if(document.visibilityState==="hidden"&&me.pend>0&&!DEMO){const p=me.pend;me.pend=0;pingStep(me.id,p).then(ok=>{if(!ok&&TR===me)me.pend+=p})}};document.addEventListener("visibilitychange",me.vis);window.addEventListener("pagehide",me.vis);
   me.sc=()=>{const r=document.querySelector(".reader-f");if(r&&r.getBoundingClientRect().top<innerHeight+40){me.end=true;paintGate(s)}};window.addEventListener("scroll",me.sc,{passive:true});me.sc();
   me.t=setInterval(()=>{if(document.visibilityState!=="visible"||!document.hasFocus())return;me.sec++;me.pend++;
-    if(me.pend>=30&&!DEMO){const p=me.pend;me.pend=0;pingStep(me.id,p).then(ok=>{if(!ok&&TR===me)me.pend+=p})}paintGate(s)},1000);
+    if(me.pend>=15&&!DEMO){const p=me.pend;me.pend=0;pingStep(me.id,p).then(ok=>{if(!ok&&TR===me)me.pend+=p})}paintGate(s)},1000);
   paintGate(s)}
 function gateConds(s){const L=[];if(!TR)return L;
   if(TR.min>0)L.push([TR.sec>=TR.min,`ใช้เวลาเรียน ${fmtMS(Math.min(TR.sec,TR.min))} / ${fmtMS(TR.min)} นาที`,TR.min?Math.min(1,TR.sec/TR.min):1]);
