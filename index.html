@@ -3553,6 +3553,7 @@ function createDemoClient(content){
       const rows=db.roster.filter(r=>r.section_id===sec&&r.active).map((r,i)=>({sid:r.student_id,name:mask(r.full_name),xp:r.student_id===me?myXp:[120,95,80,60,40,25][i%9]||0}));
       rows.sort((a,b)=>b.xp-a.xp);rows.forEach((r,i)=>r.rnk=i&&rows[i-1].xp===r.xp?rows[i-1].rnk:i+1);
       return{data:rows.filter(r=>(r.xp>0&&r.rnk<=(p_limit||5))||r.sid===me).map(r=>({rnk:r.rnk,name:r.name,xp:r.xp,is_me:r.sid===me})),error:null}},
+    auto_close_sessions(){return{data:0,error:null}},
     complete_step({p_step}){if(!db.step_progress.some(x=>same(x.step_id,p_step)&&x.user_id===uid()))db.step_progress.push({step_id:+p_step,user_id:uid(),done_at:nowI()});return{data:true,error:null}},
     claim_student_id({p_sid}){const r=db.roster.find(x=>x.student_id===String(p_sid).trim()&&x.active);if(!r)return err("ไม่พบรหัสนักศึกษานี้ในรายชื่อรายวิชา ติดต่ออาจารย์ผู้สอน");
       if(db.profiles.some(p=>p.student_id===r.student_id))return err("รหัสนักศึกษานี้ถูกผูกกับบัญชีอื่นแล้ว ติดต่ออาจารย์ผู้สอน");
@@ -3763,6 +3764,7 @@ async function fetchAll(table,build){
   return out}
 async function loadAll(){
   const uid=S.session.user.id,sid=S.profile?.student_id;
+  await sb.rpc("auto_close_sessions").then(()=>{},()=>{});
   const base=["sections","chapters","quizzes","announcements","teams","proj_submissions","proj_feedback","likes"];
   const [settings,sections,chapters,steps,quizzes,ann,teams,psubs,pfb,likes]=await Promise.all([
     sb.from("settings").select("*").eq("id",1).maybeSingle().then(r=>{if(r.error)throw r.error;return r.data}),
@@ -4573,7 +4575,7 @@ T_PAGES.attend=id=>{
   ${sess.length?`<table class="t"><thead><tr><th>วันที่</th><th>คาบ</th><th class="n">มา</th><th class="n">สาย</th><th class="n">ขาด</th><th class="n">ลา</th><th class="n">ยังไม่เช็ค</th><th>สถานะ</th><th></th></tr></thead><tbody>
   ${sess.map(s=>{const c={present:0,late:0,absent:0,leave:0};let none=0;ros.forEach(r=>{const a=D.attKey[s.id+"|"+r.student_id];if(a)c[a.status]++;else none++});
     return`<tr><td>${fmtDay(s.held_on)}</td><td><a href="#attend/${s.id}"><b>${esc(s.title||"คาบเรียน")}</b></a></td><td class="n">${c.present}</td><td class="n">${c.late}</td><td class="n">${c.absent}</td><td class="n">${c.leave}</td><td class="n">${s.is_open?none:"-"}</td>
-    <td>${s.is_open?`<span class="pill ok">เปิดอยู่</span>`:`<span class="pill">ปิดแล้ว</span>`}</td><td style="white-space:nowrap">${s.is_open?`<button class="btn sm pri" data-act="projOpen" data-id="${s.id}">แสดงรหัส</button> <button class="btn sm" data-act="attClose" data-id="${s.id}">ปิดคาบ</button>`:`<a class="btn sm" href="#attend/${s.id}">แก้ไข</a>`}</td></tr>`}).join("")}</tbody></table>`:`<div class="empty">ยังไม่มีคาบเรียน</div>`}</div></section>
+    <td>${s.is_open?`<span class="pill ok">เปิดอยู่</span><small class="muted" style="display:block;font-size:11.5px;margin-top:2px">ปิดเอง ${new Date(s.auto_close_at?ts(s.auto_close_at):ts(s.opened_at)+108e5).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})} น.</small>`:`<span class="pill">ปิดแล้ว</span>`}</td><td style="white-space:nowrap">${s.is_open?`<button class="btn sm pri" data-act="projOpen" data-id="${s.id}">แสดงรหัส</button> <button class="btn sm" data-act="attClose" data-id="${s.id}">ปิดคาบ</button>`:`<a class="btn sm" href="#attend/${s.id}">แก้ไข</a>`}</td></tr>`}).join("")}</tbody></table>`:`<div class="empty">ยังไม่มีคาบเรียน</div>`}</div></section>
   <button class="btn" data-act="attCsv" ${sess.length?"":"disabled"}>⬇ ส่งออกเช็คชื่อ (CSV)</button>`};
 T_AFTER.attend=id=>{const f=$("#attNewF");if(!f||id)return;
   f.onsubmit=async e=>{e.preventDefault();const b=e.submitter||f.querySelector("button");b.disabled=true;
@@ -4582,7 +4584,7 @@ T_AFTER.attend=id=>{const f=$("#attNewF");if(!f||id)return;
     try{const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);const d=$("#sDate").value||today;
       const sid=await ok(sb.rpc("open_session",{p_section:S.sec,p_title:title,p_late:late}));
       if(d<today){await ok(sb.from("sessions").update({held_on:d,is_open:false,opened_at:new Date(d+"T08:00:00").toISOString()}).eq("id",sid),"สร้างคาบย้อนหลังแล้ว กดสถานะรายคนได้เลย");await loadAll();location.hash="attend/"+sid}
-      else{lsSet("sadc_dur_"+sid,String(Date.now()+dur*60000));await loadAll();render();openProjector(sid)}}catch(_){b.disabled=false}}};
+      else{lsSet("sadc_dur_"+sid,String(Date.now()+dur*60000));await sb.from("sessions").update({auto_close_at:new Date(Date.now()+dur*60000).toISOString()}).eq("id",sid).then(()=>{},()=>{});await loadAll();render();openProjector(sid)}}catch(_){b.disabled=false}}};
 function attendDetail(id){
   const s=D.sessions.find(x=>String(x.id)===String(id));if(!s)return`<div class="empty">ไม่พบคาบนี้</div>`;
   const ros=rosterOf(s.section_id);
@@ -4629,7 +4631,7 @@ function openProjector(id){
   const fetchCnt=async()=>{const r=await sb.from("attendance").select("student_id,status").eq("session_id",P.id);if(!r.error&&$("#pCnt"))$("#pCnt").textContent=`เช็คชื่อแล้ว ${r.data.filter(x=>x.status!=="absent").length}/${total} คน`};
   const draw=()=>{if(!$("#pCode"))return;$("#pCode").textContent=P.code?P.code.replace(/(\d{3})(\d{3})/,"$1 $2"):"······";if(P.code&&P.qrFor!==P.code&&window.qrcode){P.qrFor=P.code;try{const q=qrcode(0,"M");q.addData(location.origin+location.pathname+"#attend/"+P.code);q.make();$("#pQR").innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(_){}}$("#pRing").style.width=Math.max(0,P.left/20*100)+"%"};
   fetchCode().then(draw);fetchCnt();
-  P.until=+(lsGet("sadc_dur_"+s.id)||0);
+  P.until=+(lsGet("sadc_dur_"+s.id)||0)||(s.auto_close_at?ts(s.auto_close_at):0);
   P.timer=setInterval(async()=>{P.left--;P.tick++;if(P.left<=0)await fetchCode();draw();if(P.tick%3===0)fetchCnt();
     if(P.until){const r=Math.round((P.until-Date.now())/1000);const el2=$("#pLeft");if(el2)el2.textContent=r>0?`ปิดคาบอัตโนมัติในอีก ${Math.floor(r/60)}:${String(r%60).padStart(2,"0")} นาที`:"";
       if(r<=0&&!P.closing){P.closing=true;const id=P.id;closeProjector();await loadAll();await closeSession(id)}}},1000)}
