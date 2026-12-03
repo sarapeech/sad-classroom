@@ -4123,14 +4123,16 @@ S_AFTER.step=id=>{const s=D.stepById[id];if(s&&s.kind==="flashcards")drawFlash(s
   stopTrack();if(s&&$("#gate"))startTrack(s)};
 /* ---- ติดตามเวลาเรียน/เงื่อนไขผ่านขั้น ---- */
 let TR=null;
-function stopTrack(){if(!TR)return;clearInterval(TR.t);document.removeEventListener("visibilitychange",TR.vis);window.removeEventListener("scroll",TR.sc);if(TR.pend>0&&!DEMO)sb.rpc("step_ping",{p_step:TR.id,p_sec:TR.pend});TR=null}
+/* supabase-js ส่งคำขอเมื่อมีการ await/then เท่านั้น จึงต้องเรียกผ่านฟังก์ชันนี้ */
+function pingStep(id,sec){return sb.rpc("step_ping",{p_step:id,p_sec:sec}).then(r=>!r.error,()=>false)}
+function stopTrack(){if(!TR)return;clearInterval(TR.t);document.removeEventListener("visibilitychange",TR.vis);window.removeEventListener("scroll",TR.sc);if(TR.pend>0&&!DEMO)pingStep(TR.id,TR.pend);TR=null}
 async function startTrack(s){
   TR={id:s.id,min:+(s.min_seconds||0),sec:0,pend:0,end:false,opened:false,t:null};const me=TR;
   try{const r=await ok(sb.rpc("step_open",{p_step:s.id}));if(TR!==me)return;me.sec=+(r?.seconds||0);me.min=+(r?.min_seconds??me.min)}catch(_){if(TR===me){$("#gate").innerHTML=`<div class="g-row bad">เปิดขั้นนี้ไม่ได้ ลองรีเฟรชหน้า</div>`}return}
   me.vis=()=>{};document.addEventListener("visibilitychange",me.vis);
   me.sc=()=>{const r=document.querySelector(".reader-f");if(r&&r.getBoundingClientRect().top<innerHeight+40){me.end=true;paintGate(s)}};window.addEventListener("scroll",me.sc,{passive:true});me.sc();
   me.t=setInterval(()=>{if(document.visibilityState!=="visible"||!document.hasFocus())return;me.sec++;me.pend++;
-    if(me.pend>=30&&!DEMO){const p=me.pend;me.pend=0;sb.rpc("step_ping",{p_step:me.id,p_sec:p})}paintGate(s)},1000);
+    if(me.pend>=30&&!DEMO){const p=me.pend;me.pend=0;pingStep(me.id,p).then(ok=>{if(!ok&&TR===me)me.pend+=p})}paintGate(s)},1000);
   paintGate(s)}
 function gateConds(s){const L=[];if(!TR)return L;
   if(TR.min>0)L.push([TR.sec>=TR.min,`ใช้เวลาเรียน ${fmtMS(Math.min(TR.sec,TR.min))} / ${fmtMS(TR.min)} นาที`,TR.min?Math.min(1,TR.sec/TR.min):1]);
@@ -4169,7 +4171,10 @@ Object.assign(ACT,{
   fcShuffle:()=>{const f=S.ui.fc;for(let i=f.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f.order[i],f.order[j]]=[f.order[j],f.order[i]]}f.i=0;f.flip=false;drawFlash(D.stepById[f.id])},
   markDone:async el=>{const s=D.stepById[el.dataset.id];if(!s||S.teacher)return;el.disabled=true;
     if(TR&&TR.pend>0&&!DEMO){const p=TR.pend;TR.pend=0;try{await sb.rpc("step_ping",{p_step:s.id,p_sec:p})}catch(_){}}
-    try{await ok(sb.rpc("complete_step",{p_step:s.id}))}catch(_){el.disabled=false;return}
+    const r=await sb.rpc("complete_step",{p_step:s.id});
+    if(r.error){const m=String(r.error.message||"").match(/\((\d+) จาก (\d+)/);
+      if(m&&TR&&TR.id===s.id){TR.sec=+m[1];TR.min=+m[2];paintGate(s);toast(`ระบบบันทึกเวลาเรียนได้ ${fmtMS(+m[1])} นาที ต้องเรียนต่ออีก ${fmtMS(+m[2]-+m[1])} นาที`)}else toast(errMsg(r.error));
+      el.disabled=false;return}
     stopTrack();D.progress.push({step_id:s.id,user_id:S.session.user.id});D.done.add(String(s.id));toast(`ผ่านแล้ว +${s.xp} XP ปลดล็อกขั้นถัดไปแล้ว`);
     const {next}=stepNav(s);if(next){location.hash="step/"+next.id}else render()},
   openRes:()=>{if(TR){TR.opened=true;paintGate(D.stepById[TR.id])}},
