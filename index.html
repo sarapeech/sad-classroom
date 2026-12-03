@@ -904,6 +904,15 @@ a.toc-i:hover{background:#F1F6FF}
 @media (max-width:900px){.chr-grid{grid-template-columns:1fr}.chr-toc{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px}.chr-toc .lb{display:none}
   .toc-i{flex:none;max-width:200px;padding:7px 10px;font-size:13.5px}.chr-h{padding:16px 18px;gap:14px}.chr-card .bd{padding:18px 16px}
   .chr-nav{grid-template-columns:1fr 1fr}.chr-nav .btn.ghost{grid-column:1/-1;order:3}}
+/* compact chapter cards */
+.ch-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.cchips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.cchip{background:#F1F5FC;color:#33405C;border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:600}
+.cchip.ok{background:#E2F6EA;color:#0D5C33}.cchip.cur{background:#EAF2FF;color:#1F4FB8}
+.ch-go{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.ch-go .btn.dis{background:#EEF1F6;color:#98A2B6;border-color:#E1E6EF;cursor:not-allowed}
+.mission .steps{margin-top:14px}
+@media (max-width:640px){.ch-go{margin-left:0;width:100%}.ch-go .btn{flex:1;justify-content:center}}
 
 </style>
 </head>
@@ -3964,7 +3973,21 @@ function missionCards(teacherMode){
       <h3>ภารกิจที่ ${c.id} · บทที่ ${c.id} ${esc(c.title)}<small>${esc(c.title_en)} · ${esc(c.weeks)}${c.week_from?" ("+weekRange(c.week_from,c.week_to)+")":""} · ${esc(c.clo)}</small></h3>${now?`<span class="pill acc">📍 สัปดาห์นี้</span>`:""}
       ${teacherMode?`<span class="m-prog">${c.published===false?`<span class="pill bad">ซ่อนจากนักศึกษา</span>`:""}<button class="btn sm" data-act="chEdit" data-id="${c.id}">แก้ไขบท</button><button class="btn sm pri" data-act="stepNew" data-ch="${c.id}">เพิ่มขั้น</button></span>`
         :`<span class="m-prog"><span class="bar"><i style="width:${cnt.length?d/cnt.length*100:0}%"></i></span>${d}/${cnt.length} ขั้น</span>`}</div>
-      <div class="steps">${ss.map((s,i)=>stepTile(s,teacherMode,i,ss.length)).join("")||`<p class="muted">ยังไม่มีขั้นในบทนี้</p>`}</div></section>`}).join("")}
+      ${chBody(c,ss,cnt,d,teacherMode)}</section>`}).join("")}
+function chBody(c,ss,cnt,d,tm){
+  const kinds={};cnt.forEach(s=>{const k=s.kind==="lesson"&&/^แบบฝึกหัด/.test(s.title)?"ex":s.kind;kinds[k]=(kinds[k]||0)+1});
+  const KL={lesson:["📖","บทเรียน"],slides:["📊","สไลด์"],video:["🎬","วิดีโอ"],flashcards:["🃏","บัตรคำ"],ex:["✏️","แบบฝึกหัด"],workshop:["🛠️","ปฏิบัติ"],quiz:["📝","แบบทดสอบ"],doc:["📄","เอกสาร"],link:["🔗","ลิงก์"]};
+  const chips=Object.entries(kinds).map(([k,n])=>`<span class="cchip">${KL[k]?.[0]||"•"} ${KL[k]?.[1]||k}${n>1?` ${n}`:""}</span>`).join("");
+  if(tm){const open=S.ui.chOpen===c.id;
+    return`<div class="ch-row"><div class="cchips">${chips||`<span class="muted">ยังไม่มีขั้นในบทนี้</span>`}</div><div class="ch-go">
+      ${ss[0]?`<a class="btn" href="#step/${ss[0].id}">👁 ดูหน้าเนื้อหา</a>`:""}<button class="btn ghost" data-act="chToggle" data-id="${c.id}" aria-expanded="${open}">${open?"ซ่อนรายการขั้น ▴":`จัดการขั้น (${ss.length}) ▾`}</button></div></div>
+      ${open?`<div class="steps">${ss.map((s,i)=>stepTile(s,true,i,ss.length)).join("")}</div>`:""}`}
+  if(!cnt.length)return`<p class="muted" style="margin:6px 0 0">ยังไม่มีเนื้อหาในบทนี้</p>`;
+  const firstUndone=cnt.find(s=>!isDone(s));const lk=firstUndone&&lockedBy(firstUndone);
+  const btn=!firstUndone?`<a class="btn big" href="#step/${cnt[0].id}">↺ ทบทวนบทนี้</a>`
+    :lk&&lk.chapter_id!==c.id?`<span class="btn big dis" aria-disabled="true">🔒 เรียนบทที่ ${lk.chapter_id} ให้ผ่านก่อน</span>`
+    :`<a class="btn pri big" href="#step/${firstUndone.id}">${d?"เรียนต่อ ›":"เริ่มเรียน ›"}</a>`;
+  return`<div class="ch-row"><div class="cchips">${chips}${!firstUndone?`<span class="cchip ok">✓ ผ่านครบแล้ว</span>`:d?`<span class="cchip cur">ถัดไป: ${esc(stepNum(firstUndone)[1])}</span>`:""}</div><div class="ch-go">${btn}</div></div>`}
 function stepTile(s,tm,i,n){
   const [ic]=KIND[s.kind]||["•"];const dis=!countable(s)&&!tm;
   const sub=dis?"รออาจารย์แนบไฟล์":s.kind==="quiz"&&!tm&&isDone(s)?`ได้ ${nf(+D.attemptKey[s.quiz_id+"|"+sid()]?.score)}/${nf(+D.attemptKey[s.quiz_id+"|"+sid()]?.max_score)}`:s.subtitle||KIND[s.kind]?.[1]||"";
@@ -4089,6 +4112,7 @@ function drawFlash(s){
     <div class="flash-nav"><button class="btn" data-act="fcMove" data-d="-1" ${f.i?"":"disabled"}>‹</button><span class="muted">${f.i+1} / ${cards.length}</span><button class="btn" data-act="fcMove" data-d="1" ${f.i<cards.length-1?"":"disabled"}>›</button><button class="btn ghost" data-act="fcShuffle">สลับลำดับ</button></div>
 `;if(TR)paintGate(s)}
 Object.assign(ACT,{
+  chToggle:el=>{const id=+el.dataset.id;S.ui.chOpen=S.ui.chOpen===id?null:id;render()},
   exPick:el=>{const box=document.getElementById(el.dataset.q);if(!box||box.classList.contains("answered"))return;box.classList.add("answered");
     const ok=el.dataset.ok==="1";el.classList.add(ok?"right":"wrong");if(!ok)box.querySelector('[data-ok="1"]')?.classList.add("right");
     box.querySelectorAll(".exq-b").forEach(b=>b.disabled=true);const f=box.querySelector(".exq-f");f.hidden=false;f.className="exq-f "+(ok?"ok":"bad");
