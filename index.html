@@ -1048,6 +1048,11 @@ html,body{background:var(--bg);min-height:100%}
 .ws-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 10px;padding-top:18px;border-top:2px dashed #D5E0F2}
 .ws-head h3{margin:0;font-family:var(--display);font-size:18px;color:#12306B}
 .ws-sub{margin-top:18px}
+.ws-how{list-style:none;counter-reset:h;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px;padding:0}
+.ws-how li{counter-increment:h;position:relative;background:#F5F8FE;border:1px solid #E3EAF6;border-radius:14px;padding:12px 12px 12px 46px;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.ws-how li::before{content:counter(h);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:#2F6FE0;color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.ws-how b{display:block;color:#12306B;font-size:14.5px;margin-bottom:2px}
+@media (max-width:760px){.ws-how{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -4252,6 +4257,7 @@ function workshopSubmit(s){
   const a=as[0],sub=D.subKey[a.id+"|"+sid()],st=workStatus(a,sub);
   return`<div class="ws-head"><h3>📤 ส่งงาน: ${esc(a.title)}</h3><span class="pill ${st.c}">${st.l}</span><span class="muted small">คะแนนเต็ม ${nf(+a.points)} · ${a.due_at?"กำหนดส่ง "+fmtDT(a.due_at):"ไม่มีกำหนดส่ง"}</span></div>
   ${sub?`<p class="small" style="margin:0 0 10px">ส่งแล้วเมื่อ ${fmtDT(sub.submitted_at)} · <a href="${esc(safeUrl(sub.url))}" target="_blank" rel="noopener">${sub.file_path?"เปิดไฟล์ที่ส่ง":"เปิดลิงก์ที่ส่ง"}</a>${sub.score!=null?` · <b>ได้ ${nf(+sub.score)}/${nf(+a.points)}</b>`:""}</p>`:""}
+  ${sub&&sub.score!=null?"":`<ol class="ws-how"><li><b>เตรียมงาน</b>ทำเป็นไฟล์ (PDF, Word, PowerPoint, ภาพ) หรือทำใน Google Docs / Drive / Figma</li><li><b>เลือกวิธีส่ง 1 อย่าง</b>วางลิงก์ (ตั้งแชร์เป็น “ทุกคนที่มีลิงก์ดูได้”) <u>หรือ</u> กด “Choose File” เลือกไฟล์ไม่เกิน 50 MB</li><li><b>กดปุ่ม “ส่งงาน”</b>เห็นป้าย “ส่งแล้ว” คือสำเร็จ · แก้แล้วส่งใหม่ได้จนกว่าอาจารย์จะตรวจ</li></ol>`}
   ${subFormHtml(a,sub)}`}
 ACT.wsMake=async el=>{const s=D.stepById[el.dataset.id];el.disabled=true;
   const h=(s.body||"").match(/^##\s+(.+)$/m);const title=(h?h[1]:s.title).replace(/\*\*/g,"").trim();
