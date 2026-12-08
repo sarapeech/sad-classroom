@@ -1045,6 +1045,9 @@ html,body{background:var(--bg);min-height:100%}
  .lp-stats{width:100%;justify-content:space-between}.lp-stats span{padding:4px 8px;font-size:13px}}
 .ha-sl[hidden]{display:none}
 .hqm-g{height:calc(100% - 40px);grid-auto-rows:1fr}.hqm-g a{justify-content:center}
+.ws-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 10px;padding-top:18px;border-top:2px dashed #D5E0F2}
+.ws-head h3{margin:0;font-family:var(--display);font-size:18px;color:#12306B}
+.ws-sub{margin-top:18px}
 
 </style>
 </head>
@@ -4240,6 +4243,19 @@ function chShell(c,s,inner,{prev,next,canNext}){const [n,t]=stepNum(s);const ss=
       ${next?(canNext?`<a class="btn pri" href="#step/${next.id}">ถัดไป ›<small>${esc(stepNum(next)[1])}</small></a>`:`<span class="btn dis" id="nextLock" aria-disabled="true">ถัดไป 🔒<small>ผ่านเงื่อนไขขั้นนี้ก่อน</small></span>`):`<a class="btn pri" href="#learn">จบเส้นทาง 🎉<small>กลับหน้าบทเรียน</small></a>`}</nav>
   </main></div></div>`}
 function stepNav(s){const all=D.chapters.flatMap(c=>stepsOf(c.id)).filter(x=>S.teacher||countable(x));const i=all.findIndex(x=>x.id===s.id);return{prev:all[i-1],next:all[i+1]}}
+function workshopSubmit(s){
+  const as=D.assignments.filter(a=>a.chapter_id===s.chapter_id&&a.published!==false&&(!a.section_id||S.teacher||a.section_id===S.me?.section_id));
+  if(S.teacher){
+    if(!as.length)return`<section class="card ws-sub"><div class="hd">📤 ช่องส่งงาน</div><div class="bd"><p class="muted" style="margin:0 0 10px">ใบงานนี้ยังไม่มีช่องส่งงาน นักศึกษาจะยังส่งไม่ได้</p><button class="btn pri" data-act="wsMake" data-id="${s.id}">＋ สร้างช่องส่งงานของใบงานนี้</button></div></section>`;
+    return`<section class="card ws-sub"><div class="hd">📤 ช่องส่งงาน</div><div class="bd">${as.map(a=>{const n=D.subs?D.subs.filter(x=>x.assignment_id===a.id).length:0;return`<p style="margin:0 0 6px"><a href="#work/${a.id}"><b>${esc(a.title)}</b></a> <span class="muted small">· ${a.due_at?"กำหนดส่ง "+fmtDT(a.due_at):"ยังไม่ได้ตั้งกำหนดส่ง"} · ส่งแล้ว ${n} คน</span></p>`}).join("")}<p class="muted small" style="margin:6px 0 0">นักศึกษาเห็นช่องส่งงานนี้ใต้ใบงาน · ตั้งกำหนดส่งหรือแก้ไขได้ที่เมนู “งาน”</p></div></section>`}
+  if(!as.length)return`<div class="notice" style="margin-top:16px">อาจารย์ยังไม่เปิดช่องส่งงานของใบงานนี้</div>`;
+  const a=as[0],sub=D.subKey[a.id+"|"+sid()],st=workStatus(a,sub);
+  return`<div class="ws-head"><h3>📤 ส่งงาน: ${esc(a.title)}</h3><span class="pill ${st.c}">${st.l}</span><span class="muted small">คะแนนเต็ม ${nf(+a.points)} · ${a.due_at?"กำหนดส่ง "+fmtDT(a.due_at):"ไม่มีกำหนดส่ง"}</span></div>
+  ${sub?`<p class="small" style="margin:0 0 10px">ส่งแล้วเมื่อ ${fmtDT(sub.submitted_at)} · <a href="${esc(safeUrl(sub.url))}" target="_blank" rel="noopener">${sub.file_path?"เปิดไฟล์ที่ส่ง":"เปิดลิงก์ที่ส่ง"}</a>${sub.score!=null?` · <b>ได้ ${nf(+sub.score)}/${nf(+a.points)}</b>`:""}</p>`:""}
+  ${subFormHtml(a,sub)}`}
+ACT.wsMake=async el=>{const s=D.stepById[el.dataset.id];el.disabled=true;
+  const h=(s.body||"").match(/^##\s+(.+)$/m);const title=(h?h[1]:s.title).replace(/\*\*/g,"").trim();
+  try{await ok(sb.from("assignments").insert({chapter_id:s.chapter_id,section_id:null,title,description:s.body||"",points:10,published:true}),"สร้างช่องส่งงานแล้ว ตั้งกำหนดส่งได้ที่เมนู งาน");await loadAll();render()}catch(_){el.disabled=false}};
 S_PAGES.step=id=>{
   const s=D.stepById[id];if(!s)return`<div class="empty">ไม่พบขั้นนี้ <a href="#learn">กลับหน้าเรียนรู้</a></div>`;
   const c=D.chById[s.chapter_id];const {prev,next}=stepNav(s);const done=!S.teacher&&isDone(s);
@@ -4250,8 +4266,7 @@ S_PAGES.step=id=>{
   if(s.kind==="lesson"||s.kind==="workshop"){
     body=`<div class="prose">${md(s.body)||`<p class="muted">ยังไม่มีเนื้อหา</p>`}</div>`;
     if(/^\?\? /m.test(s.body||""))body=`<div class="exbar" id="exBar"></div>`+body+`<div class="exbar" style="margin-top:16px"><span class="muted">แบบฝึกหัดนี้ไม่นับคะแนน · ตอบให้ครบทุกข้อ (ถูกหรือผิดก็ได้) แล้วกด “ถัดไป” ได้เลย</span></div>`;
-    if(s.kind==="workshop"){const as=D.assignments.filter(a=>a.chapter_id===s.chapter_id&&a.published!==false);
-      if(as.length)body+=`<div class="notice" style="margin-top:16px"><b>ส่งงานของบทนี้:</b> ${as.map(a=>`<a href="#work/${a.id}">${esc(a.title)}</a>`).join(" · ")}</div>`}
+    if(s.kind==="workshop")body+=workshopSubmit(s);
     if(s.url)body+=`<p><a class="btn" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">เปิดไฟล์แนบ</a></p>`;
   }else if(s.kind==="flashcards"){
     const cards=Array.isArray(s.cards)?s.cards:[];S.ui.fc=S.ui.fc&&S.ui.fc.id===s.id?S.ui.fc:{id:s.id,i:0,order:cards.map((_,k)=>k),seen:new Set()};
@@ -4277,7 +4292,7 @@ S_PAGES.step=id=>{
   return chShell(c,s,`<section class="card chr-card"><div class="bd">${body}
     ${gate?`<div class="gate" id="gate" aria-live="polite"></div><div class="reader-f"><button class="btn pri" data-act="markDone" data-id="${s.id}" id="doneBtn" disabled>✓ เรียนขั้นนี้เสร็จแล้ว (+${s.xp} XP)</button></div>`:""}</div></section>`,
     {prev,next,canNext:done||S.teacher||!countable(s)||!next||!lockedBy(next)})};
-S_AFTER.step=id=>{const s=D.stepById[id];if(s&&s.kind==="flashcards")drawFlash(s);if(s&&s.kind==="slides"&&!s.url&&s.body){S.ui.sl={id:s.id,i:0,n:$$(".slide").length,max:0};slideGo(0)}exScore();
+S_AFTER.step=id=>{const s=D.stepById[id];bindSubForm();if(s&&s.kind==="flashcards")drawFlash(s);if(s&&s.kind==="slides"&&!s.url&&s.body){S.ui.sl={id:s.id,i:0,n:$$(".slide").length,max:0};slideGo(0)}exScore();
   stopTrack();if(s&&$("#gate"))startTrack(s)};
 /* ---- ติดตามเวลาเรียน/เงื่อนไขผ่านขั้น ---- */
 let TR=null;
@@ -4366,6 +4381,11 @@ S_PAGES.work=id=>{
   return`<div class="page-h"><div><h1>📋 งานที่มอบหมาย</h1><p>ส่งรายบุคคลทุกชิ้น ส่งช้าหัก ${D.settings.rules?.late_sub_pct??5}% ของคะแนนเต็ม</p></div></div>
    ${list.length?`<section class="card"><div class="bd tbl-wrap"><table class="t"><thead><tr><th>งาน</th><th>บท</th><th>กำหนดส่ง</th><th class="n">เต็ม</th><th>สถานะ</th></tr></thead><tbody>
    ${list.map(a=>{const s=workStatus(a,D.subKey[a.id+"|"+sid()]);return`<tr><td><a href="#work/${a.id}"><b>${esc(a.title)}</b></a></td><td>${a.chapter_id?"บทที่ "+a.chapter_id:"-"}</td><td>${a.due_at?fmtDT(a.due_at):"-"}</td><td class="n">${nf(+a.points)}</td><td><span class="pill ${s.c}">${s.l}</span></td></tr>`}).join("")}</tbody></table></div></section>`:`<div class="empty">ยังไม่มีงานที่มอบหมาย</div>`}`};
+function subFormHtml(a,sub){const graded=sub&&sub.score!=null;return graded?`<p class="muted small">อาจารย์ตรวจแล้ว ส่งใหม่ไม่ได้ หากต้องการแก้ไข ติดต่ออาจารย์ผู้สอน</p>`:`<section class="card"><div class="hd">${sub?"ส่งใหม่":"ส่งงาน"}</div><div class="bd">
+    <form id="subf" data-aid="${a.id}"><label class="f">ลิงก์งาน<small>Google Drive, Docs, Figma, draw.io หรือเว็บ ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"</small><input type="url" id="subUrl" placeholder="https://" value="${sub&&!sub.file_path?esc(sub.url):""}"></label>
+    <label class="f">หรืออัปโหลดไฟล์<small>PDF, ภาพ, PPTX, DOCX, XLSX, ZIP ไม่เกิน 50 MB</small><input type="file" id="subFile" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.pptx,.docx,.xlsx,.zip,.mp4"></label>
+    <label class="f">หมายเหตุถึงอาจารย์ (ถ้ามี)<input type="text" id="subNote" value="${esc(sub?.note||"")}"></label>
+    <button class="btn pri">${sub?"ส่งใหม่":"ส่งงาน"}</button></form></div></section>`}
 function studentWorkDetail(id){
   const a=D.assignments.find(x=>String(x.id)===String(id));if(!a)return`<div class="empty">ไม่พบงานนี้</div>`;
   const sub=D.subKey[a.id+"|"+sid()];const s=workStatus(a,sub);const graded=sub&&sub.score!=null;
@@ -4376,11 +4396,7 @@ function studentWorkDetail(id){
   ${sub?`<section class="card"><div class="hd">งานที่ส่ง</div><div class="bd"><p style="margin:0 0 6px"><a href="${esc(safeUrl(sub.url))}" target="_blank" rel="noopener">${sub.file_path?"เปิดไฟล์ที่อัปโหลด":"เปิดลิงก์งาน"}</a> <span class="muted small">ส่งเมื่อ ${fmtDT(sub.submitted_at)}${late?" · ส่งช้า หัก "+pen+"%":""}</span></p>
     ${sub.note?`<p class="small muted" style="margin:0">หมายเหตุ: ${esc(sub.note)}</p>`:""}
     ${graded?`<div class="notice ok" style="margin:12px 0 0"><b>คะแนน ${nf(+sub.score)}/${nf(+a.points)}</b>${late?` (หลังหักส่งช้า ${nf(Math.max(0,+sub.score-a.points*pen/100))})`:""}${sub.feedback?`<br>${esc(sub.feedback)}`:""}</div>`:""}</div></section>`:""}
-  ${graded?`<p class="muted small">อาจารย์ตรวจแล้ว ส่งใหม่ไม่ได้ หากต้องการแก้ไข ติดต่ออาจารย์ผู้สอน</p>`:`<section class="card"><div class="hd">${sub?"ส่งใหม่":"ส่งงาน"}</div><div class="bd">
-    <form id="subf"><label class="f">ลิงก์งาน<small>Google Drive, Docs, Figma, draw.io หรือเว็บ ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"</small><input type="url" id="subUrl" placeholder="https://" value="${sub&&!sub.file_path?esc(sub.url):""}"></label>
-    <label class="f">หรืออัปโหลดไฟล์<small>PDF, ภาพ, PPTX, DOCX, XLSX, ZIP ไม่เกิน 50 MB</small><input type="file" id="subFile" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.pptx,.docx,.xlsx,.zip,.mp4"></label>
-    <label class="f">หมายเหตุถึงอาจารย์ (ถ้ามี)<input type="text" id="subNote" value="${esc(sub?.note||"")}"></label>
-    <button class="btn pri">${sub?"ส่งใหม่":"ส่งงาน"}</button></form></div></section>`}</div>`}
+  ${subFormHtml(a,sub)}</div>`}
 async function uploadFile(file,prefix){
   if(file.size>50*1024*1024){toast("ไฟล์ใหญ่เกิน 50 MB วิดีโอยาวให้อัปขึ้น YouTube แล้วส่งลิงก์แทน");throw new Error("size")}
   const ext=(file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -4388,7 +4404,8 @@ async function uploadFile(file,prefix){
   const {error}=await sb.storage.from("files").upload(path,file,{contentType:file.type||undefined,upsert:false});
   if(error){toast(/mime|type/i.test(error.message)?"ไม่รองรับไฟล์ประเภทนี้":errMsg(error));throw error}
   return{path,url:sb.storage.from("files").getPublicUrl(path).data.publicUrl}}
-S_AFTER.work=id=>{const f=$("#subf");if(!f)return;
+S_AFTER.work=()=>bindSubForm();
+function bindSubForm(){const f=$("#subf");if(!f)return;const id=f.dataset.aid;
   f.onsubmit=async e=>{e.preventDefault();const b=e.submitter;const file=$("#subFile").files[0];let url=$("#subUrl").value.trim(),path=null;
     if(!file&&!safeUrl(url))return toast("วางลิงก์ที่ขึ้นต้นด้วย https:// หรือเลือกไฟล์");
     b.disabled=true;b.textContent="กำลังส่ง…";
