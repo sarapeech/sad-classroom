@@ -4091,7 +4091,7 @@ S_PAGES.home=()=>{
   const openSess=D.sessions.filter(s=>s.is_open&&!D.attKey[s.id+"|"+sid()]);
   const all=D.steps.filter(countable);const cnt=f=>{const x=all.filter(f);return[x.filter(isDone).length,x.length]};
   const [lesD,lesT]=cnt(s=>s.kind==="lesson"),[actD,actT]=cnt(s=>s.kind==="workshop"||s.kind==="flashcards"),[qzD,qzT]=cnt(s=>s.kind==="quiz");
-  const asgT=D.assignments.length,asgD=asgT-pend.length;
+  const asgT=D.assignments.length,asgD=D.assignments.filter(a=>D.subKey[a.id+"|"+sid()]).length;
   const daysLeft=d=>{const n=Math.ceil((ts(d)-now)/864e5);return n<0?`<span class="dpill bad">เลยกำหนด</span>`:n===0?`<span class="dpill warn">วันนี้</span>`:`<span class="dpill">อีก ${n} วัน</span>`};
   // this week
   const KD={lesson:"อ่านบทเรียน",workshop:"ทำใบงานในคาบ",quiz:"แบบฝึกท้ายบท",flashcards:"ทบทวนบัตรคำ"};
@@ -4496,7 +4496,7 @@ S_PAGES.scores=()=>{
   <div class="grid2"><section class="card"><div class="hd">การเข้าเรียน</div><div class="bd"><b style="font-family:var(--display);font-size:30px">${pct(A.raw)}</b> <span class="muted">มา ${A.present} · สาย ${A.late} · ขาด ${A.absent} · ลา ${A.leave}</span></div></section>
    <section class="card"><div class="hd">ทดสอบย่อย</div><div class="bd">${gq.length?gq.map(q=>{const a=D.attemptKey[q.id+"|"+sid()];return`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${esc(q.title)}</span><b>${a?.submitted_at?nf(+a.score)+"/"+nf(+a.max_score):"ยังไม่ทำ"}</b></div>`}).join(""):`<p class="muted" style="margin:0">ยังไม่มี</p>`}</div></section></div>
   <section class="card"><div class="hd">งานปฏิบัติ</div><div class="bd tbl-wrap"><table class="t"><thead><tr><th>งาน</th><th class="n">คะแนน</th><th>สถานะ</th></tr></thead><tbody>
-   ${D.assignments.map(a=>{const s=D.subKey[a.id+"|"+sid()];const w=workStatus(a,s);return`<tr><td><a href="#work/${a.id}">${esc(a.title)}</a></td><td class="n">${s?.score!=null?nf(+s.score)+"/"+nf(+a.points):"-"}</td><td><span class="pill ${w.c}">${w.l}</span></td></tr>`}).join("")||`<tr><td colspan="3" class="muted">ยังไม่มีงาน</td></tr>`}</tbody></table></div></section>
+   ${[...D.assignments].sort(asgCmp).map(a=>{const s=D.subKey[a.id+"|"+sid()];const w=!s&&assignLock(a)?{c:"",l:"🔒 เรียนบทนี้ให้ครบก่อน"}:workStatus(a,s);return`<tr><td><a href="#work/${a.id}">${esc(a.title)}</a></td><td class="n">${s?.score!=null?nf(+s.score)+"/"+nf(+a.points):"-"}</td><td><span class="pill ${w.c}">${w.l}</span></td></tr>`}).join("")||`<tr><td colspan="3" class="muted">ยังไม่มีงาน</td></tr>`}</tbody></table></div></section>
   ${pres.length?`<section class="card"><div class="hd">บันทึกการนำเสนอโครงงาน</div><div class="bd">${pres.map(({p,m})=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${fmtDay(p.held_on)} · ${esc(p.title)}</span>${m?`<span class="pill ${PM[m.status][1]}">${PM[m.status][0]}</span>`:`<span class="pill">-</span>`}</div>`).join("")}</div></section>`:""}`};
 
 /* ======================================================================
@@ -4564,7 +4564,7 @@ T_PAGES.home=()=>{
   <section class="card"><div class="hd">✅ ต้องทำวันนี้<span class="r">${new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})}</span></div><div class="bd">
     <ul class="todo">${openS.length?`<li><span class="ic">🟢</span><b>คาบเช็คชื่อเปิดอยู่ ${openS.length} คาบ</b><button class="btn sm" data-act="projOpen" data-id="${openS[openS.length-1].id}" style="margin-left:auto">แสดงรหัส</button></li>`:""}
       ${item("📥",toGrade.length?`มีงานรอตรวจ ${toGrade.length} ชิ้น`:"ไม่มีงานรอตรวจ",toGrade.length,"#work")}
-      ${item("⏳",soon.length?`งานที่จะหมดเขตภายใน 24 ชม. ${soon.length} งาน`:"ไม่มีงานที่จะหมดเขตภายใน 24 ชม.",0,"#work")}
+      ${soon.length?`<li><span class="ic">⏳</span><b>งานที่จะหมดเขตภายใน 24 ชม. ${soon.length} งาน</b><a class="pill warn" href="#work" style="text-decoration:none">ดูงาน ›</a></li>`:item("⏳","ไม่มีงานที่จะหมดเขตภายใน 24 ชม.",0,"#work")}
       ${item("⚠️",risk.length?`นักศึกษาที่ควรติดตาม ${risk.length} คน`:"ยังไม่มีนักศึกษาที่ต้องติดตาม",risk.length,"#home")}</ul>
     <div class="row" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><button class="btn pri sm" data-act="attNew">▶ เปิดคาบเช็คชื่อ</button><button class="btn sm" data-act="workEdit">+ สร้างงาน</button><button class="btn sm" data-act="quizEdit">+ แบบทดสอบ</button><a class="btn sm" href="#learn">+ เนื้อหา/เอกสาร</a><button class="btn sm" data-act="annNew">+ ประกาศ</button></div></div></section>
   <section class="card"><div class="hd">⚠️ นักศึกษาที่ควรติดตาม (${risk.length})</div><div class="bd">
