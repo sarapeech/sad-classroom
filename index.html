@@ -3891,7 +3891,7 @@ function navItems(){
   if(S.teacher){
     const toGrade=D.subs?.filter(s=>s.score==null).length||0;
     return[["home","📊","ภาพรวม"],["attend","✅","เช็คชื่อ"],["learn","📖","บทเรียน"],["track","📈","ติดตามการเรียน"],["work","📋","งาน",toGrade],["quizzes","📝","แบบทดสอบ"],["studio","🚀","โครงงาน"],["present","🎤","การนำเสนอ"],["grades","⭐","คะแนน"],["ann","📢","ประกาศ"],null,["settings","⚙️","ตั้งค่า"]]}
-  const pend=(D.assignments||[]).filter(a=>!D.subKey[a.id+"|"+S.profile.student_id]).length;
+  const pend=(D.assignments||[]).filter(a=>!D.subKey[a.id+"|"+S.profile.student_id]&&!assignLock(a)).length;
   return[["home","🏠","หน้าแรก"],["learn","📖","เรียนรู้"],["attend","✅","เช็คชื่อ"],["work","📋","งาน",pend],["quizzes","📝","แบบทดสอบ"],["studio","🚀","โครงงาน"],["scores","⭐","คะแนน"]]}
 const ROUTE_NAV={step:"learn",quiz:"quizzes",team:"studio",mine:"studio"};
 const TNAME=()=>(D&&D.settings&&D.settings.teacher_name)||"ผศ.สารภี จุลแก้ว";
@@ -3925,7 +3925,7 @@ function bellItems(){
     return it}
   const me=sid();
   D.sessions.filter(s=>s.is_open&&!D.attKey?.[s.id+"|"+me]).forEach(s=>it.push({i:"✅",t:"เช็คชื่อได้แล้ว"+(s.title?" · "+s.title:""),s:"กรอกรหัส 6 หลักจากจอหน้าห้อง",h:"#attend"}));
-  (D.assignments||[]).filter(a=>!D.subKey?.[a.id+"|"+me]).sort((x,y)=>(ts(x.due_at)||9e15)-(ts(y.due_at)||9e15)).slice(0,5).forEach(a=>{const over=a.due_at&&ts(a.due_at)<now;it.push({i:over?"⏰":"📋",t:a.title,s:a.due_at?(over?"เลยกำหนด ":"ส่งภายใน ")+fmtDT(a.due_at):"งานที่ยังไม่ส่ง",h:"#work"})});
+  (D.assignments||[]).filter(a=>!D.subKey?.[a.id+"|"+me]&&!assignLock(a)).sort(asgCmp).slice(0,5).forEach(a=>{const over=a.due_at&&ts(a.due_at)<now;it.push({i:over?"⏰":"📋",t:a.title,s:a.due_at?(over?"เลยกำหนด ":"ส่งภายใน ")+fmtDT(a.due_at):"งานที่ยังไม่ส่ง",h:"#work"})});
   (D.quizzes||[]).filter(q=>q.counts_in_grade&&!D.attemptKey?.[q.id+"|"+me]?.submitted_at&&(!q.closes_at||ts(q.closes_at)>now)).forEach(q=>it.push({i:"📝",t:q.title,s:"แบบทดสอบเก็บคะแนน ทำได้ครั้งเดียว",h:"#quiz/"+q.id}));
   (D.ann||[]).filter(x=>!D.readSet?.has(String(x.id))).slice(0,5).forEach(x=>it.push({i:"📢",t:x.title,s:"ประกาศใหม่ · "+fmtDT(x.created_at),h:"#"}));
   return it}
@@ -4086,7 +4086,7 @@ S_PAGES.home=()=>{
   const wi=weekInfo();const ex=st.exam_weeks||{midterm:9,final:17};const W=Math.max(1,wi.w);
   const chOfWeek=w=>D.chapters.find(c=>c.week_from&&c.week_from<=w&&w<=(c.week_to||c.week_from));
   const ch=wi.ch||chOfWeek(W)||(L.next?D.chById[L.next.chapter_id]:null);
-  const pend=D.assignments.filter(a=>!D.subKey[a.id+"|"+sid()]).sort((x,y)=>(ts(x.due_at)||9e15)-(ts(y.due_at)||9e15));
+  const pend=D.assignments.filter(a=>!D.subKey[a.id+"|"+sid()]&&!assignLock(a)).sort(asgCmp);
   const openQ=D.quizzes.filter(q=>q.counts_in_grade&&!D.attemptKey[q.id+"|"+sid()]?.submitted_at&&(!q.opens_at||ts(q.opens_at)<=now)&&(!q.closes_at||ts(q.closes_at)>now));
   const openSess=D.sessions.filter(s=>s.is_open&&!D.attKey[s.id+"|"+sid()]);
   const all=D.steps.filter(countable);const cnt=f=>{const x=all.filter(f);return[x.filter(isDone).length,x.length]};
@@ -4383,10 +4383,11 @@ S_AFTER.attend=(qc)=>{const f=$("#checkf");if(!f)return;$("#code").focus();
 /* ---------- งาน (นักศึกษา) ---------- */
 S_PAGES.work=id=>{
   if(id)return studentWorkDetail(id);
-  const list=[...D.assignments].sort((a,b)=>(ts(a.due_at)||9e15)-(ts(b.due_at)||9e15));
+  const list=[...D.assignments].sort(asgCmp);
   return`<div class="page-h"><div><h1>📋 งานที่มอบหมาย</h1><p>ส่งรายบุคคลทุกชิ้น ส่งช้าหัก ${D.settings.rules?.late_sub_pct??5}% ของคะแนนเต็ม</p></div></div>
    ${list.length?`<section class="card"><div class="bd tbl-wrap"><table class="t"><thead><tr><th>งาน</th><th>บท</th><th>กำหนดส่ง</th><th class="n">เต็ม</th><th>สถานะ</th></tr></thead><tbody>
    ${list.map(a=>{const sb_=D.subKey[a.id+"|"+sid()];const s=!sb_&&assignLock(a)?{c:"",l:"🔒 เรียนบทนี้ให้ครบก่อน"}:workStatus(a,sb_);return`<tr><td><a href="#work/${a.id}"><b>${esc(a.title)}</b></a></td><td>${a.chapter_id?"บทที่ "+a.chapter_id:"-"}</td><td>${a.due_at?fmtDT(a.due_at):"-"}</td><td class="n">${nf(+a.points)}</td><td><span class="pill ${s.c}">${s.l}</span></td></tr>`}).join("")}</tbody></table></div></section>`:`<div class="empty">ยังไม่มีงานที่มอบหมาย</div>`}`};
+function asgCmp(x,y){return((ts(x.due_at)||9e15)-(ts(y.due_at)||9e15))||((x.chapter_id||99)-(y.chapter_id||99))||(x.id-y.id)}
 function assignLock(a){if(S.teacher||!a.chapter_id)return null;const ws=D.steps.find(x=>x.chapter_id===a.chapter_id&&x.kind==="workshop"&&x.published!==false);return ws?lockedBy(ws):null}
 function subFormHtml(a,sub){const lk=!sub&&assignLock(a);if(lk)return`<section class="card"><div class="bd lockbox" style="padding:22px"><div class="lk-ic">🔒</div><h2>ยังส่งงานนี้ไม่ได้</h2><p>ช่องส่งงานจะเปิดเมื่อเรียนเนื้อหาบทที่ ${a.chapter_id} ครบ<br>ขั้นถัดไปที่ต้องเรียนคือ <b>${esc(lk.title)}</b></p><a class="btn pri" href="#step/${lk.id}">ไปเรียนต่อ ›</a></div></section>`;const graded=sub&&sub.score!=null;return graded?`<p class="muted small">อาจารย์ตรวจแล้ว ส่งใหม่ไม่ได้ หากต้องการแก้ไข ติดต่ออาจารย์ผู้สอน</p>`:`<section class="card"><div class="hd">${sub?"ส่งใหม่":"ส่งงาน"}</div><div class="bd">
     <form id="subf" data-aid="${a.id}"><label class="f">ลิงก์งาน<small>Google Drive, Docs, Figma, draw.io หรือเว็บ ตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์ดูได้"</small><input type="url" id="subUrl" placeholder="https://" value="${sub&&!sub.file_path?esc(sub.url):""}"></label>
@@ -4711,7 +4712,7 @@ Object.assign(ACT,{
 /* ---------- งาน ---------- */
 T_PAGES.work=id=>{
   if(id)return gradeWork(id);
-  const list=[...D.assignments].sort((a,b)=>(ts(b.due_at)||0)-(ts(a.due_at)||0));
+  const list=[...D.assignments].sort(asgCmp);
   return`<div class="page-h"><div><h1>📋 งานที่มอบหมาย</h1><p>นักศึกษาส่งรายบุคคล ส่งช้าหัก ${D.settings.rules?.late_sub_pct??5}% ของคะแนนเต็มอัตโนมัติในหน้าคะแนน</p></div><div class="act"><button class="btn pri" data-act="workEdit">+ สร้างงาน</button></div></div>
   ${list.length?`<section class="card"><div class="bd tbl-wrap"><table class="t"><thead><tr><th>งาน</th><th>กลุ่ม</th><th>บท</th><th>กำหนดส่ง</th><th class="n">เต็ม</th><th class="n">ส่งแล้ว</th><th class="n">รอตรวจ</th><th></th></tr></thead><tbody>
   ${list.map(a=>{const ros=a.section_id?rosterOf(a.section_id):D.roster.filter(r=>r.active!==false);const ss=D.subs.filter(s=>String(s.assignment_id)===String(a.id));
