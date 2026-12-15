@@ -1097,6 +1097,11 @@ html,body{background:var(--bg);min-height:100%}
 .pf-sign2{margin:2pt 0 4pt 52%}.pf-sign2 p{margin:0 0 2pt}
 .pf-h{margin-top:8pt!important}.pf-line{border-bottom:1px dotted #000;height:18pt;margin:0!important}
 .pf-note{margin-top:8pt!important;font-size:12pt}.pf-foot{margin-top:8pt!important;font-size:9pt;color:#666;text-align:right}
+.vid-wrap{border-radius:16px;overflow:hidden;background:#0B1A3A;box-shadow:0 6px 18px rgba(18,48,107,.18);margin-bottom:10px}
+.vid-wrap video{display:block;width:100%;aspect-ratio:16/9;background:#0B1A3A}
+.vid-note{margin:0 0 14px;text-align:center}
+.tl2 li>div{display:flex;flex-direction:column;gap:1px;min-width:0}.tl2 li>div b{font-weight:600;font-size:15px}.tl2 li>div small{color:var(--muted);font-size:12.5px}
+.tl2 li{grid-template-columns:28px 1fr}
 
 </style>
 </head>
@@ -3716,14 +3721,14 @@ function buildDemoData(content,T_ID,S_ID){
 /* ===================== SAD Classroom · แกนหลักและหน้าของนักศึกษา ===================== */
 const DEMO=/YOUR-PROJECT/.test(SUPABASE_URL)||new URLSearchParams(location.search).has("demo");
 const DELIV=[
- ["srs","ความต้องการ (SRS + User Stories)","บทที่ 2","SRS, User Stories, Product Backlog"],
- ["model","แบบจำลองระบบ","บทที่ 3","Context, DFD Level 0–1 (Gane & Sarson), Use Case, Activity"],
- ["charter","Feasibility + Charter","บทที่ 4","ความเป็นไปได้ 4 ด้าน, Project Charter, Gantt, ความเสี่ยง"],
- ["arch","สถาปัตยกรรม + API","บทที่ 5","Architecture Diagram, API Endpoint, Sequence Diagram"],
- ["db","ฐานข้อมูล","บทที่ 6","ERD, Schema (3NF), Data Dictionary"],
- ["ui","ฟอร์ม รายงาน แดชบอร์ด","บทที่ 7","Input Form, Report Layout, Dashboard Mockup"],
- ["prototype","Prototype UI/UX","บทที่ 8","Persona, Journey Map, Figma Prototype"],
- ["present","นำเสนอโครงงาน","บทที่ 9","สไลด์ รูปเล่ม และตารางตรวจความสอดคล้อง"]];
+ ["srs","ความต้องการ (SRS + User Stories)","บทที่ 2 · ส่ง 20 ธ.ค. 69 (สัปดาห์ 4)","ลงพื้นที่ครั้งที่ 1: บันทึกสัมภาษณ์/สังเกตผู้ใช้จริง ภาพถ่าย ชื่อ-ตำแหน่งผู้ให้ข้อมูล · SRS, User Stories, Product Backlog"],
+ ["model","แบบจำลองระบบ","บทที่ 3 · ส่ง 3 ม.ค. 70 (สัปดาห์ 6)","Context, DFD Level 0–1 (Gane & Sarson), Use Case, Activity ของระบบงานจริงที่ไปศึกษา"],
+ ["charter","Feasibility + Charter","บทที่ 4 · ส่ง 17 ม.ค. 70 (สัปดาห์ 8)","ความเป็นไปได้ 4 ด้านจากข้อมูลจริงของหน่วยงาน, Project Charter, Gantt, ความเสี่ยง"],
+ ["arch","สถาปัตยกรรม + API","บทที่ 5 · ส่ง 7 ก.พ. 70 (สัปดาห์ 11)","Architecture Diagram, API Endpoint, Sequence Diagram"],
+ ["db","ฐานข้อมูล","บทที่ 6 · ส่ง 21 ก.พ. 70 (สัปดาห์ 13)","ERD, Schema (3NF), Data Dictionary จากเอกสาร/แบบฟอร์มจริงของหน่วยงาน"],
+ ["ui","ฟอร์ม รายงาน แดชบอร์ด","บทที่ 7 · ส่ง 28 ก.พ. 70 (สัปดาห์ 14)","Input Form, Report Layout, Dashboard Mockup"],
+ ["prototype","Prototype UI/UX","บทที่ 8 · ส่งพร้อมนำเสนอ (สัปดาห์ 15)","Persona, Journey Map, Figma Prototype · ลงพื้นที่ครั้งที่ 2: ให้ผู้ใช้จริงทดลองและบันทึกความเห็น"],
+ ["present","นำเสนอโครงงาน","นำเสนอสัปดาห์ 15 · 1–7 มี.ค. 70","สไลด์ รูปเล่ม ตารางตรวจความสอดคล้อง และหลักฐานการลงพื้นที่"]];
 const KIND={lesson:["📖","บทเรียน"],workshop:["🛠️","ใบงาน"],flashcards:["🃏","บัตรคำ"],slides:["📊","สไลด์"],doc:["📄","เอกสาร"],video:["🎬","วิดีโอ"],link:["🔗","ลิงก์"],quiz:["📝","แบบทดสอบ"]};
 const RES_KINDS=["slides","doc","video","link"];
 const CH_COLORS=["#E5484D","#22A15A","#8B5CF6","#2F6FE0","#F08A24","#0EA5A4","#D6409F","#3B82F6","#173A8A"];
@@ -3796,6 +3801,13 @@ function md(src){
     i++}
   close();return out}
 const EXN_STORE={};
+const isMp4=u=>/\.(mp4|webm)(\?|#|$)/i.test(u||"");
+function bindVideo(s){const v=$("#lessonVid");if(!v)return;const key="sadc_vid_"+s.id+"_"+(sid()||"t");
+  const st=S.ui.vid={id:s.id,max:+(lsGet(key)||0),dur:0,ended:lsGet(key+"_end")==="1"};
+  v.addEventListener("loadedmetadata",()=>{st.dur=v.duration||0;if(st.max>2&&st.max<st.dur-3)v.currentTime=st.max;if(TR)paintGate(s)});
+  v.addEventListener("timeupdate",()=>{if(S.teacher)return;if(v.currentTime<=st.max+2.5){const m=Math.max(st.max,v.currentTime);if(m-st.max>=1||m>=st.dur-1){st.max=m;lsSet(key,String(Math.floor(m)));if(TR)paintGate(s)}}});
+  v.addEventListener("seeking",()=>{if(S.teacher||st.ended)return;if(v.currentTime>st.max+2.5){v.currentTime=st.max;toast("ต้องดูต่อจากจุดที่ดูถึง กรอข้ามไม่ได้")}});
+  v.addEventListener("ended",()=>{st.ended=true;st.max=st.dur;lsSet(key+"_end","1");if(TR)paintGate(s)})}
 function embedUrl(u){
   let m;if(!u)return"";
   if((m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|live\/|embed\/))([\w-]{11})/)))return"https://www.youtube.com/embed/"+m[1];
@@ -4342,7 +4354,9 @@ S_PAGES.step=id=>{
       <p class="muted small" style="text-align:center;margin:8px 0 0">ใช้ปุ่มลูกศร ← → บนคีย์บอร์ดเพื่อเปลี่ยนสไลด์ · กดเต็มจอเพื่อฉายในห้องเรียน</p>`;
   }else{
     const u=safeUrl(s.url);const em=embedUrl(u);
-    body=!u?`<div class="empty">${S.teacher?"ยังไม่ได้แนบลิงก์ กด แก้ไข เพื่อวางลิงก์ Google Slides, Drive, YouTube หรือ PDF":"อาจารย์ยังไม่ได้แนบไฟล์"}</div>`
+    if(u&&isMp4(u)){body=`<div class="vid-wrap"><video id="lessonVid" data-id="${s.id}" src="${esc(u)}" controls preload="metadata" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture></video></div>
+      ${S.teacher?"":`<p class="muted small vid-note">ต้องดูวิดีโอจนจบจึงไปขั้นถัดไปได้ · กรอไปข้างหน้าเกินจุดที่ดูถึงไม่ได้ · ระบบจำจุดที่ดูค้างไว้ให้</p>`}${s.body?`<div class="prose">${md(s.body)}</div>`:""}`}
+    else body=!u?`<div class="empty">${S.teacher?"ยังไม่ได้แนบลิงก์ กด แก้ไข เพื่อวางลิงก์ Google Slides, Drive, YouTube หรือ PDF":"อาจารย์ยังไม่ได้แนบไฟล์"}</div>`
       :`${em?`<div style="aspect-ratio:16/10;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin-bottom:14px;background:var(--soft)"><iframe src="${esc(em)}" title="${esc(s.title)}" style="width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div>`:""}
        ${s.body?`<div class="prose">${md(s.body)}</div>`:""}<a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener" data-act="openRes" data-id="${s.id}">เปิด${esc(KIND[s.kind][1])}ในแท็บใหม่</a>`;
   }
@@ -4351,7 +4365,7 @@ S_PAGES.step=id=>{
   return chShell(c,s,`<section class="card chr-card"><div class="bd">${body}
     ${gate?`<div class="gate" id="gate" aria-live="polite"></div><div class="reader-f"><button class="btn pri" data-act="markDone" data-id="${s.id}" id="doneBtn" disabled>✓ เรียนขั้นนี้เสร็จแล้ว (+${s.xp} XP)</button></div>`:""}</div></section>`,
     {prev,next,canNext:done||S.teacher||!countable(s)||!next||!lockedBy(next)})};
-S_AFTER.step=id=>{const s=D.stepById[id];bindSubForm();if(s&&s.kind==="flashcards")drawFlash(s);if(s&&s.kind==="slides"&&!s.url&&s.body){S.ui.sl={id:s.id,i:0,n:$$(".slide").length,max:0};slideGo(0)}exScore();
+S_AFTER.step=id=>{const s=D.stepById[id];bindSubForm();if(s)bindVideo(s);if(s&&s.kind==="flashcards")drawFlash(s);if(s&&s.kind==="slides"&&!s.url&&s.body){S.ui.sl={id:s.id,i:0,n:$$(".slide").length,max:0};slideGo(0)}exScore();
   stopTrack();if(s&&$("#gate"))startTrack(s)};
 /* ---- ติดตามเวลาเรียน/เงื่อนไขผ่านขั้น ---- */
 let TR=null;
@@ -4370,7 +4384,8 @@ function gateConds(s){const L=[];if(!TR)return L;
   if(TR.min>0)L.push([TR.sec>=TR.min,`ใช้เวลาเรียน ${fmtMS(Math.min(TR.sec,TR.min))} / ${fmtMS(TR.min)} นาที`,TR.min?Math.min(1,TR.sec/TR.min):1]);
   if(s.kind==="lesson"||s.kind==="workshop"){const ex=$$(".exq");if(ex.length){const d=ex.filter(b=>b.classList.contains("answered")).length;const miss=ex.map((b,i)=>b.classList.contains("answered")?null:i+1).filter(Boolean);L.push([d===ex.length,`ตอบแบบฝึกหัดครบ ${d}/${ex.length} ข้อ`+(miss.length&&miss.length<=5?` · ยังไม่ได้ตอบ ${miss.map(n=>`<button type="button" class="g-jump" data-act="exJump" data-n="${n}">ข้อ ${n}</button>`).join(" ")}`:miss.length?` · <button type="button" class="g-jump" data-act="exJump" data-n="${miss[0]}">ไปข้อที่ยังไม่ได้ตอบ</button>`:"")])}else L.push([TR.end,"เลื่อนอ่านจนจบหน้า"])}
   if(s.kind==="slides"&&S.ui.sl&&$("#deck"))L.push([S.ui.sl.max>=S.ui.sl.n-1,`ดูสไลด์ครบ ${S.ui.sl.max+1}/${S.ui.sl.n} หน้า`]);
-  if(RES_KINDS.includes(s.kind)&&s.url&&!$("#deck"))L.push([TR.opened||!!embedUrl(safeUrl(s.url)),"เปิดดูสื่อ"]);
+  const vs=S.ui.vid;if($("#lessonVid")&&vs&&vs.id===s.id){const d=vs.dur||0;const ok=vs.ended||(d>0&&vs.max>=d-2);L.push([ok,`ดูวิดีโอจนจบ ${d?fmtMS(Math.min(vs.max,d))+" / "+fmtMS(d):""}`,d?Math.min(1,vs.max/d):0])}
+  else if(RES_KINDS.includes(s.kind)&&s.url&&!$("#deck"))L.push([TR.opened||!!embedUrl(safeUrl(s.url)),"เปิดดูสื่อ"]);
   if(s.kind==="flashcards"){const f=S.ui.fc;const n=(s.cards||[]).length;L.push([f&&f.seen.size>=n,`ดูบัตรคำครบ ${f?f.seen.size:0}/${n} ใบ`])}
   return L}
 const fmtMS=x=>`${Math.floor(x/60)}:${String(Math.floor(x%60)).padStart(2,"0")}`;
@@ -5152,10 +5167,10 @@ const STUDIO=()=>{
   const top=[...T].sort(srt.hearts).slice(0,3);
   return`<div class="page-h"><div><h1>🚀 โครงงาน</h1><p>ตั้งบริษัท ส่งงานโครงงานกลุ่มทีละขั้น และดูผลตรวจจากอาจารย์</p></div><div class="act">${S.teacher?"":mine?`<a class="btn pri" href="#team/${mine.id}">ไปที่บริษัทของฉัน</a>`:`<button class="btn pri" data-act="teamForm">ตั้งบริษัทใหม่</button>`}</div></div>
   <div class="hero"><section class="brief"><h2>โครงงานวิเคราะห์และออกแบบระบบ: โจทย์และกำหนดการ</h2>
-    <div class="brief-g"><div><div class="brief-h">🎯 โจทย์</div><p>กลุ่ม 3–5 คน ตั้งบริษัทจำลอง เลือก<b>ปัญหาจริง</b>ของหน่วยงานใกล้ตัว แล้ววิเคราะห์และออกแบบระบบสารสนเทศครบวงจร</p>
-      <div class="brief-h" style="margin-top:10px">⚠️ กติกา</div><ul><li>ทุกคนต้องอธิบาย DFD และชื่อ Process ของกลุ่มได้</li><li>ไม่ได้นำเสนอความคืบหน้า หักคะแนนโครงงานรายคน</li><li>ส่งรูปเล่มรายบุคคลที่เมนู งาน ด้วย</li><li>ระบุว่าใช้ AI ช่วยส่วนใด</li></ul>
+    <div class="brief-g"><div><div class="brief-h">🎯 โจทย์</div><p>กลุ่ม 3–5 คน ตั้งบริษัทจำลอง <b>ลงพื้นที่จริง</b>ที่หน่วยงานใกล้ตัว (ร้านค้า ชุมชน วิสาหกิจ หรือหน่วยงานในมหาวิทยาลัย) ศึกษา<b>ปัญหาจริง</b>จากผู้ใช้จริง แล้ววิเคราะห์และออกแบบระบบที่นำไปใช้ได้จริง · นำเสนอ<b>สัปดาห์ที่ 15</b></p>
+      <div class="brief-h" style="margin-top:10px">⚠️ กติกา</div><ul><li><b>ห้ามใช้หน่วยงานสมมติ</b> ต้องมีผู้ใช้จริงและผู้ประสานงานของหน่วยงาน</li><li><b>ลงพื้นที่อย่างน้อย 2 ครั้ง</b>: เก็บความต้องการ (ขั้นที่ 1) และให้ผู้ใช้ทดลองต้นแบบ (ขั้นที่ 7)</li><li>แนบ<b>หลักฐานลงพื้นที่</b>: ภาพถ่าย บันทึกสัมภาษณ์ ชื่อ-ตำแหน่งผู้ให้ข้อมูล</li><li>ทุกคนต้องอธิบาย DFD และชื่อ Process ของกลุ่มได้</li><li>ไม่ได้นำเสนอความคืบหน้า หักคะแนนโครงงานรายคน</li><li>ส่งรูปเล่มรายบุคคลที่เมนู งาน ด้วย</li><li>ระบุว่าใช้ AI ช่วยส่วนใด</li></ul>
       ${S.teacher||mine?"":`<p class="small" style="margin:10px 0 0"><b>มีเพื่อนตั้งบริษัทแล้ว?</b> เปิดหน้าบริษัทนั้นแล้วกด เข้าร่วมทีมนี้ พร้อมรหัส 6 ตัว</p>`}</div>
-     <div><div class="brief-h">📅 งาน 8 ขั้น</div><ol class="tl">${DELIV.map(d=>`<li><span>${esc(d[2])}</span>${esc(d[1])}</li>`).join("")}</ol></div></div></section>
+     <div><div class="brief-h">📅 งาน 8 ขั้น</div><ol class="tl tl2">${DELIV.map(d=>`<li><div><b>${esc(d[1])}</b><small>${esc(d[2])}</small></div></li>`).join("")}</ol></div></div></section>
    <aside class="next" style="padding:0;overflow:hidden;gap:0"><div class="hd" style="padding:11px 16px;border-bottom:2px solid var(--ink);background:var(--accent-soft);font-family:var(--display);font-weight:700">🏆 บริษัทยอดนิยม</div>
     ${top.length?top.map((t,i)=>`<a href="#team/${t.id}" style="display:grid;grid-template-columns:28px 40px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)"><span class="m-num" style="width:28px;height:28px;font-size:13px;background:${["#FFB81C","#F7B27C","#E8C58A"][i]};color:#2A1C0F">${i+1}</span><span class="logo" style="width:40px;height:40px;font-size:20px;background:${esc(t.color)}">${esc(t.emoji)}</span><span style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</b><small class="muted">${tprog(t)}/8 ชิ้นงาน</small></span><b style="color:var(--bad)">♥ ${D.likeCount[t.id]||0}</b></a>`).join(""):`<p class="muted" style="padding:14px;margin:0">ยังไม่มีบริษัท</p>`}</aside></div>
   <div class="page-h"><div><h1 style="font-size:24px">ผลงานล่าสุด</h1></div>${works.length>8?`<div class="act"><button class="btn sm" data-act="worksAll">${showAll?"แสดงน้อยลง":"ดูทั้งหมด "+works.length+" ชิ้น"}</button></div>`:""}</div>
